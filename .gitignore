@@ -1,0 +1,10 @@
+# Exclude work directory and other temp files
+Nextflow/work/
+.nextflow/
+*.log.*
+Backpack/
+*.pepindex
+*_raw/
+MSFraggerOutput/
+MSFraggerFTPData/
+MSFraggerMzMLData/

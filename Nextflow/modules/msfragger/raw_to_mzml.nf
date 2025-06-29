@@ -17,7 +17,7 @@ process RAW_TO_MZML {
     echo "Converting: ${input_file}"
     
     # Convert RAW to mzML
-    ThermoRawFileParser.sh -i=${input_file} -o=./ -f=1
+    ThermoRawFileParser.sh -i=${input_file} -o=./ -f=2
     
     # Check if output was created
     if [ ! -f *.mzML ]; then

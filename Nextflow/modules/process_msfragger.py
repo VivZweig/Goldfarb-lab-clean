@@ -138,52 +138,10 @@ def compare_modifications_simple(df):
     
     return results
 
-def filter_psm_data(df):
-    """Filter PSM data based on Best Localization > 0.75 and Probability > 0.75."""
-    print("=== Applying Quality Filters ===")
-    
-    original_count = len(df)
-    filtered_df = df.copy()
-    
-    # Convert columns to numeric, handling any non-numeric values
-    if 'Best Localization' in filtered_df.columns:
-        filtered_df['Best Localization'] = pd.to_numeric(filtered_df['Best Localization'], errors='coerce')
-    if 'Probability' in filtered_df.columns:
-        filtered_df['Probability'] = pd.to_numeric(filtered_df['Probability'], errors='coerce')
-    
-    # Apply localization filter
-    if 'Best Localization' in filtered_df.columns and 'Parsed Modification' in filtered_df.columns:
-        before = len(filtered_df)
-        # Keep "Unmodified" peptides even if they don't have localization scores
-        # AND keep modified peptides with localization scores > 0.75
-        unmodified_mask = filtered_df['Parsed Modification'] == 'Unmodified'
-        good_localization_mask = filtered_df['Best Localization'] > 0.75
-        localization_filter = unmodified_mask | good_localization_mask
-        filtered_df = filtered_df[localization_filter]
-        after = len(filtered_df)
-        print(f"Localization filter: {before:,} -> {after:,} rows ({before-after:,} removed)")
-    
-    # Apply probability filter
-    if 'Probability' in filtered_df.columns:
-        before = len(filtered_df)
-        probability_filter = filtered_df['Probability'] > 0.75
-        filtered_df = filtered_df[probability_filter]
-        after = len(filtered_df)
-        print(f"Probability filter: {before:,} -> {after:,} rows ({before-after:,} removed)")
-    
-    removed_count = original_count - len(filtered_df)
-    removal_percentage = (removed_count / original_count) * 100
-    
-    print(f"\nFiltering Summary:")
-    print(f"  Original rows: {original_count:,}")
-    print(f"  Filtered rows: {len(filtered_df):,}")
-    print(f"  Removed rows: {removed_count:,} ({removal_percentage:.1f}%)")
-    
-    return filtered_df
-
 def process_msfragger_data(input_file, output_file):
     """
-    Main processing function: load data, apply filters, update dimethyl labels, compare modifications, save results.
+    Main processing function: load data, update dimethyl labels, compare modifications, save results.
+    NOTE: Quality filtering has been moved to filter.py
     """
     print("=== MSFragger Data Processing ===")
     print(f"Input file: {input_file}")
@@ -216,37 +174,37 @@ def process_msfragger_data(input_file, output_file):
         print(f"Available columns: {list(df.columns)}")
         sys.exit(1)
     
-    # Apply quality filters
-    filtered_df = filter_psm_data(df)
+    # NOTE: Quality filtering (filter_psm_data) has been moved to filter.py
+    # This process now only handles data processing (dimethyl updates, etc.)
     
     # Update Dimethyl labels based on source file information
-    filtered_df = update_dimethyl_labels(filtered_df)
+    processed_df = update_dimethyl_labels(df)
     
-    # Compare modifications after filtering and updating labels
+    # Compare modifications after updating labels
     print(f"\n=== Modification Comparison Results ===")
     
-    results = compare_modifications_simple(filtered_df)
-    print(f"Total filtered rows: {results['total_rows']:,}")
+    results = compare_modifications_simple(processed_df)
+    print(f"Total processed rows: {results['total_rows']:,}")
     print(f"Matches: {results['matches']:,}")
     print(f"Mismatches: {results['mismatches']:,}")
     print(f"Match percentage: {results['match_percentage']:.2f}%")
     
     # Show modification type distribution
-    if 'Parsed Modification' in filtered_df.columns:
-        print(f"\n=== Modification Types in Filtered Data ===")
-        mod_counts = filtered_df['Parsed Modification'].value_counts()
+    if 'Parsed Modification' in processed_df.columns:
+        print(f"\n=== Modification Types in Processed Data ===")
+        mod_counts = processed_df['Parsed Modification'].value_counts()
         print(f"Total modification types: {len(mod_counts)}")
         print("Top 10 modifications:")
         for mod, count in mod_counts.head(10).items():
-            percentage = (count / len(filtered_df)) * 100
+            percentage = (count / len(processed_df)) * 100
             print(f"  {mod}: {count:,} ({percentage:.1f}%)")
     
-    # Save filtered data as CSV for final output
+    # Save processed data as CSV for next step
     try:
-        filtered_df.to_csv(output_file, index=False)
+        processed_df.to_csv(output_file, index=False)
         file_size = os.path.getsize(output_file)
-        print(f"\nSaved filtered data to {output_file}")
-        print(f"Output file: {len(filtered_df):,} rows, {len(filtered_df.columns)} columns ({file_size:,} bytes)")
+        print(f"\nSaved processed data to {output_file}")
+        print(f"Output file: {len(processed_df):,} rows, {len(processed_df.columns)} columns ({file_size:,} bytes)")
         
     except Exception as e:
         print(f"ERROR saving output file: {e}")
@@ -254,14 +212,14 @@ def process_msfragger_data(input_file, output_file):
     
     # Return summary statistics
     return {
-        'filtered_rows': len(filtered_df),
+        'processed_rows': len(processed_df),
         'match_percentage': results['match_percentage']
     }
 
 def main():
-    parser = argparse.ArgumentParser(description='Process MSFragger data: filter and compare modifications')
+    parser = argparse.ArgumentParser(description='Process MSFragger data: update modifications and compare')
     parser.add_argument('--input-file', '-i', required=True, help='Input TSV file')
-    parser.add_argument('--output-file', '-o', required=True, help='Output filtered CSV file')
+    parser.add_argument('--output-file', '-o', required=True, help='Output processed CSV file')
     
     args = parser.parse_args()
     

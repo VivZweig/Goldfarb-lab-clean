@@ -1,24 +1,22 @@
 process PROCESS_MSFRAGGER {
-    tag 'filter_msfragger'
-    label 'filter_msfragger'
+    tag 'process_msfragger'
+    label 'process_msfragger'
 
     container 'fcyucn/fragpipe:22.0'
-    publishDir "${params.outdir}/filtered_data/", mode: 'symlink'
+    publishDir "${params.outdir}/processed_data/", mode: 'symlink'
 
     input: 
-    tuple val(sample_id), path(parsed_file), path(raw_file)
+    tuple path(raw_file), path(parsed_file)
 
     output: 
-    tuple val(sample_id), path("*.filtered_data.csv"), path(raw_file), emit: filtered_results
+    tuple path(raw_file), path("*.processed_data.csv")
 
     script: 
-    def output_file = "${sample_id}.filtered_data.csv"
+    def output_file = "${parsed_file.simpleName}.processed_data.csv"
     
     """
     echo "Starting MSFragger data processing..."
-    echo "Sample ID: ${sample_id}"
     echo "Input parsed file: ${parsed_file}"
-    echo "Original raw file: ${raw_file}"
     echo "Output will be: ${output_file}"
     
     # Check input file

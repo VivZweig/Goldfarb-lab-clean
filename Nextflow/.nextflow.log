@@ -1,77 +1,141 @@
-Jun-20 14:57:31.058 [main] DEBUG nextflow.cli.Launcher - $> nextflow run main.nf
-Jun-20 14:57:31.208 [main] INFO  nextflow.cli.CmdRun - N E X T F L O W  ~  version 23.10.0
-Jun-20 14:57:31.224 [main] DEBUG nextflow.plugin.PluginsFacade - Setting up plugin manager > mode=prod; embedded=false; plugins-dir=/storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/.nextflow/plugins; core-plugins: nf-amazon@2.1.4,nf-azure@1.3.2,nf-cloudcache@0.3.0,nf-codecommit@0.1.5,nf-console@1.0.6,nf-ga4gh@1.1.0,nf-google@1.8.3,nf-tower@1.6.3,nf-wave@1.0.0
-Jun-20 14:57:31.233 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Enabled plugins: []
-Jun-20 14:57:31.234 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Disabled plugins: []
-Jun-20 14:57:31.236 [main] INFO  org.pf4j.DefaultPluginManager - PF4J version 3.4.1 in 'deployment' mode
-Jun-20 14:57:31.243 [main] INFO  org.pf4j.AbstractPluginManager - No plugins
-Jun-20 14:57:31.259 [main] DEBUG nextflow.config.ConfigBuilder - Found config local: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/nextflow.config
-Jun-20 14:57:31.260 [main] DEBUG nextflow.config.ConfigBuilder - Parsing config file: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/nextflow.config
-Jun-20 14:57:31.288 [main] DEBUG nextflow.config.ConfigBuilder - Applying config profile: `standard`
-Jun-20 14:57:31.928 [main] DEBUG nextflow.cli.CmdRun - Applied DSL=2 from script declararion
-Jun-20 14:57:31.965 [main] INFO  nextflow.cli.CmdRun - Launching `main.nf` [distraught_neumann] DSL2 - revision: ac85c8a6d5
-Jun-20 14:57:31.965 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins default=[]
-Jun-20 14:57:31.966 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins resolved requirement=[]
-Jun-20 14:57:31.975 [main] DEBUG n.secret.LocalSecretsProvider - Secrets store: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/.nextflow/secrets/store.json
-Jun-20 14:57:32.016 [main] DEBUG nextflow.secret.SecretsLoader - Discovered secrets providers: [nextflow.secret.LocalSecretsProvider@3d96fa9e] - activable => nextflow.secret.LocalSecretsProvider@3d96fa9e
-Jun-20 14:57:32.067 [main] DEBUG nextflow.Session - Session UUID: 2d9ea78e-c34b-4a09-886b-66f91f9291a7
-Jun-20 14:57:32.067 [main] DEBUG nextflow.Session - Run name: distraught_neumann
-Jun-20 14:57:32.068 [main] DEBUG nextflow.Session - Executor pool size: 2
-Jun-20 14:57:32.073 [main] DEBUG nextflow.file.FilePorter - File porter settings maxRetries=3; maxTransfers=50; pollTimeout=null
-Jun-20 14:57:32.077 [main] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'FileTransfer' minSize=10; maxSize=10; workQueue=LinkedBlockingQueue[10000]; allowCoreThreadTimeout=false
-Jun-20 14:57:32.096 [main] DEBUG nextflow.cli.CmdRun - 
+Jul-02 14:18:38.963 [main] DEBUG nextflow.cli.Launcher - $> nextflow run main.nf -resume
+Jul-02 14:18:39.300 [main] INFO  nextflow.cli.CmdRun - N E X T F L O W  ~  version 23.10.0
+Jul-02 14:18:39.331 [main] DEBUG nextflow.plugin.PluginsFacade - Setting up plugin manager > mode=prod; embedded=false; plugins-dir=/storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/.nextflow/plugins; core-plugins: nf-amazon@2.1.4,nf-azure@1.3.2,nf-cloudcache@0.3.0,nf-codecommit@0.1.5,nf-console@1.0.6,nf-ga4gh@1.1.0,nf-google@1.8.3,nf-tower@1.6.3,nf-wave@1.0.0
+Jul-02 14:18:39.344 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Enabled plugins: []
+Jul-02 14:18:39.345 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Disabled plugins: []
+Jul-02 14:18:39.347 [main] INFO  org.pf4j.DefaultPluginManager - PF4J version 3.4.1 in 'deployment' mode
+Jul-02 14:18:39.356 [main] INFO  org.pf4j.AbstractPluginManager - No plugins
+Jul-02 14:18:39.372 [main] DEBUG nextflow.config.ConfigBuilder - Found config local: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/nextflow.config
+Jul-02 14:18:39.374 [main] DEBUG nextflow.config.ConfigBuilder - Parsing config file: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/nextflow.config
+Jul-02 14:18:39.392 [main] DEBUG nextflow.config.ConfigBuilder - Applying config profile: `standard`
+Jul-02 14:18:40.075 [main] DEBUG nextflow.cli.CmdRun - Applied DSL=2 from script declararion
+Jul-02 14:18:40.103 [main] INFO  nextflow.cli.CmdRun - Launching `main.nf` [modest_mendel] DSL2 - revision: b961e7a58c
+Jul-02 14:18:40.104 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins default=[]
+Jul-02 14:18:40.104 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins resolved requirement=[]
+Jul-02 14:18:40.128 [main] DEBUG n.secret.LocalSecretsProvider - Secrets store: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/.nextflow/secrets/store.json
+Jul-02 14:18:40.151 [main] DEBUG nextflow.secret.SecretsLoader - Discovered secrets providers: [nextflow.secret.LocalSecretsProvider@64d4f7c7] - activable => nextflow.secret.LocalSecretsProvider@64d4f7c7
+Jul-02 14:18:40.201 [main] DEBUG nextflow.Session - Session UUID: 6cf0a104-4898-424f-8aaa-2fc8662d03f7
+Jul-02 14:18:40.202 [main] DEBUG nextflow.Session - Run name: modest_mendel
+Jul-02 14:18:40.202 [main] DEBUG nextflow.Session - Executor pool size: 2
+Jul-02 14:18:40.207 [main] DEBUG nextflow.file.FilePorter - File porter settings maxRetries=3; maxTransfers=50; pollTimeout=null
+Jul-02 14:18:40.211 [main] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'FileTransfer' minSize=10; maxSize=10; workQueue=LinkedBlockingQueue[10000]; allowCoreThreadTimeout=false
+Jul-02 14:18:40.229 [main] DEBUG nextflow.cli.CmdRun - 
   Version: 23.10.0 build 5889
   Created: 15-10-2023 15:07 UTC (10:07 CDT)
   System: Linux 4.18.0-477.27.1.el8_8.x86_64
   Runtime: Groovy 3.0.19 on OpenJDK 64-Bit Server VM 18+36-2087
   Encoding: UTF-8 (UTF-8)
   Process: 7@compute1-exec-130.ris.wustl.edu [172.17.0.10]
-  CPUs: 1 - Mem: 4 GB (3.9 GB) - Swap: 1024 MB (3.9 MB)
-Jun-20 14:57:32.115 [main] DEBUG nextflow.Session - Work-dir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work [gpfs]
-Jun-20 14:57:32.116 [main] DEBUG nextflow.Session - Script base path does not exist or is not a directory: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/bin
-Jun-20 14:57:32.124 [main] DEBUG nextflow.executor.ExecutorFactory - Extension executors providers=[]
-Jun-20 14:57:32.132 [main] DEBUG nextflow.Session - Observer factory: DefaultObserverFactory
-Jun-20 14:57:32.150 [main] DEBUG nextflow.cache.CacheFactory - Using Nextflow cache factory: nextflow.cache.DefaultCacheFactory
-Jun-20 14:57:32.157 [main] DEBUG nextflow.util.CustomThreadPool - Creating default thread pool > poolSize: 2; maxThreads: 1000
-Jun-20 14:57:32.428 [main] DEBUG nextflow.Session - Session start
-Jun-20 14:57:32.647 [main] DEBUG nextflow.script.ScriptRunner - > Launching execution
-Jun-20 14:57:33.029 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:RAW_TO_MZML` matches process RAW_TO_MZML
-Jun-20 14:57:33.033 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: lsf
-Jun-20 14:57:33.034 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'lsf'
-Jun-20 14:57:33.040 [main] DEBUG nextflow.executor.Executor - [warm up] executor > lsf
-Jun-20 14:57:33.046 [main] DEBUG n.processor.TaskPollingMonitor - Creating task monitor for executor 'lsf' > capacity: 7; pollInterval: 5s; dumpInterval: 5m 
-Jun-20 14:57:33.047 [main] DEBUG n.processor.TaskPollingMonitor - >>> barrier register (monitor: lsf)
-Jun-20 14:57:33.048 [main] DEBUG n.processor.TaskPollingMonitor - Creating submit rate limit of 1 submissions per 1 seconds
-Jun-20 14:57:33.051 [main] DEBUG n.executor.AbstractGridExecutor - Creating executor 'lsf' > queue-stat-interval: 1m
-Jun-20 14:57:33.053 [main] DEBUG nextflow.executor.LsfExecutor - [LSF] Detected lsf.conf LSF_UNIT_FOR_LIMITS=MB
-Jun-20 14:57:33.053 [main] DEBUG nextflow.executor.LsfExecutor - [LSF] Detected lsf.conf LSB_JOB_MEMLIMIT=Y (true)
-Jun-20 14:57:33.116 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:RUN_MSFRAGGER` matches process RUN_MSFRAGGER
-Jun-20 14:57:33.117 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: lsf
-Jun-20 14:57:33.117 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'lsf'
-Jun-20 14:57:33.121 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:PARSE_MSFRAGGER` matches process PARSE_MSFRAGGER
-Jun-20 14:57:33.121 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: lsf
-Jun-20 14:57:33.121 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'lsf'
-Jun-20 14:57:33.124 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:PROCESS_MSFRAGGER` matches process PROCESS_MSFRAGGER
-Jun-20 14:57:33.125 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: lsf
-Jun-20 14:57:33.125 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'lsf'
-Jun-20 14:57:33.127 [main] DEBUG nextflow.Session - Workflow process names [dsl2]: PROCESS_MSFRAGGER, PARSE_MSFRAGGER, RAW_TO_MZML, RUN_MSFRAGGER
-Jun-20 14:57:33.128 [main] DEBUG nextflow.Session - Igniting dataflow network (5)
-Jun-20 14:57:33.132 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > RAW_TO_MZML
-Jun-20 14:57:33.132 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > RUN_MSFRAGGER
-Jun-20 14:57:33.132 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > PARSE_MSFRAGGER
-Jun-20 14:57:33.133 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > PROCESS_MSFRAGGER
-Jun-20 14:57:33.133 [main] DEBUG nextflow.script.ScriptRunner - Parsed script files:
-  Script_2aec327cf2be3215: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/main.nf
-  Script_82fc64eb39072e62: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/msfragger/parse_msfragger.nf
-  Script_eb17ee6ebdb7ffaa: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/msfragger/process_msfragger.nf
-  Script_258d213f9d971ab3: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/msfragger/raw_to_mzml.nf
-  Script_d7065fc110e39166: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/msfragger/msfragger.nf
-Jun-20 14:57:33.133 [main] DEBUG nextflow.script.ScriptRunner - > Awaiting termination 
-Jun-20 14:57:33.133 [main] DEBUG nextflow.Session - Session await
-Jun-20 14:57:33.133 [PathVisitor-1] DEBUG nextflow.file.PathVisitor - files for syntax: glob; folder: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/PXD000138_phosphorylation_raw/; pattern: *.raw; options: [:]
-Jun-20 14:57:33.513 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RAW_TO_MZML (raw_to_mzml) > jobId: 638798; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/bc/ccfea67aa4e0dc6128c580e28f2e13
-Jun-20 14:57:33.513 [Task submitter] INFO  nextflow.Session - [bc/ccfea6] Submitted process > RAW_TO_MZML (raw_to_mzml)
-Jun-20 14:57:34.106 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RAW_TO_MZML (raw_to_mzml) > jobId: 638799; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/da/b7ec79ad3f1fdbf9933ec1caf5d129
-Jun-20 14:57:34.106 [Task submitter] INFO  nextflow.Session - [da/b7ec79] Submitted process > RAW_TO_MZML (raw_to_mzml)
-Jun-20 14:57:35.310 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RAW_TO_MZML (raw_to_mzml) > jobId: 638800; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/e8/e11eef1bc71a4a604f96cc37c22960
-Jun-20 14:57:35.311 [Task submitter] INFO  nextflow.Session - [e8/e11eef] Submitted process > RAW_TO_MZML (raw_to_mzml)
+  CPUs: 1 - Mem: 4 GB (3.8 GB) - Swap: 1024 MB (16 KB)
+Jul-02 14:18:40.274 [main] DEBUG nextflow.Session - Work-dir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work [gpfs]
+Jul-02 14:18:40.274 [main] DEBUG nextflow.Session - Script base path does not exist or is not a directory: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/bin
+Jul-02 14:18:40.284 [main] DEBUG nextflow.executor.ExecutorFactory - Extension executors providers=[]
+Jul-02 14:18:40.291 [main] DEBUG nextflow.Session - Observer factory: DefaultObserverFactory
+Jul-02 14:18:40.311 [main] DEBUG nextflow.cache.CacheFactory - Using Nextflow cache factory: nextflow.cache.DefaultCacheFactory
+Jul-02 14:18:40.319 [main] DEBUG nextflow.util.CustomThreadPool - Creating default thread pool > poolSize: 2; maxThreads: 1000
+Jul-02 14:18:40.587 [main] DEBUG nextflow.Session - Session start
+Jul-02 14:18:40.760 [main] DEBUG nextflow.script.ScriptRunner - > Launching execution
+Jul-02 14:18:41.212 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:RAW_TO_MZML` matches process RAW_TO_MZML
+Jul-02 14:18:41.219 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: lsf
+Jul-02 14:18:41.219 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'lsf'
+Jul-02 14:18:41.226 [main] DEBUG nextflow.executor.Executor - [warm up] executor > lsf
+Jul-02 14:18:41.231 [main] DEBUG n.processor.TaskPollingMonitor - Creating task monitor for executor 'lsf' > capacity: 7; pollInterval: 5s; dumpInterval: 5m 
+Jul-02 14:18:41.232 [main] DEBUG n.processor.TaskPollingMonitor - >>> barrier register (monitor: lsf)
+Jul-02 14:18:41.233 [main] DEBUG n.processor.TaskPollingMonitor - Creating submit rate limit of 1 submissions per 1 seconds
+Jul-02 14:18:41.235 [main] DEBUG n.executor.AbstractGridExecutor - Creating executor 'lsf' > queue-stat-interval: 1m
+Jul-02 14:18:41.236 [main] DEBUG nextflow.executor.LsfExecutor - [LSF] Detected lsf.conf LSF_UNIT_FOR_LIMITS=MB
+Jul-02 14:18:41.236 [main] DEBUG nextflow.executor.LsfExecutor - [LSF] Detected lsf.conf LSB_JOB_MEMLIMIT=Y (true)
+Jul-02 14:18:41.295 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:RUN_MSFRAGGER` matches process RUN_MSFRAGGER
+Jul-02 14:18:41.296 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: lsf
+Jul-02 14:18:41.296 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'lsf'
+Jul-02 14:18:41.300 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:PARSE_MSFRAGGER` matches process PARSE_MSFRAGGER
+Jul-02 14:18:41.300 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: lsf
+Jul-02 14:18:41.300 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'lsf'
+Jul-02 14:18:41.302 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:PROCESS_MSFRAGGER` matches process PROCESS_MSFRAGGER
+Jul-02 14:18:41.303 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: lsf
+Jul-02 14:18:41.303 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'lsf'
+Jul-02 14:18:41.305 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:CHRONOLOGER` matches process CHRONOLOGER
+Jul-02 14:18:41.305 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: lsf
+Jul-02 14:18:41.305 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'lsf'
+Jul-02 14:18:41.307 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:FILTER` matches process FILTER
+Jul-02 14:18:41.308 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: lsf
+Jul-02 14:18:41.308 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'lsf'
+Jul-02 14:18:41.310 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:ANNOTATE` matches process ANNOTATE
+Jul-02 14:18:41.310 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: lsf
+Jul-02 14:18:41.310 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'lsf'
+Jul-02 14:18:41.312 [main] DEBUG nextflow.Session - Workflow process names [dsl2]: ANNOTATE, PROCESS_MSFRAGGER, FILTER, PARSE_MSFRAGGER, RAW_TO_MZML, RUN_MSFRAGGER, CHRONOLOGER
+Jul-02 14:18:41.312 [main] DEBUG nextflow.Session - Igniting dataflow network (8)
+Jul-02 14:18:41.316 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > RAW_TO_MZML
+Jul-02 14:18:41.317 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > RUN_MSFRAGGER
+Jul-02 14:18:41.317 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > PARSE_MSFRAGGER
+Jul-02 14:18:41.318 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > PROCESS_MSFRAGGER
+Jul-02 14:18:41.318 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > CHRONOLOGER
+Jul-02 14:18:41.318 [PathVisitor-1] DEBUG nextflow.file.PathVisitor - files for syntax: glob; folder: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/PXD000138_phosphorylation_raw/; pattern: *.raw; options: [:]
+Jul-02 14:18:41.318 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > FILTER
+Jul-02 14:18:41.318 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > ANNOTATE
+Jul-02 14:18:41.332 [main] DEBUG nextflow.script.ScriptRunner - Parsed script files:
+  Script_2de248db10a6471a: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/msfragger/parse_msfragger.nf
+  Script_7b1ecd6d68c577ed: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/main.nf
+  Script_ab16c3eb7251c2de: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/msfragger/raw_to_mzml.nf
+  Script_841a3ba63b70d635: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/filter.nf
+  Script_814a274621b02a3d: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/chronologer.nf
+  Script_6c243a17bab47c2f: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/annotate.nf
+  Script_f7eb65d01182439c: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/msfragger/process_msfragger.nf
+  Script_626e2adde61a8380: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/msfragger/msfragger.nf
+Jul-02 14:18:41.332 [main] DEBUG nextflow.script.ScriptRunner - > Awaiting termination 
+Jul-02 14:18:41.332 [main] DEBUG nextflow.Session - Session await
+Jul-02 14:18:41.576 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [5b/81eb56] Cached process > RAW_TO_MZML (raw_to_mzml)
+Jul-02 14:18:41.576 [Actor Thread 5] INFO  nextflow.processor.TaskProcessor - [39/bdaca8] Cached process > RAW_TO_MZML (raw_to_mzml)
+Jul-02 14:18:41.597 [Actor Thread 5] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'PublishDir' minSize=10; maxSize=10; workQueue=LinkedBlockingQueue[10000]; allowCoreThreadTimeout=false
+Jul-02 14:18:41.609 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [16/bffcd9] Cached process > RAW_TO_MZML (raw_to_mzml)
+Jul-02 14:18:41.621 [Actor Thread 3] INFO  nextflow.processor.TaskProcessor - [89/483f49] Cached process > RUN_MSFRAGGER (run_msfragger)
+Jul-02 14:18:41.623 [Actor Thread 8] INFO  nextflow.processor.TaskProcessor - [0f/af6f2a] Cached process > RUN_MSFRAGGER (run_msfragger)
+Jul-02 14:18:41.654 [Actor Thread 2] INFO  nextflow.processor.TaskProcessor - [be/d9dfe3] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Jul-02 14:18:41.655 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [0d/e45130] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Jul-02 14:18:41.699 [Actor Thread 9] INFO  nextflow.processor.TaskProcessor - [e4/65a551] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Jul-02 14:18:41.699 [Actor Thread 10] INFO  nextflow.processor.TaskProcessor - [ae/50dd94] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Jul-02 14:18:41.711 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [b1/fb76a0] Cached process > CHRONOLOGER (chronologer)
+Jul-02 14:18:41.713 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [8d/1cc61c] Cached process > CHRONOLOGER (chronologer)
+Jul-02 14:18:41.715 [Actor Thread 8] INFO  nextflow.processor.TaskProcessor - [f1/86e4a3] Cached process > RUN_MSFRAGGER (run_msfragger)
+Jul-02 14:18:41.737 [Actor Thread 2] INFO  nextflow.processor.TaskProcessor - [03/515635] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Jul-02 14:18:41.737 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [a5/5e59a8] Cached process > FILTER (filter)
+Jul-02 14:18:41.739 [Actor Thread 9] INFO  nextflow.processor.TaskProcessor - [dd/73d21a] Cached process > FILTER (filter)
+Jul-02 14:18:41.741 [Actor Thread 11] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `ppm_tol` -- Initialise it to a default value eg. `params.ppm_tol = some_value`
+Jul-02 14:18:41.742 [Actor Thread 3] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `analyzer` -- Initialise it to a default value eg. `params.analyzer = some_value`
+Jul-02 14:18:41.742 [Actor Thread 11] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `reaction` -- Initialise it to a default value eg. `params.reaction = some_value`
+Jul-02 14:18:41.742 [Actor Thread 3] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `polarity` -- Initialise it to a default value eg. `params.polarity = some_value`
+Jul-02 14:18:41.742 [Actor Thread 11] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `min_z` -- Initialise it to a default value eg. `params.min_z = some_value`
+Jul-02 14:18:41.743 [Actor Thread 3] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `max_z` -- Initialise it to a default value eg. `params.max_z = some_value`
+Jul-02 14:18:41.743 [Actor Thread 11] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `min_iso_cs` -- Initialise it to a default value eg. `params.min_iso_cs = some_value`
+Jul-02 14:18:41.743 [Actor Thread 11] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `min_iso_target_int` -- Initialise it to a default value eg. `params.min_iso_target_int = some_value`
+Jul-02 14:18:41.748 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [8d/f8eafb] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Jul-02 14:18:41.757 [Actor Thread 2] INFO  nextflow.processor.TaskProcessor - [01/219533] Cached process > CHRONOLOGER (chronologer)
+Jul-02 14:18:41.767 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [fd/68ee26] Cached process > FILTER (filter)
+Jul-02 14:18:44.032 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process ANNOTATE (annotate) > jobId: 937465; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/2e/1550b7d9ae1aaef052fba8e897a670
+Jul-02 14:18:44.032 [Task submitter] INFO  nextflow.Session - [2e/1550b7] Submitted process > ANNOTATE (annotate)
+Jul-02 14:18:46.281 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process ANNOTATE (annotate) > jobId: 937466; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/2c/29321f4ef99e935e17a9ea81a32406
+Jul-02 14:18:46.281 [Task submitter] INFO  nextflow.Session - [2c/29321f] Submitted process > ANNOTATE (annotate)
+Jul-02 14:18:46.357 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process ANNOTATE (annotate) > jobId: 937467; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/54/301060d57d3d376e87869eaaf04ea8
+Jul-02 14:18:46.357 [Task submitter] INFO  nextflow.Session - [54/301060] Submitted process > ANNOTATE (annotate)
+Jul-02 14:19:41.243 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 937465; id: 18; name: ANNOTATE (annotate); status: COMPLETED; exit: 0; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/2e/1550b7d9ae1aaef052fba8e897a670 started: 1751483926274; exited: 2025-07-02T19:19:22.986062089Z; ]
+Jul-02 14:20:01.245 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 937467; id: 21; name: ANNOTATE (annotate); status: COMPLETED; exit: 0; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/54/301060d57d3d376e87869eaaf04ea8 started: 1751483993268; exited: 2025-07-02T19:19:43.949630843Z; ]
+Jul-02 14:20:06.247 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 937466; id: 16; name: ANNOTATE (annotate); status: COMPLETED; exit: 0; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/2c/29321f4ef99e935e17a9ea81a32406 started: 1751483993268; exited: 2025-07-02T19:19:46.25861157Z; ]
+Jul-02 14:20:06.263 [main] DEBUG nextflow.Session - Session await > all processes finished
+Jul-02 14:20:11.240 [Task monitor] DEBUG n.processor.TaskPollingMonitor - <<< barrier arrives (monitor: lsf) - terminating tasks monitor poll loop
+Jul-02 14:20:11.240 [main] DEBUG nextflow.Session - Session await > all barriers passed
+Jul-02 14:20:11.258 [main] DEBUG nextflow.util.ThreadPoolManager - Thread pool 'PublishDir' shutdown completed (hard=false)
+Jul-02 14:20:11.263 [main] INFO  nextflow.Nextflow - 
+    =======================================================
+    Pipeline completed!
+    =======================================================
+    Status    : SUCCESS
+    Duration  : 1m 31s
+    Output dir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/results/phospho
+    
+    ✓ All processes completed successfully
+    =======================================================
+    
+Jul-02 14:20:11.267 [main] DEBUG n.trace.WorkflowStatsObserver - Workflow completed > WorkflowStats[succeededCount=3; failedCount=0; ignoredCount=0; cachedCount=18; pendingCount=0; submittedCount=0; runningCount=0; retriesCount=0; abortedCount=0; succeedDuration=2m 32s; failedDuration=0ms; cachedDuration=1h 48m 5s;loadCpus=0; loadMemory=0; peakRunning=2; peakCpus=4; peakMemory=40 GB; ]
+Jul-02 14:20:11.412 [main] DEBUG nextflow.cache.CacheDB - Closing CacheDB done
+Jul-02 14:20:11.433 [main] DEBUG nextflow.util.ThreadPoolManager - Thread pool 'FileTransfer' shutdown completed (hard=false)
+Jul-02 14:20:11.434 [main] DEBUG nextflow.script.ScriptRunner - > Execution complete -- Goodbye

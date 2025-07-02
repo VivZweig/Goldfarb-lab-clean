@@ -6,16 +6,14 @@ process PARSE_MSFRAGGER {
     publishDir "${params.outdir}/parsed_data/", mode: 'symlink'
 
     input:
-    tuple val(sample_id), path(msfragger_dir), path(raw_file)
+    tuple path(raw_file), path(msfragger_dir)
 
     output: 
-    tuple val(sample_id), path("*.parsed.tsv"), path(raw_file), emit: parsed_results, optional: true
+    tuple path(raw_file), path("*.parsed.tsv"), optional: true
 
     script:
     """
-    echo "Processing sample: ${sample_id}"
-    echo "MSFragger directory: ${msfragger_dir}"
-    echo "Original raw file: ${raw_file}"
+    echo "Processing MSFragger directory: ${msfragger_dir}"
     
     # Look for psm.tsv file
     PSM_FILE="psm.tsv"
@@ -45,8 +43,10 @@ process PARSE_MSFRAGGER {
 
     echo "Found valid PSM file: \$PSM_FILE"
 
-    # Use sample_id for output file name
-    OUTPUT_FILE="${sample_id}.parsed.tsv"
+    # Get the actual directory name using basename of the parent directory
+    # Since we're inside the directory, get the basename of current working directory
+    SAMPLE_NAME=\$(basename "\$(pwd)")
+    OUTPUT_FILE="\$SAMPLE_NAME.parsed.tsv"
 
     echo "Processing \$PSM_FILE -> \$OUTPUT_FILE"
 
@@ -61,4 +61,4 @@ process PARSE_MSFRAGGER {
         # Don't exit with error - let the workflow continue with other samples
     fi
     """
-}
+} 

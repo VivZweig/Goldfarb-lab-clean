@@ -91,6 +91,75 @@ def extract_assigned_modifications(assigned_modifications: str) -> Tuple[List, L
     
     return locations, residues_list, modification_masses, modification_names
 
+def parse_assigned_modifications_for_modseq(assigned_mods: str) -> List[Tuple[int, str, float]]:
+    """
+    Parse the 'Assigned Modifications' string to extract modification information for PeptideModSeq.
+    
+    Args:
+        assigned_mods: String in format like "1M(15.9949), 5C(57.0215)"
+    
+    Returns:
+        List of tuples (position, residue, mass_shift)
+    """
+    if pd.isna(assigned_mods) or assigned_mods == "" or assigned_mods == "-":
+        return []
+    
+    modifications = []
+    # Pattern to match: position + residue + (mass)
+    pattern = r'(\d+)([A-Z])\(([-+]?\d*\.?\d+)\)'
+    
+    matches = re.findall(pattern, str(assigned_mods))
+    for match in matches:
+        position = int(match[0]) - 1  # Convert to 0-based indexing
+        residue = match[1]
+        mass_shift = float(match[2])
+        modifications.append((position, residue, mass_shift))
+    
+    return modifications
+
+def create_peptide_mod_seq(peptide: str, modifications: List[Tuple[int, str, float]]) -> str:
+    """
+    Create EncyclopeDIA-style modified peptide sequence.
+    
+    Args:
+        peptide: Base peptide sequence
+        modifications: List of (position, residue, mass_shift) tuples
+    
+    Returns:
+        Modified peptide sequence with mass shifts in brackets
+    """
+    if not modifications or pd.isna(peptide):
+        return peptide
+    
+    # Sort modifications by position (descending) to insert from right to left
+    sorted_mods = sorted(modifications, key=lambda x: x[0], reverse=True)
+    
+    # Convert peptide to list for easier manipulation
+    peptide_list = list(str(peptide))
+    
+    for position, residue, mass_shift in sorted_mods:
+        if 0 <= position < len(peptide_list):
+            # Verify the residue matches (optional validation)
+            if peptide_list[position] == residue:
+                # Format mass shift with appropriate sign and precision
+                if mass_shift >= 0:
+                    mass_str = f"[+{mass_shift:.4f}]"
+                else:
+                    mass_str = f"[{mass_shift:.4f}]"
+                
+                # Insert the mass shift after the residue
+                peptide_list[position] = residue + mass_str
+            else:
+                # If residue doesn't match, still add modification but with warning
+                print(f"WARNING: Residue mismatch at position {position+1}: expected {residue}, found {peptide_list[position] if position < len(peptide_list) else 'N/A'}")
+                if mass_shift >= 0:
+                    mass_str = f"[+{mass_shift:.4f}]"
+                else:
+                    mass_str = f"[{mass_shift:.4f}]"
+                peptide_list[position] = peptide_list[position] + mass_str
+    
+    return ''.join(peptide_list)
+
 def extract_best_localization(df: pd.DataFrame, row: pd.Series, modification_masses: List[float]) -> List:
     """Extract localization scores for modifications."""
     localization_columns = {}
@@ -211,9 +280,15 @@ def process_single_psm_file(psm_file: str, output_file: str):
         # Prepare output data
         output_rows = []
         
+        # Track modification statistics
+        total_peptides = 0
+        modified_peptides = 0
+        
         # Process each row
         for idx, row in df.iterrows():
+            total_peptides += 1
             peptide = row['Peptide']
+            # You need to extract the peptide row with the correct modification format: PEP(56.000)
             observed_modifications = row.get('Observed Modifications')
             assigned_modifications = row.get('Assigned Modifications')
             probability = row.get('Probability')
@@ -222,10 +297,19 @@ def process_single_psm_file(psm_file: str, output_file: str):
             spectrum = row.get('Spectrum')
             hyperscore = row.get('Hyperscore') 
             
+            # Create PeptideModSeq using assigned modifications
+            peptide_mod_seq = peptide  # Default to unmodified
+            if pd.notna(assigned_modifications):
+                modifications = parse_assigned_modifications_for_modseq(assigned_modifications)
+                if modifications:
+                    modified_peptides += 1
+                    peptide_mod_seq = create_peptide_mod_seq(peptide, modifications)
+            
             if pd.isna(observed_modifications) and pd.isna(assigned_modifications):
                 # Unmodified peptide
                 output_rows.append({
                     'Peptide': peptide,
+                    'PeptideModSeq': peptide_mod_seq,
                     'Observed Modifications': observed_modifications,
                     'Location': None,
                     'Residue': None,
@@ -252,6 +336,7 @@ def process_single_psm_file(psm_file: str, output_file: str):
                     best_loc = best_localization_values[i] if i < len(best_localization_values) else None
                     output_rows.append({
                         'Peptide': peptide,
+                        'PeptideModSeq': peptide_mod_seq,
                         'Observed Modifications': observed_modifications,
                         'Location': locations_list[i],
                         'Residue': residues_list[i],
@@ -271,6 +356,7 @@ def process_single_psm_file(psm_file: str, output_file: str):
                 # Process observed modifications only
                 output_rows.append({
                     'Peptide': peptide,
+                    'PeptideModSeq': peptide_mod_seq,
                     'Observed Modifications': observed_modifications,
                     'Location': None,
                     'Residue': None,
@@ -298,6 +384,15 @@ def process_single_psm_file(psm_file: str, output_file: str):
             # Save to TSV to maintain consistency throughout pipeline
             result_df.to_csv(output_file, index=False, sep='\t')
             print(f"Saved {len(result_df)} rows to {output_file}")
+            print(f"PeptideModSeq statistics: {modified_peptides} modified peptides out of {total_peptides} total")
+            
+            # Show some example PeptideModSeq entries
+            if modified_peptides > 0:
+                print("Sample PeptideModSeq entries:")
+                mod_sequences = result_df[result_df['PeptideModSeq'].str.contains(r'\[', na=False)]['PeptideModSeq'].drop_duplicates().head(5)
+                for seq in mod_sequences:
+                    print(f"  {seq}")
+            
             return True
         else:
             print(f"No data to save from {psm_file}")

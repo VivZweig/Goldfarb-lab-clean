@@ -503,6 +503,31 @@ def read_msp_file(path):
                 annotations = []
                 mask = []
             else:
+                # Peaks - handle both tab and space separators
+                line_stripped = line.strip()
+                
+                # Try tab separation first, fall back to space separation
+                split_peak = line_stripped.split("\t")
+                if len(split_peak) < 4:
+                    # If tab separation doesn't give us 4 fields, try space separation
+                    split_peak = line_stripped.split()
+                
+                # Ensure we have at least 4 fields
+                if len(split_peak) < 4:
+                    print("Warning: Peak line has insufficient fields: " + line_stripped)
+                    continue
+                
+                mz = float(split_peak[0])
+                intensity = float(split_peak[1])
+                
+                annotations.append(annotation.annotation_list([annotation.annotation.from_entry(anno, metaData.z) for anno in split_peak[2].strip('"').split(",")]))
+                mask.append(int(split_peak[3]) if split_peak[3] != "?" else -1)
+                
+                mzs.append(mz)
+                intensities.append(intensity)
+                        
+            '''
+            else:
                 # Peaks
                 split_peak = line.strip().split("\t")
                 mz = float(split_peak[0])
@@ -514,6 +539,7 @@ def read_msp_file(path):
 
                 mzs.append(mz)
                 intensities.append(intensity)
+            '''
                 
         #if len(key2val) > 0:
         #    print("yielding last", key2val)

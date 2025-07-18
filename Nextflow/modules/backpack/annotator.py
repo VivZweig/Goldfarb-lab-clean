@@ -183,7 +183,7 @@ PHOSPHATE_LOSSES = [
 ] 
 
 class annotator:
-    # modify for phosphate? Yes - keep count of the number of phosphate NLs
+    # modify for phosphate? Yes 
     def __init__(self):
         self.match2stats = defaultdict(list)
         for imm in IMMONIUM_ION_FORMULA:
@@ -340,239 +340,111 @@ class annotator:
         by_fragments = self.generateBYFragments(scan.peptide)
         for frag_name, annot in by_fragments:
             for z in range(1, 1+min(annot.length, scan.metaData.z)):
-                annot.z = z
-                annot.NL = []
+                # Create a fresh copy for each charge state
+                base_annot = deepcopy(annot)
+                base_annot.z = z
+                base_annot.NL = []
                 
                 # Try base fragment first (no neutral losses)
-                isFound = self.scanForIsotopes(scan, annot, error_tol, count_matches)
+                isFound = self.scanForIsotopes(scan, base_annot, error_tol, count_matches)
                 
-                # ONLY try neutral losses if base fragment was found AND NLs are enabled
+                # Only proceed with neutral losses if base fragment was found AND NLs are enabled
                 if isFound and config['NLs']:
                     
-                    # 1. Try basic single losses first
-                    annot.NL = ["H2O"]
-                    isH2OFound = self.scanForIsotopes(scan, annot, error_tol, count_matches)
+                    # Try SINGLE H2O loss only
+                    h2o_annot = deepcopy(base_annot)
+                    h2o_annot.NL = ["H2O"]
+                    self.scanForIsotopes(scan, h2o_annot, error_tol, count_matches)
                     
-                    annot.NL = ["NH3"]
-                    isNH3Found = self.scanForIsotopes(scan, annot, error_tol, count_matches)
+                    # Try SINGLE NH3 loss only
+                    nh3_annot = deepcopy(base_annot)
+                    nh3_annot.NL = ["NH3"]
+                    self.scanForIsotopes(scan, nh3_annot, error_tol, count_matches)
                     
-                    # 2. Try CO loss for b-ions and internal fragments
-                    isCOFound = False
-                    if frag_name[0] == "b" or "Int" in frag_name:
-                        annot.NL = ["CO"]
-                        isCOFound = self.scanForIsotopes(scan, annot, error_tol, count_matches)
+                    # REMOVED: No more double losses (2H2O, 2NH3, H2O+NH3)
                     
-                    # 3. Try double losses ONLY if single losses were found
-                    is2H2OFound = False
-                    if isH2OFound:
-                        annot.NL = ["2H2O"]
-                        is2H2OFound = self.scanForIsotopes(scan, annot, error_tol, count_matches)
-                        
-                    is2NH3Found = False
-                    if isNH3Found:
-                        annot.NL = ["2NH3"] 
-                        is2NH3Found = self.scanForIsotopes(scan, annot, error_tol, count_matches)
+                    # Try CO loss for b-ions (only if base fragment was found)
+                    if frag_name[0] == "b":
+                        co_annot = deepcopy(base_annot)
+                        co_annot.NL = ["CO"]
+                        self.scanForIsotopes(scan, co_annot, error_tol, count_matches)
                     
-                    # 4. Try combined losses ONLY if both individual losses were found
-                    isH2O_NH3Found = False
-                    if isH2OFound and isNH3Found:
-                        annot.NL = ["H2O", "NH3"]
-                        isH2O_NH3Found = self.scanForIsotopes(scan, annot, error_tol, count_matches)
-                    
-                    # 5. Try complex combinations ONLY if prerequisites met
-                    if isH2OFound and isNH3Found and is2H2OFound:
-                        annot.NL = ["2H2O", "NH3"]
-                        self.scanForIsotopes(scan, annot, error_tol, count_matches)
-                        
-                    if isNH3Found and isH2OFound and is2NH3Found:
-                        annot.NL = ["H2O", "2NH3"]
-                        self.scanForIsotopes(scan, annot, error_tol, count_matches)
-                        
-                    if is2H2OFound and is2NH3Found and isH2O_NH3Found:
-                        annot.NL = ["2H2O", "2NH3"]
-                        self.scanForIsotopes(scan, annot, error_tol, count_matches)
-                    
-                    # 6. Try y-ion specific CO gains (only if H2O found and fragment is incomplete y-ion)
-                    if frag_name[0] == "y" and annot.length < scan.peptide.size() and isH2OFound:
-                        annot.NL = ["H2O"]
-                        annot.NG = ["CO"]
-                        isH2OpCOFound = self.scanForIsotopes(scan, annot, error_tol, count_matches)
-                        annot.NG = []  # Clear NG
-                        
-                        if is2H2OFound and isH2OpCOFound:
-                            annot.NL = ["2H2O"]
-                            annot.NG = ["CO"]
-                            self.scanForIsotopes(scan, annot, error_tol, count_matches)
-                            annot.NG = []  # Clear NG
-                    
-                    # 7. Try phosphate losses ONLY if phosphorylation present
+                    # PHOSPHATE LOSSES: Only single losses
                     if frag_name[0] in "by":
                         if frag_name[0] == "b":
-                            numPhospho = self.getPhosphateCount(scan.peptide.getPrefix(annot.length))
+                            numPhospho = self.getPhosphateCount(scan.peptide.getPrefix(base_annot.length))
                         elif frag_name[0] == "y":
-                            numPhospho = self.getPhosphateCount(scan.peptide.getSuffix(annot.length))
+                            numPhospho = self.getPhosphateCount(scan.peptide.getSuffix(base_annot.length))
                         
                         if numPhospho > 0:
                             print("DEBUG: Found {} phospho sites in {} fragment".format(numPhospho, frag_name))
                             
-                            # Try ALL phosphate losses from PHOSPHATE_LOSSES list
-                            for phosphate_loss in PHOSPHATE_LOSSES:
-                                # Check if this loss is applicable (don't exceed available phosphates)
-                                if phosphate_loss.startswith('2') and numPhospho < 2:
-                                    continue
-                                if phosphate_loss.startswith('3') and numPhospho < 3:
-                                    continue
-                                
-                                annot.NL = [phosphate_loss]
-                                isPhosphateFound = self.scanForIsotopes(scan, annot, error_tol, count_matches)
-                                if isPhosphateFound:
-                                    print("DEBUG: Successfully found phosphate loss:", phosphate_loss, "for", frag_name)
-                                    
-                                    # Try phosphate + basic losses for major phosphate losses
-                                    if phosphate_loss in ["HPO3", "H3PO4"] and isH2OFound:
-                                        annot.NL = [phosphate_loss, "H2O"]
-                                        self.scanForIsotopes(scan, annot, error_tol, count_matches)
-                                        
-                                    if phosphate_loss in ["HPO3", "H3PO4"] and isNH3Found:
-                                        annot.NL = [phosphate_loss, "NH3"]
-                                        self.scanForIsotopes(scan, annot, error_tol, count_matches)
-                    
-                    # 8. Try modification-specific losses ONLY if modifications present
-                    if frag_name[0] in "by":
-                        if frag_name[0] == "b":
-                            numOxM = self.getModCount(scan.peptide.getPrefix(annot.length), "Oxidation", "M")
-                            numCarC = self.getModCount(scan.peptide.getPrefix(annot.length), "Carbamidomethyl", "C")
-                        elif frag_name[0] == "y":
-                            numOxM = self.getModCount(scan.peptide.getSuffix(annot.length), "Oxidation", "M")
-                            numCarC = self.getModCount(scan.peptide.getSuffix(annot.length), "Carbamidomethyl", "C")
-                        
-                        # Try oxidized methionine losses
-                        for i in range(1, numOxM+1):
-                            if i == 1:
-                                annot.NL = ["CH4SO"]
-                            else:
-                                annot.NL = [str(i)+"CH4SO"]
-                            isCH4SOFound = self.scanForIsotopes(scan, annot, error_tol, count_matches)
+                            # Try SINGLE phosphate losses only
+                            hpo3_annot = deepcopy(base_annot)
+                            hpo3_annot.NL = ["HPO3"]
+                            isHPO3Found = self.scanForIsotopes(scan, hpo3_annot, error_tol, count_matches)
+                            if isHPO3Found:
+                                print("DEBUG: Successfully found HPO3 loss for", frag_name)
                             
-                            if isCH4SOFound:
-                                # Try modification + standard losses
-                                if isH2OFound:
-                                    annot.NL.append("H2O")
-                                    self.scanForIsotopes(scan, annot, error_tol, count_matches)
-                                    annot.NL.pop()  # Remove H2O for next test
-                                    
-                                if isNH3Found:
-                                    annot.NL.append("NH3")
-                                    self.scanForIsotopes(scan, annot, error_tol, count_matches)
-                                    annot.NL.pop()  # Remove NH3
-                            else:
-                                break  # Don't try higher multiples if first fails
-                        
-                        # Try carbamidomethyl cysteine losses
-                        for i in range(1, numCarC+1):
-                            if i == 1:
-                                annot.NL = ["C2H5SNO"]
-                            else:
-                                annot.NL = [str(i)+"C2H5SNO"]
-                            isC2H5SNOFound = self.scanForIsotopes(scan, annot, error_tol, count_matches)
-                            
-                            if isC2H5SNOFound:
-                                # Try modification + standard losses
-                                if isH2OFound:
-                                    annot.NL.append("H2O")
-                                    self.scanForIsotopes(scan, annot, error_tol, count_matches)
-                                    annot.NL.pop()  # Remove H2O for next test
-                                    
-                                if isNH3Found:
-                                    annot.NL.append("NH3")
-                                    self.scanForIsotopes(scan, annot, error_tol, count_matches)
-                                    annot.NL.pop()  # Remove NH3
-                            else:
-                                break  # Don't try higher multiples if first fails
+                            h3po4_annot = deepcopy(base_annot)
+                            h3po4_annot.NL = ["H3PO4"]
+                            isH3PO4Found = self.scanForIsotopes(scan, h3po4_annot, error_tol, count_matches)
+                            if isH3PO4Found:
+                                print("DEBUG: Successfully found H3PO4 loss for", frag_name)
 
         if config['precursor_ions']:   
             annot = annotation.annotation("p", [], [], 0, 0, None)
             for z in range(1, 1+scan.metaData.z):
-                annot.z = z
-                annot.NL = []
+                # Create a fresh copy for each charge state
+                base_annot = deepcopy(annot)
+                base_annot.z = z
+                base_annot.NL = []
                 
                 # Try base precursor
-                isFound = self.scanForIsotopes(scan, annot, error_tol, count_matches)
+                isFound = self.scanForIsotopes(scan, base_annot, error_tol, count_matches)
                 
                 # Only try precursor losses if base precursor was found
                 if isFound and config['NLs']:  
-                    # Basic precursor losses
-                    annot.NL = ["H2O"]
-                    isH2OFound = self.scanForIsotopes(scan, annot, error_tol, count_matches)
+                    # SINGLE losses only for precursors
+                    h2o_annot = deepcopy(base_annot)
+                    h2o_annot.NL = ["H2O"]
+                    self.scanForIsotopes(scan, h2o_annot, error_tol, count_matches)
                     
-                    annot.NL = ["NH3"]
-                    isNH3Found = self.scanForIsotopes(scan, annot, error_tol, count_matches)
+                    nh3_annot = deepcopy(base_annot)
+                    nh3_annot.NL = ["NH3"]
+                    self.scanForIsotopes(scan, nh3_annot, error_tol, count_matches)
                     
-                    # Double losses for precursor (if single losses found)
-                    if isH2OFound:
-                        annot.NL = ["2H2O"]
-                        self.scanForIsotopes(scan, annot, error_tol, count_matches)
-                        
-                    if isNH3Found:
-                        annot.NL = ["2NH3"]
-                        self.scanForIsotopes(scan, annot, error_tol, count_matches)
-                    
-                    # Phosphate losses for precursors
+                    # Single phosphate losses for precursors
                     numPhospho = self.getPhosphateCount(scan.peptide)
                     if numPhospho > 0:
                         print("DEBUG: Found {} phospho sites in precursor".format(numPhospho))
-                        
-                        # Try ALL phosphate losses for precursors
-                        for phosphate_loss in PHOSPHATE_LOSSES:
-                            # Check if this loss is applicable
-                            if phosphate_loss.startswith('2') and numPhospho < 2:
-                                continue
-                            if phosphate_loss.startswith('3') and numPhospho < 3:
-                                continue
-                            
-                            annot.NL = [phosphate_loss]
-                            isPhosphateFound = self.scanForIsotopes(scan, annot, error_tol, count_matches)
-                            if isPhosphateFound:
-                                print("DEBUG: Successfully found phosphate loss:", phosphate_loss, "for precursor")
-                    
-                    # Modification losses for precursors
-                    numOxM = self.getModCount(scan.peptide, "Oxidation", "M")
-                    numCarC = self.getModCount(scan.peptide, "Carbamidomethyl", "C")
-                    
-                    for i in range(1, numOxM+1):
-                        if i == 1:
-                            annot.NL = ["CH4SO"]
-                        else:
-                            annot.NL = [str(i)+"CH4SO"]
-                        self.scanForIsotopes(scan, annot, error_tol, count_matches)
-                    
-                    for i in range(1, numCarC+1):
-                        if i == 1:
-                            annot.NL = ["C2H5SNO"]
-                        else:
-                            annot.NL = [str(i)+"C2H5SNO"]
-                        self.scanForIsotopes(scan, annot, error_tol, count_matches)
+                        hpo3_annot = deepcopy(base_annot)
+                        hpo3_annot.NL = ["HPO3"]
+                        isPhosphateFound = self.scanForIsotopes(scan, hpo3_annot, error_tol, count_matches)
+                        if isPhosphateFound:
+                            print("DEBUG: Successfully found HPO3 loss for precursor")
 
         if config['internal_ions']:
             internal_fragments = self.generateIntFragments(scan.peptide)
             for frag_name, annot in internal_fragments:
                 for z in range(1, 1+min(annot.length, scan.metaData.z)):
-                    annot.z = z
-                    annot.NL = []
+                    # Create a fresh copy for each charge state
+                    base_annot = deepcopy(annot)
+                    base_annot.z = z
+                    base_annot.NL = []
                     
                     # Try base internal fragment
-                    isFound = self.scanForIsotopes(scan, annot, error_tol, count_matches)
+                    isFound = self.scanForIsotopes(scan, base_annot, error_tol, count_matches)
                     
-                    # Only try losses if base internal fragment was found
+                    # Only try single losses if base internal fragment was found
                     if isFound and config['NLs']:
-                        annot.NL = ["H2O"]
-                        isH2OFound = self.scanForIsotopes(scan, annot, error_tol, count_matches)
+                        h2o_annot = deepcopy(base_annot)
+                        h2o_annot.NL = ["H2O"]
+                        self.scanForIsotopes(scan, h2o_annot, error_tol, count_matches)
                         
-                        annot.NL = ["CO"]
-                        isCOFound = self.scanForIsotopes(scan, annot, error_tol, count_matches)
-                        
-                        # Add modification losses for internal fragments if needed
-                        # (Can be extended similar to b/y fragments)
+                        co_annot = deepcopy(base_annot)
+                        co_annot.NL = ["CO"]
+                        self.scanForIsotopes(scan, co_annot, error_tol, count_matches)
         
         return scan
         

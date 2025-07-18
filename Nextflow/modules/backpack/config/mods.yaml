@@ -1,20 +1,45 @@
 var_mods:
   Oxidation: M
-  Phospho: STY  # Add phosphorylation
+  Phospho: STY
 
 fixed_mods:
   Carbamidomethyl: C
 
 mods:
+  # Oxidation variants
   M[+15.994915]: Oxidation
-  X[+42.010567]: Acetylation
+  M[+15.9949]: Oxidation
+  X[+15.994915]: Oxidation
+  X[+15.9949]: Oxidation
+  
+  # Acetylation variants  
+  X[+42.010567]: Acetyl
+  X[+42.0106]: Acetyl
+  
+  # Carbamidomethyl variants
   C[+57.021465]: Carbamidomethyl
-  S[+79.966331]: Phospho  # Add phospho on Serine
-  T[+79.966331]: Phospho  # Add phospho on Threonine  
-  Y[+79.966331]: Phospho  # Add phospho on Tyrosine
+  C[+57.0215]: Carbamidomethyl
+  X[+57.021465]: Carbamidomethyl
+  X[+57.0215]: Carbamidomethyl
+  L57.0214: Carbamidomethyl  # Added - this is the exact key format
+  
+  # Phosphorylation variants
+  S[+79.966331]: Phospho
+  T[+79.966331]: Phospho  
+  Y[+79.966331]: Phospho
+  S[+79.9663]: Phospho
+  T[+79.9663]: Phospho
+  Y[+79.9663]: Phospho
+  X[+79.966331]: Phospho
+  X[+79.9663]: Phospho
 
 mods2:
   "+15.994915": Oxidation
-  "+42.010567": Acetylation
+  "+15.9949": Oxidation
+  "+42.010567": Acetyl
+  "+42.0106": Acetyl  
   "+57.021465": Carbamidomethyl
-  "+79.966331": Phospho    # Add phospho mass
+  "+57.0215": Carbamidomethyl
+  "+79.966331": Phospho
+  "+79.9663": Phospho
+  "L57.0214": Carbamidomethyl  # Added - exact key format

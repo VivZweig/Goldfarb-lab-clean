@@ -15,6 +15,7 @@ process RUN_MSFRAGGER {
     def workflow_file = params.workflow_file ?: "auto"
     def search_type = params.msfragger_search_type ?: "auto"
     def database_path = params.database_path ?: "auto" 
+    def num_mods = params.num_mods ?: "auto"
     
     """ 
     export LC_ALL=C.utf8
@@ -40,8 +41,8 @@ process RUN_MSFRAGGER {
     cp ${workflow_file} temp_workflow.workflow
 
     # Edit workflow with Python script
-    python3 /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/MSFragger/filter_by_PTM.py temp_workflow.workflow ${mzml_file} ${search_type} ${database_path}
-    
+    python3 /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/MSFragger/filter_by_PTM.py temp_workflow.workflow ${mzml_file} ${search_type} ${num_mods} ${database_path}
+
     # Run FragPipe
     \$FRAGPIPE_CMD --headless \\
                 --workflow temp_workflow.workflow \\

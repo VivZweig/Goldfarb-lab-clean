@@ -1,4 +1,4 @@
-process FILTER {
+process FILTER_MSFRAGGER_CHRONOLOGER {
     tag 'filter'
     label 'filter'
 
@@ -12,7 +12,7 @@ process FILTER {
 
     script: 
     """
-    python3 ${projectDir}/modules/backpack/filter.py \\
+    python3 ${projectDir}/modules/backpack/filter_msfragger_chronologer.py \\
         ${chronologer_results} \\
         ${raw_file} \\
         ${chronologer_results.baseName}_filtered.csv \\

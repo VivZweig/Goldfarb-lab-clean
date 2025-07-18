@@ -8,7 +8,7 @@ process ANNOTATE {
     tuple path(raw_file), path(filtered_results)
 
     output: 
-    path "*.msp"
+    tuple path(raw_file), path("*.msp")
 
     script: 
     """

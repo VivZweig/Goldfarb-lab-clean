@@ -71,19 +71,41 @@ def get_modification_info(search_type, filename):
     mass_shift, target_residues = modification_map[mod_name]
     return mass_shift, target_residues
 
-def create_ptm_entries(mass_shift, target_residues):
+def create_ptm_entries_for_ptmprophet(mass_shift, target_residues):
     """
-    Create PTM entries in the format X\:MASS for each target residue.
-    Returns a comma-separated string of PTM entries.
+    Create PTM entries for ptmprophet in the format: residue\:mass,residue\:0.0
+    This creates entries for EACH target residue at both the modification mass and 0.0
     """
     if not target_residues:  # Handle "Unmod" case
         return ""
     
     ptm_entries = []
+    
+    # For each target residue, add both the modified and unmodified forms
     for residue in target_residues:
         ptm_entries.append(f"{residue}\\:{mass_shift}")
+        ptm_entries.append(f"{residue}\\:0.0")
     
     return ",".join(ptm_entries)
+
+def create_msfragger_modification(mass_shift, target_residues):
+    """
+    Create MSFragger variable modification entry.
+    Format: mass,residue,true/false,max_occurrences
+    Multiple entries are separated by semicolons.
+    Creates both modified and unmodified forms for each target residue.
+    """
+    if not target_residues:  # Handle "Unmod" case
+        return ""
+    
+    mod_entries = []
+    
+    # For each target residue, add both the modified and unmodified forms
+    for residue in target_residues:
+        mod_entries.append(f"{mass_shift},{residue},true,1")
+        mod_entries.append(f"0.0,{residue},true,1")
+    
+    return ";".join(mod_entries)
 
 def get_database_path(database_path_param):
     """
@@ -119,13 +141,13 @@ def update_workflow(workflow_file, filename, search_type=None, database_path=Non
     # Get database path
     db_path = get_database_path(database_path)
     
-    # Create PTM entries for ptmprophet
-    ptm_entries = create_ptm_entries(mass_shift, target_residues)
-    
-    replacement_mod = f"{mass_shift},{target_residues},true,1"
+    # Create modification entries for different tools
+    msfragger_mod = create_msfragger_modification(mass_shift, target_residues)
+    ptmprophet_entries = create_ptm_entries_for_ptmprophet(mass_shift, target_residues)
     
     print(f"Mass shift: {mass_shift}, Target residues: {target_residues}")
-    print(f"PTM entries to add: {ptm_entries}")
+    print(f"MSFragger modification: {msfragger_mod}")
+    print(f"PTMProphet entries: {ptmprophet_entries}")
     print(f"Database path to use: {db_path}")
     
     # Process the file line-by-line
@@ -138,59 +160,50 @@ def update_workflow(workflow_file, filename, search_type=None, database_path=Non
         for line in f:
             original_line = line
             
-            # Update msfragger.table.var-mods
+            # 1. UPDATE MSFRAGGER VARIABLE MODIFICATIONS
+            # This finds lines like "msfragger.table.var-mods=" and replaces the first unused slot
+            # Pattern matches: 0.0,site_X,false,1 and replaces with our modification
             if not mod_updated and "msfragger.table.var-mods=" in line:
-                new_line = re.sub(r"\b0\.0,site_\d+,false,1\b", replacement_mod, line, count=1)
+                new_line = re.sub(r"\b0\.0,site_\d+,false,1\b", msfragger_mod, line, count=1)
                 if new_line != line:  # Check if a replacement was made
                     mod_updated = True
-                    print(f"Updated msfragger modification: {replacement_mod}")
+                    print(f"✓ Updated MSFragger modification: {msfragger_mod}")
                 line = new_line
             
-            # Update ptmprophet.cmdline - PRESERVE STRUCTURE
-            if not ptm_updated and "ptmprophet.cmdline=" in line:
+            # 2. UPDATE PTMPROPHET COMMAND LINE
+            # This completely replaces the PTM section in ptmprophet.cmdline
+            # Format: KEEPOLD STATIC EM\=1 NIONS\=b {ptm_entries} MINPROB\=0.5
+            elif not ptm_updated and "ptmprophet.cmdline=" in line:
                 print(f"Original ptmprophet line: {line.strip()}")
                 
-                # Extract the existing PTM section and replace it
-                # Pattern: Look for the section between "NIONS\=b " and " MINPROB"
-                ptm_pattern = r"(ptmprophet\.cmdline=NOSTACK KEEPOLD STATIC EM\\=1 NIONS\\=b\s+)([^M]*?)(\s+MINPROB\\=0\.5.*)"
+                # Fixed pattern: Only match within the same line, don't cross line boundaries
+                # Look for content between NIONS\=b and MINPROB, but only on the current line
+                pattern = r"(ptmprophet\.cmdline=.*NIONS\\=b\s+)(.*?)(\s+MINPROB.*?)$"
                 
-                match = re.search(ptm_pattern, line)
-                
+                match = re.search(pattern, line)
                 if match:
-                    # Replace the PTM section with our new entries
-                    if ptm_entries:  # Only add if we have PTM entries
-                        new_line = f"{match.group(1)}{ptm_entries}{match.group(3)}"
-                    else:  # For "Unmod", remove PTM entries but keep structure
-                        new_line = f"{match.group(1)}{match.group(3)}"
+                    # Construct the new line with our PTM entries
+                    if ptmprophet_entries:
+                        new_line = f"{match.group(1)}{ptmprophet_entries}{match.group(3)}\n"
+                    else:
+                        # For "Unmod" case, just connect the parts without PTM entries
+                        new_line = f"{match.group(1).rstrip()}{match.group(3)}\n"
                     
                     line = new_line
                     ptm_updated = True
-                    print(f"Updated ptmprophet line: {line.strip()}")
+                    print(f"✓ Updated ptmprophet line: {line.strip()}")
                 else:
-                    # Try a more flexible pattern if the exact pattern doesn't match
-                    flexible_pattern = r"(ptmprophet\.cmdline=.*?NIONS\\=b\s+)(.*?)(\s+MINPROB.*)"
-                    flex_match = re.search(flexible_pattern, line)
-                    
-                    if flex_match:
-                        if ptm_entries:
-                            new_line = f"{flex_match.group(1)}{ptm_entries}{flex_match.group(3)}"
-                        else:
-                            new_line = f"{flex_match.group(1)}{flex_match.group(3)}"
-                        
-                        line = new_line
-                        ptm_updated = True
-                        print(f"Updated ptmprophet line (flexible): {line.strip()}")
-                    else:
-                        print("Warning: Could not parse ptmprophet.cmdline format")
-                        print(f"Line content: {line.strip()}")
+                    print("⚠ Warning: Could not parse ptmprophet.cmdline format")
+                    print(f"Line content: {line.strip()}")
             
-            # Update database.db-path
-            if not db_updated and "database.db-path" in line:
+            # 3. UPDATE DATABASE PATH
+            # This finds the database.db-path line and replaces the path
+            elif not db_updated and "database.db-path" in line:
                 print(f"Original database line: {line.strip()}")
-                # Replace the path after the = sign
-                line = re.sub(r"database\.db-path\s*=\s*.*", f"database.db-path={db_path}", line)
+                # Replace everything after the = sign with our database path
+                line = re.sub(r"(database\.db-path\s*=\s*).*", rf"\1{db_path}", line)
                 db_updated = True
-                print(f"Updated database line: {line.strip()}")
+                print(f"✓ Updated database line: {line.strip()}")
                         
             updated_lines.append(line)
                 
@@ -198,10 +211,10 @@ def update_workflow(workflow_file, filename, search_type=None, database_path=Non
     if mod_updated or ptm_updated or db_updated:
         with open(workflow_file, "w") as f:
             f.writelines(updated_lines)
-        print("Workflow update completed successfully.")
-        print(f"Modifications updated: msfragger={mod_updated}, ptmprophet={ptm_updated}, database={db_updated}")
+        print("\n🎉 Workflow update completed successfully!")
+        print(f"Modifications updated: MSFragger={mod_updated}, PTMProphet={ptm_updated}, Database={db_updated}")
     else:
-        print("No changes were necessary in the workflow file.")
+        print("ℹ No changes were necessary in the workflow file.")
 
 def main():
     if len(sys.argv) < 3:
@@ -218,6 +231,7 @@ def main():
     print(f"  Filename: {filename}")
     print(f"  Search type: {search_type}")
     print(f"  Database path: {database_path}")
+    print("-" * 50)
     
     update_workflow(workflow_file, filename, search_type, database_path)
 

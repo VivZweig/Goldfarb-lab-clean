@@ -119,10 +119,6 @@ class DicObj:
         elif 'TMT' in self.mdic.keys():
             self.mdic['TMT6plex'] = self.mdic['TMT']
             self.revmdic[self.mdic['TMT6plex']] = self.mdic['TMT6plex']
-
-        if 'Carbamidomethyl' in self.mdic.keys():
-            self.mdic['L57.0214'] = self.mdic['Carbamidomethyl']
-            self.revmdic[self.mdic['L57.0214']] = 'L57.0214'
     
     def parseIonDictionary(self, path):
         self.ion2index = dict()

@@ -1,10 +1,14 @@
-# Exclude work directory and other temp files
+# Ignore everything by default
+*
+
+# But include the Nextflow directory and its contents
+!Nextflow/
+!Nextflow/**
+
+# Always ignore these patterns even within Nextflow
+Nextflow/**/*.pepindex
+Nextflow/.nextflow/
+Nextflow/.nextflow.log*
 Nextflow/work/
-.nextflow/
-*.log.*
-Backpack/
-*.pepindex
-*_raw/
-MSFraggerOutput/
-MSFraggerFTPData/
-MSFraggerMzMLData/
+Nextflow/**/__pycache__/
+Nextflow/**/*.pyc

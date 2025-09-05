@@ -1,287 +1,847 @@
-Jul-17 14:03:46.360 [main] DEBUG nextflow.cli.Launcher - $> nextflow run main.nf -resume
-Jul-17 14:03:46.699 [main] INFO  nextflow.cli.CmdRun - N E X T F L O W  ~  version 23.10.0
-Jul-17 14:03:46.725 [main] DEBUG nextflow.plugin.PluginsFacade - Setting up plugin manager > mode=prod; embedded=false; plugins-dir=/storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/.nextflow/plugins; core-plugins: nf-amazon@2.1.4,nf-azure@1.3.2,nf-cloudcache@0.3.0,nf-codecommit@0.1.5,nf-console@1.0.6,nf-ga4gh@1.1.0,nf-google@1.8.3,nf-tower@1.6.3,nf-wave@1.0.0
-Jul-17 14:03:46.738 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Enabled plugins: []
-Jul-17 14:03:46.739 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Disabled plugins: []
-Jul-17 14:03:46.742 [main] INFO  org.pf4j.DefaultPluginManager - PF4J version 3.4.1 in 'deployment' mode
-Jul-17 14:03:46.752 [main] INFO  org.pf4j.AbstractPluginManager - No plugins
-Jul-17 14:03:46.772 [main] DEBUG nextflow.config.ConfigBuilder - Found config local: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/nextflow.config
-Jul-17 14:03:46.773 [main] DEBUG nextflow.config.ConfigBuilder - Parsing config file: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/nextflow.config
-Jul-17 14:03:46.807 [main] DEBUG nextflow.config.ConfigBuilder - Applying config profile: `standard`
-Jul-17 14:03:47.623 [main] DEBUG nextflow.cli.CmdRun - Applied DSL=2 from script declararion
-Jul-17 14:03:47.678 [main] INFO  nextflow.cli.CmdRun - Launching `main.nf` [mad_mendel] DSL2 - revision: d2573960d0
-Jul-17 14:03:47.678 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins default=[]
-Jul-17 14:03:47.679 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins resolved requirement=[]
-Jul-17 14:03:47.700 [main] DEBUG n.secret.LocalSecretsProvider - Secrets store: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/.nextflow/secrets/store.json
-Jul-17 14:03:47.726 [main] DEBUG nextflow.secret.SecretsLoader - Discovered secrets providers: [nextflow.secret.LocalSecretsProvider@3c74aa0d] - activable => nextflow.secret.LocalSecretsProvider@3c74aa0d
-Jul-17 14:03:47.777 [main] DEBUG nextflow.Session - Session UUID: e14b00f3-e5c3-47bd-8b92-9afc70fcec77
-Jul-17 14:03:47.777 [main] DEBUG nextflow.Session - Run name: mad_mendel
-Jul-17 14:03:47.777 [main] DEBUG nextflow.Session - Executor pool size: 2
-Jul-17 14:03:47.783 [main] DEBUG nextflow.file.FilePorter - File porter settings maxRetries=3; maxTransfers=50; pollTimeout=null
-Jul-17 14:03:47.786 [main] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'FileTransfer' minSize=10; maxSize=10; workQueue=LinkedBlockingQueue[10000]; allowCoreThreadTimeout=false
-Jul-17 14:03:47.805 [main] DEBUG nextflow.cli.CmdRun - 
+Aug-29 15:06:48.350 [main] DEBUG nextflow.cli.Launcher - $> nextflow run main.nf -resume
+Aug-29 15:06:48.550 [main] INFO  nextflow.cli.CmdRun - N E X T F L O W  ~  version 23.10.0
+Aug-29 15:06:48.579 [main] DEBUG nextflow.plugin.PluginsFacade - Setting up plugin manager > mode=prod; embedded=false; plugins-dir=/storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/.nextflow/plugins; core-plugins: nf-amazon@2.1.4,nf-azure@1.3.2,nf-cloudcache@0.3.0,nf-codecommit@0.1.5,nf-console@1.0.6,nf-ga4gh@1.1.0,nf-google@1.8.3,nf-tower@1.6.3,nf-wave@1.0.0
+Aug-29 15:06:48.590 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Enabled plugins: []
+Aug-29 15:06:48.591 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Disabled plugins: []
+Aug-29 15:06:48.593 [main] INFO  org.pf4j.DefaultPluginManager - PF4J version 3.4.1 in 'deployment' mode
+Aug-29 15:06:48.601 [main] INFO  org.pf4j.AbstractPluginManager - No plugins
+Aug-29 15:06:48.616 [main] DEBUG nextflow.config.ConfigBuilder - Found config local: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/nextflow.config
+Aug-29 15:06:48.617 [main] DEBUG nextflow.config.ConfigBuilder - Parsing config file: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/nextflow.config
+Aug-29 15:06:48.668 [main] DEBUG nextflow.config.ConfigBuilder - Applying config profile: `standard`
+Aug-29 15:06:49.509 [main] DEBUG nextflow.cli.CmdRun - Applied DSL=2 from script declararion
+Aug-29 15:06:49.534 [main] INFO  nextflow.cli.CmdRun - Launching `main.nf` [cranky_varahamihira] DSL2 - revision: a7f13013ac
+Aug-29 15:06:49.534 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins default=[]
+Aug-29 15:06:49.534 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins resolved requirement=[]
+Aug-29 15:06:49.584 [main] DEBUG n.secret.LocalSecretsProvider - Secrets store: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/.nextflow/secrets/store.json
+Aug-29 15:06:49.606 [main] DEBUG nextflow.secret.SecretsLoader - Discovered secrets providers: [nextflow.secret.LocalSecretsProvider@b9a77c8] - activable => nextflow.secret.LocalSecretsProvider@b9a77c8
+Aug-29 15:06:49.655 [main] DEBUG nextflow.Session - Session UUID: 792b5a12-8829-4e23-a220-7eac36de8c3e
+Aug-29 15:06:49.656 [main] DEBUG nextflow.Session - Run name: cranky_varahamihira
+Aug-29 15:06:49.656 [main] DEBUG nextflow.Session - Executor pool size: 2
+Aug-29 15:06:49.661 [main] DEBUG nextflow.file.FilePorter - File porter settings maxRetries=3; maxTransfers=50; pollTimeout=null
+Aug-29 15:06:49.665 [main] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'FileTransfer' minSize=10; maxSize=10; workQueue=LinkedBlockingQueue[10000]; allowCoreThreadTimeout=false
+Aug-29 15:06:49.684 [main] DEBUG nextflow.cli.CmdRun - 
   Version: 23.10.0 build 5889
   Created: 15-10-2023 15:07 UTC (10:07 CDT)
   System: Linux 4.18.0-477.27.1.el8_8.x86_64
   Runtime: Groovy 3.0.19 on OpenJDK 64-Bit Server VM 18+36-2087
   Encoding: UTF-8 (UTF-8)
-  Process: 7@compute1-exec-135.ris.wustl.edu [172.17.0.9]
-  CPUs: 1 - Mem: 4 GB (3.8 GB) - Swap: 1024 MB (5.4 MB)
-Jul-17 14:03:47.853 [main] DEBUG nextflow.Session - Work-dir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work [gpfs]
-Jul-17 14:03:47.853 [main] DEBUG nextflow.Session - Script base path does not exist or is not a directory: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/bin
-Jul-17 14:03:47.862 [main] DEBUG nextflow.executor.ExecutorFactory - Extension executors providers=[]
-Jul-17 14:03:47.870 [main] DEBUG nextflow.Session - Observer factory: DefaultObserverFactory
-Jul-17 14:03:47.900 [main] DEBUG nextflow.cache.CacheFactory - Using Nextflow cache factory: nextflow.cache.DefaultCacheFactory
-Jul-17 14:03:47.908 [main] DEBUG nextflow.util.CustomThreadPool - Creating default thread pool > poolSize: 2; maxThreads: 1000
-Jul-17 14:03:48.202 [main] DEBUG nextflow.Session - Session start
-Jul-17 14:03:48.408 [main] DEBUG nextflow.script.ScriptRunner - > Launching execution
-Jul-17 14:03:49.380 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:RAW_TO_MZML` matches process RAW_TO_MZML
-Jul-17 14:03:49.387 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: lsf
-Jul-17 14:03:49.387 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'lsf'
-Jul-17 14:03:49.395 [main] DEBUG nextflow.executor.Executor - [warm up] executor > lsf
-Jul-17 14:03:49.400 [main] DEBUG n.processor.TaskPollingMonitor - Creating task monitor for executor 'lsf' > capacity: 7; pollInterval: 5s; dumpInterval: 5m 
-Jul-17 14:03:49.402 [main] DEBUG n.processor.TaskPollingMonitor - >>> barrier register (monitor: lsf)
-Jul-17 14:03:49.402 [main] DEBUG n.processor.TaskPollingMonitor - Creating submit rate limit of 1 submissions per 1 seconds
-Jul-17 14:03:49.404 [main] DEBUG n.executor.AbstractGridExecutor - Creating executor 'lsf' > queue-stat-interval: 1m
-Jul-17 14:03:49.406 [main] DEBUG nextflow.executor.LsfExecutor - [LSF] Detected lsf.conf LSF_UNIT_FOR_LIMITS=MB
-Jul-17 14:03:49.406 [main] DEBUG nextflow.executor.LsfExecutor - [LSF] Detected lsf.conf LSB_JOB_MEMLIMIT=Y (true)
-Jul-17 14:03:49.471 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:RUN_MSFRAGGER` matches process RUN_MSFRAGGER
-Jul-17 14:03:49.471 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: lsf
-Jul-17 14:03:49.471 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'lsf'
-Jul-17 14:03:49.577 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:PARSE_MSFRAGGER` matches process PARSE_MSFRAGGER
-Jul-17 14:03:49.577 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: lsf
-Jul-17 14:03:49.577 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'lsf'
-Jul-17 14:03:49.580 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:PROCESS_MSFRAGGER` matches process PROCESS_MSFRAGGER
-Jul-17 14:03:49.580 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: lsf
-Jul-17 14:03:49.580 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'lsf'
-Jul-17 14:03:49.583 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:CHRONOLOGER` matches process CHRONOLOGER
-Jul-17 14:03:49.583 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: lsf
-Jul-17 14:03:49.583 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'lsf'
-Jul-17 14:03:49.585 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:FILTER_MSFRAGGER_CHRONOLOGER` matches process FILTER_MSFRAGGER_CHRONOLOGER
-Jul-17 14:03:49.586 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: lsf
-Jul-17 14:03:49.586 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'lsf'
-Jul-17 14:03:49.588 [main] DEBUG nextflow.Session - Workflow process names [dsl2]: ANNOTATE, PROCESS_MSFRAGGER, UPDATE_NCE, TRAIN_TEST_VAL_LIST, REISOTOPE, CONSOLIDATE_NCES, TRITON_ALIGN, RAW_TO_MZML, SUBMIT_TRAINING, FILTER_MSFRAGGER_CHRONOLOGER, MERGE_QUAD, FILTER_BY_DICT, PARSE_MSFRAGGER, CHECK_TRITON, CREATE_AIDATA, SPLIT_INDIV, RUN_MSFRAGGER, MERGE_XV, RUN_TRITON, DEISOTOPE, NCE_ALIGN, CHRONOLOGER, PARSE_TRITON, QUAD_FIT
-Jul-17 14:03:49.590 [main] DEBUG nextflow.Session - Igniting dataflow network (7)
-Jul-17 14:03:49.594 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > RAW_TO_MZML
-Jul-17 14:03:49.595 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > RUN_MSFRAGGER
-Jul-17 14:03:49.595 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > PARSE_MSFRAGGER
-Jul-17 14:03:49.595 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > PROCESS_MSFRAGGER
-Jul-17 14:03:49.596 [PathVisitor-1] DEBUG nextflow.file.PathVisitor - files for syntax: glob; folder: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/PXD000138_phosphorylation_raw/; pattern: *.raw; options: [:]
-Jul-17 14:03:49.596 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > CHRONOLOGER
-Jul-17 14:03:49.596 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > FILTER_MSFRAGGER_CHRONOLOGER
-Jul-17 14:03:49.596 [main] DEBUG nextflow.script.ScriptRunner - Parsed script files:
-  Script_b68d00be431d75ae: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/quad_fit.nf
-  Script_4add2e138aa2e981: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/main.nf
-  Script_2de248db10a6471a: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/msfragger/parse_msfragger.nf
-  Script_8ab9f7b8bc983a51: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/filter_by_dict.nf
-  Script_2fab6f3db185b816: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/deisotope.nf
+  Process: 7@compute1-exec-135.ris.wustl.edu [172.17.0.5]
+  CPUs: 1 - Mem: 4 GB (3.8 GB) - Swap: 1024 MB (4.3 MB)
+Aug-29 15:06:49.722 [main] DEBUG nextflow.Session - Work-dir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work [gpfs]
+Aug-29 15:06:49.723 [main] DEBUG nextflow.Session - Script base path does not exist or is not a directory: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/bin
+Aug-29 15:06:49.732 [main] DEBUG nextflow.executor.ExecutorFactory - Extension executors providers=[]
+Aug-29 15:06:49.739 [main] DEBUG nextflow.Session - Observer factory: DefaultObserverFactory
+Aug-29 15:06:49.759 [main] DEBUG nextflow.cache.CacheFactory - Using Nextflow cache factory: nextflow.cache.DefaultCacheFactory
+Aug-29 15:06:49.766 [main] DEBUG nextflow.util.CustomThreadPool - Creating default thread pool > poolSize: 2; maxThreads: 1000
+Aug-29 15:06:50.095 [main] DEBUG nextflow.Session - Session start
+Aug-29 15:06:50.292 [main] DEBUG nextflow.script.ScriptRunner - > Launching execution
+Aug-29 15:06:51.186 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:RAW_TO_MZML` matches process RAW_TO_MZML
+Aug-29 15:06:51.193 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: lsf
+Aug-29 15:06:51.193 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'lsf'
+Aug-29 15:06:51.200 [main] DEBUG nextflow.executor.Executor - [warm up] executor > lsf
+Aug-29 15:06:51.205 [main] DEBUG n.processor.TaskPollingMonitor - Creating task monitor for executor 'lsf' > capacity: 7; pollInterval: 5s; dumpInterval: 5m 
+Aug-29 15:06:51.206 [main] DEBUG n.processor.TaskPollingMonitor - >>> barrier register (monitor: lsf)
+Aug-29 15:06:51.206 [main] DEBUG n.processor.TaskPollingMonitor - Creating submit rate limit of 1 submissions per 1 seconds
+Aug-29 15:06:51.208 [main] DEBUG n.executor.AbstractGridExecutor - Creating executor 'lsf' > queue-stat-interval: 1m
+Aug-29 15:06:51.210 [main] DEBUG nextflow.executor.LsfExecutor - [LSF] Detected lsf.conf LSF_UNIT_FOR_LIMITS=MB
+Aug-29 15:06:51.210 [main] DEBUG nextflow.executor.LsfExecutor - [LSF] Detected lsf.conf LSB_JOB_MEMLIMIT=Y (true)
+Aug-29 15:06:51.375 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:RUN_MSFRAGGER` matches process RUN_MSFRAGGER
+Aug-29 15:06:51.376 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: lsf
+Aug-29 15:06:51.376 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'lsf'
+Aug-29 15:06:51.379 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:PARSE_MSFRAGGER` matches process PARSE_MSFRAGGER
+Aug-29 15:06:51.380 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: lsf
+Aug-29 15:06:51.380 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'lsf'
+Aug-29 15:06:51.382 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:PROCESS_MSFRAGGER` matches process PROCESS_MSFRAGGER
+Aug-29 15:06:51.382 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: lsf
+Aug-29 15:06:51.382 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'lsf'
+Aug-29 15:06:51.384 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:CHRONOLOGER` matches process CHRONOLOGER
+Aug-29 15:06:51.386 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: lsf
+Aug-29 15:06:51.387 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'lsf'
+Aug-29 15:06:51.400 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:FILTER_MSFRAGGER_CHRONOLOGER` matches process FILTER_MSFRAGGER_CHRONOLOGER
+Aug-29 15:06:51.402 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: lsf
+Aug-29 15:06:51.402 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'lsf'
+Aug-29 15:06:51.405 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:ANNOTATE` matches process ANNOTATE
+Aug-29 15:06:51.405 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: lsf
+Aug-29 15:06:51.405 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'lsf'
+Aug-29 15:06:51.412 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:QUAD` matches process QUAD
+Aug-29 15:06:51.413 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: lsf
+Aug-29 15:06:51.413 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'lsf'
+Aug-29 15:06:51.417 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:RE_ANNOTATE` matches process RE_ANNOTATE
+Aug-29 15:06:51.418 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: lsf
+Aug-29 15:06:51.418 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'lsf'
+Aug-29 15:06:51.420 [main] DEBUG nextflow.Session - Workflow process names [dsl2]: ANNOTATE, QUAD, PROCESS_MSFRAGGER, UPDATE_NCE, TRAIN_TEST_VAL_LIST, REISOTOPE, TRITON_ALIGN, RE_ANNOTATE, RAW_TO_MZML, SUBMIT_TRAINING, FILTER_MSFRAGGER_CHRONOLOGER, PARSE_MSFRAGGER, CHECK_TRITON, CREATE_AIDATA, SPLIT_INDIV, RUN_MSFRAGGER, MERGE_XV, RUN_TRITON, DEISOTOPE, CHRONOLOGER, PARSE_TRITON
+Aug-29 15:06:51.432 [main] WARN  nextflow.Session - There's no process matching config selector: PROCESS_NCE
+Aug-29 15:06:51.433 [main] WARN  nextflow.Session - There's no process matching config selector: NCE_ALIGN
+Aug-29 15:06:51.433 [main] WARN  nextflow.Session - There's no process matching config selector: CONSOLIDATE_NCES
+Aug-29 15:06:51.433 [main] DEBUG nextflow.Session - Igniting dataflow network (10)
+Aug-29 15:06:51.439 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > RAW_TO_MZML
+Aug-29 15:06:51.441 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > RUN_MSFRAGGER
+Aug-29 15:06:51.441 [PathVisitor-1] DEBUG nextflow.file.PathVisitor - files for syntax: glob; folder: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/21_ptms_raw_subset/; pattern: *; options: [:]
+Aug-29 15:06:51.441 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > PARSE_MSFRAGGER
+Aug-29 15:06:51.442 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > PROCESS_MSFRAGGER
+Aug-29 15:06:51.442 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > CHRONOLOGER
+Aug-29 15:06:51.442 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > FILTER_MSFRAGGER_CHRONOLOGER
+Aug-29 15:06:51.442 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > ANNOTATE
+Aug-29 15:06:51.442 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > QUAD
+Aug-29 15:06:51.443 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > RE_ANNOTATE
+Aug-29 15:06:51.444 [main] DEBUG nextflow.script.ScriptRunner - Parsed script files:
+  Script_10a6104bf4fb3c4d: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/chronologer.nf
+  Script_5e5ce893f7b814ec: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/check_triton.nf
+  Script_d9cc99ef87d13dc4: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/main.nf
+  Script_08b5b346adf1606e: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/filter_msfragger_chronologer.nf
+  Script_081592fb730e59cd: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/call_model.nf
   Script_847920867fe174f2: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/msfragger/raw_to_mzml.nf
   Script_ef194eeba3ce41cc: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/train_test_val_list.nf
-  Script_e89f8dec743c761c: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/call_model.nf
   Script_c4619f184f7ff9ee: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/create_aidata.nf
-  Script_8a6c0ecce4742041: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/chronologer.nf
+  Script_0691393904f33ced: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/annotate.nf
+  Script_2b894320b4b5cbc0: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/deisotope.nf
   Script_2695110d78be0822: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/submit_training.nf
-  Script_a9e88bcb31aac9a4: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/triton_align.nf
+  Script_751e7c45d18a3dd6: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/quad.nf
+  Script_870a6698800584dd: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/msfragger/msfragger.nf
   Script_5b9ef745d1f0ce28: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/split_indiv.nf
   Script_618c1b7652ec554b: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/parse_triton.nf
-  Script_b0b0a3d1470b7d80: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/consolidate_nce.nf
-  Script_9e7b4ca61f717fe0: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/msfragger/msfragger.nf
-  Script_1f5b7ca56b9d321a: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/update_nce.nf
-  Script_5e5ce893f7b814ec: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/check_triton.nf
-  Script_f67908ffaf4eb9bf: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/filter_msfragger_chronologer.nf
-  Script_107e5a3996b6e871: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/merge_quad.nf
-  Script_f268cd9eaa1551b8: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/annotate.nf
   Script_c4bc171fc31158fa: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/reisotope.nf
   Script_3bd2a14a40cfe57d: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/merge_xv.nf
-  Script_a49c0b5a5c7b3351: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/NCE_align.nf
+  Script_4a189483c8787ad7: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/msfragger/parse_msfragger.nf
+  Script_51e978cd6c36fa4b: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/re_annotate.nf
   Script_f7eb65d01182439c: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/msfragger/process_msfragger.nf
-Jul-17 14:03:49.596 [main] DEBUG nextflow.script.ScriptRunner - > Awaiting termination 
-Jul-17 14:03:49.596 [main] DEBUG nextflow.Session - Session await
-Jul-17 14:03:49.930 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RAW_TO_MZML (raw_to_mzml) > jobId: 275455; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/57/e6ebb88dd6a8e5601bf00cc8f384c0
-Jul-17 14:03:49.930 [Task submitter] INFO  nextflow.Session - [57/e6ebb8] Submitted process > RAW_TO_MZML (raw_to_mzml)
-Jul-17 14:03:50.461 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RAW_TO_MZML (raw_to_mzml) > jobId: 275456; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/91/7374fd1c64f3dd2b67b117eb2ef82b
-Jul-17 14:03:50.462 [Task submitter] INFO  nextflow.Session - [91/7374fd] Submitted process > RAW_TO_MZML (raw_to_mzml)
-Jul-17 14:03:51.459 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RAW_TO_MZML (raw_to_mzml) > jobId: 275457; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/28/a38d1de777b159ae362a689bf52e39
-Jul-17 14:03:51.459 [Task submitter] INFO  nextflow.Session - [28/a38d1d] Submitted process > RAW_TO_MZML (raw_to_mzml)
-Jul-17 14:04:59.414 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 275455; id: 2; name: RAW_TO_MZML (raw_to_mzml); status: COMPLETED; exit: 0; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/57/e6ebb88dd6a8e5601bf00cc8f384c0 started: 1752779034433; exited: 2025-07-17T19:04:56.132129017Z; ]
-Jul-17 14:04:59.479 [Task monitor] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'PublishDir' minSize=10; maxSize=10; workQueue=LinkedBlockingQueue[10000]; allowCoreThreadTimeout=false
-Jul-17 14:04:59.528 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 275456; id: 1; name: RAW_TO_MZML (raw_to_mzml); status: COMPLETED; exit: 0; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/91/7374fd1c64f3dd2b67b117eb2ef82b started: 1752779054413; exited: 2025-07-17T19:04:57.571772245Z; ]
-Jul-17 14:04:59.589 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RUN_MSFRAGGER (run_msfragger) > jobId: 275497; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/f7/3e43bda95be65c39739eb50a95404f
-Jul-17 14:04:59.589 [Task submitter] INFO  nextflow.Session - [f7/3e43bd] Submitted process > RUN_MSFRAGGER (run_msfragger)
-Jul-17 14:04:59.703 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RUN_MSFRAGGER (run_msfragger) > jobId: 275498; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892
-Jul-17 14:04:59.703 [Task submitter] INFO  nextflow.Session - [b6/9502fe] Submitted process > RUN_MSFRAGGER (run_msfragger)
-Jul-17 14:05:54.416 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 275457; id: 3; name: RAW_TO_MZML (raw_to_mzml); status: COMPLETED; exit: 0; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/28/a38d1de777b159ae362a689bf52e39 started: 1752779104413; exited: 2025-07-17T19:05:50.038227221Z; ]
-Jul-17 14:05:54.518 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RUN_MSFRAGGER (run_msfragger) > jobId: 275503; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007
-Jul-17 14:05:54.519 [Task submitter] INFO  nextflow.Session - [3a/e18e17] Submitted process > RUN_MSFRAGGER (run_msfragger)
-Jul-17 14:08:54.419 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 3 -- submitted tasks are shown below
-~> TaskHandler[jobId: 275497; id: 4; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/f7/3e43bda95be65c39739eb50a95404f started: -; exited: -; ]
-~> TaskHandler[jobId: 275498; id: 5; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892 started: -; exited: -; ]
-~> TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: -; exited: -; ]
-Jul-17 14:13:54.438 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 3 -- submitted tasks are shown below
-~> TaskHandler[jobId: 275497; id: 4; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/f7/3e43bda95be65c39739eb50a95404f started: -; exited: -; ]
-~> TaskHandler[jobId: 275498; id: 5; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892 started: -; exited: -; ]
-~> TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: -; exited: -; ]
-Jul-17 14:18:54.451 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 3 -- submitted tasks are shown below
-~> TaskHandler[jobId: 275497; id: 4; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/f7/3e43bda95be65c39739eb50a95404f started: -; exited: -; ]
-~> TaskHandler[jobId: 275498; id: 5; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892 started: -; exited: -; ]
-~> TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: -; exited: -; ]
-Jul-17 14:23:54.467 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 3 -- submitted tasks are shown below
-~> TaskHandler[jobId: 275497; id: 4; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/f7/3e43bda95be65c39739eb50a95404f started: -; exited: -; ]
-~> TaskHandler[jobId: 275498; id: 5; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892 started: -; exited: -; ]
-~> TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: -; exited: -; ]
-Jul-17 14:28:54.482 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 3 -- submitted tasks are shown below
-~> TaskHandler[jobId: 275497; id: 4; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/f7/3e43bda95be65c39739eb50a95404f started: -; exited: -; ]
-~> TaskHandler[jobId: 275498; id: 5; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892 started: -; exited: -; ]
-~> TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: -; exited: -; ]
-Jul-17 14:33:54.493 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 3 -- submitted tasks are shown below
-~> TaskHandler[jobId: 275497; id: 4; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/f7/3e43bda95be65c39739eb50a95404f started: -; exited: -; ]
-~> TaskHandler[jobId: 275498; id: 5; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892 started: -; exited: -; ]
-~> TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: -; exited: -; ]
-Jul-17 14:38:54.508 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 3 -- submitted tasks are shown below
-~> TaskHandler[jobId: 275497; id: 4; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/f7/3e43bda95be65c39739eb50a95404f started: -; exited: -; ]
-~> TaskHandler[jobId: 275498; id: 5; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892 started: -; exited: -; ]
-~> TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: -; exited: -; ]
-Jul-17 14:43:54.510 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 3 -- submitted tasks are shown below
-~> TaskHandler[jobId: 275497; id: 4; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/f7/3e43bda95be65c39739eb50a95404f started: -; exited: -; ]
-~> TaskHandler[jobId: 275498; id: 5; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892 started: -; exited: -; ]
-~> TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: -; exited: -; ]
-Jul-17 14:48:54.527 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 3 -- submitted tasks are shown below
-~> TaskHandler[jobId: 275497; id: 4; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/f7/3e43bda95be65c39739eb50a95404f started: -; exited: -; ]
-~> TaskHandler[jobId: 275498; id: 5; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892 started: -; exited: -; ]
-~> TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: -; exited: -; ]
-Jul-17 14:53:54.543 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 3 -- submitted tasks are shown below
-~> TaskHandler[jobId: 275497; id: 4; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/f7/3e43bda95be65c39739eb50a95404f started: -; exited: -; ]
-~> TaskHandler[jobId: 275498; id: 5; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892 started: -; exited: -; ]
-~> TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: -; exited: -; ]
-Jul-17 14:58:54.550 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 3 -- submitted tasks are shown below
-~> TaskHandler[jobId: 275497; id: 4; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/f7/3e43bda95be65c39739eb50a95404f started: -; exited: -; ]
-~> TaskHandler[jobId: 275498; id: 5; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892 started: -; exited: -; ]
-~> TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: -; exited: -; ]
-Jul-17 15:03:54.562 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 3 -- submitted tasks are shown below
-~> TaskHandler[jobId: 275497; id: 4; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/f7/3e43bda95be65c39739eb50a95404f started: -; exited: -; ]
-~> TaskHandler[jobId: 275498; id: 5; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892 started: -; exited: -; ]
-~> TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: -; exited: -; ]
-Jul-17 15:08:54.571 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 3 -- submitted tasks are shown below
-~> TaskHandler[jobId: 275497; id: 4; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/f7/3e43bda95be65c39739eb50a95404f started: -; exited: -; ]
-~> TaskHandler[jobId: 275498; id: 5; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892 started: -; exited: -; ]
-~> TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: -; exited: -; ]
-Jul-17 15:13:54.583 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 3 -- submitted tasks are shown below
-~> TaskHandler[jobId: 275497; id: 4; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/f7/3e43bda95be65c39739eb50a95404f started: -; exited: -; ]
-~> TaskHandler[jobId: 275498; id: 5; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892 started: -; exited: -; ]
-~> TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: -; exited: -; ]
-Jul-17 15:18:54.592 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 3 -- submitted tasks are shown below
-~> TaskHandler[jobId: 275497; id: 4; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/f7/3e43bda95be65c39739eb50a95404f started: -; exited: -; ]
-~> TaskHandler[jobId: 275498; id: 5; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892 started: -; exited: -; ]
-~> TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: -; exited: -; ]
-Jul-17 15:23:54.603 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 3 -- submitted tasks are shown below
-~> TaskHandler[jobId: 275497; id: 4; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/f7/3e43bda95be65c39739eb50a95404f started: -; exited: -; ]
-~> TaskHandler[jobId: 275498; id: 5; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892 started: -; exited: -; ]
-~> TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: -; exited: -; ]
-Jul-17 15:28:54.614 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 3 -- submitted tasks are shown below
-~> TaskHandler[jobId: 275497; id: 4; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/f7/3e43bda95be65c39739eb50a95404f started: -; exited: -; ]
-~> TaskHandler[jobId: 275498; id: 5; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892 started: -; exited: -; ]
-~> TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: -; exited: -; ]
-Jul-17 15:33:54.621 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 3 -- submitted tasks are shown below
-~> TaskHandler[jobId: 275497; id: 4; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/f7/3e43bda95be65c39739eb50a95404f started: -; exited: -; ]
-~> TaskHandler[jobId: 275498; id: 5; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892 started: -; exited: -; ]
-~> TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: -; exited: -; ]
-Jul-17 15:38:54.629 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 3 -- submitted tasks are shown below
-~> TaskHandler[jobId: 275497; id: 4; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/f7/3e43bda95be65c39739eb50a95404f started: -; exited: -; ]
-~> TaskHandler[jobId: 275498; id: 5; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892 started: -; exited: -; ]
-~> TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: -; exited: -; ]
-Jul-17 15:43:54.636 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 3 -- submitted tasks are shown below
-~> TaskHandler[jobId: 275497; id: 4; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/f7/3e43bda95be65c39739eb50a95404f started: -; exited: -; ]
-~> TaskHandler[jobId: 275498; id: 5; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892 started: -; exited: -; ]
-~> TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: -; exited: -; ]
-Jul-17 15:48:54.645 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 3 -- submitted tasks are shown below
-~> TaskHandler[jobId: 275497; id: 4; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/f7/3e43bda95be65c39739eb50a95404f started: -; exited: -; ]
-~> TaskHandler[jobId: 275498; id: 5; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892 started: -; exited: -; ]
-~> TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: -; exited: -; ]
-Jul-17 15:53:54.653 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 3 -- submitted tasks are shown below
-~> TaskHandler[jobId: 275497; id: 4; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/f7/3e43bda95be65c39739eb50a95404f started: -; exited: -; ]
-~> TaskHandler[jobId: 275498; id: 5; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892 started: -; exited: -; ]
-~> TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: -; exited: -; ]
-Jul-17 15:58:54.659 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 3 -- submitted tasks are shown below
-~> TaskHandler[jobId: 275497; id: 4; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/f7/3e43bda95be65c39739eb50a95404f started: -; exited: -; ]
-~> TaskHandler[jobId: 275498; id: 5; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892 started: -; exited: -; ]
-~> TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: -; exited: -; ]
-Jul-17 16:03:54.665 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 3 -- submitted tasks are shown below
-~> TaskHandler[jobId: 275497; id: 4; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/f7/3e43bda95be65c39739eb50a95404f started: -; exited: -; ]
-~> TaskHandler[jobId: 275498; id: 5; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892 started: -; exited: -; ]
-~> TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: -; exited: -; ]
-Jul-17 16:08:54.671 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 3 -- submitted tasks are shown below
-~> TaskHandler[jobId: 275497; id: 4; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/f7/3e43bda95be65c39739eb50a95404f started: -; exited: -; ]
-~> TaskHandler[jobId: 275498; id: 5; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892 started: -; exited: -; ]
-~> TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: -; exited: -; ]
-Jul-17 16:13:54.683 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 3 -- submitted tasks are shown below
-~> TaskHandler[jobId: 275497; id: 4; name: RUN_MSFRAGGER (run_msfragger); status: RUNNING; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/f7/3e43bda95be65c39739eb50a95404f started: 1752786714702; exited: -; ]
-~> TaskHandler[jobId: 275498; id: 5; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892 started: -; exited: -; ]
-~> TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: -; exited: -; ]
-Jul-17 16:16:54.695 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 275497; id: 4; name: RUN_MSFRAGGER (run_msfragger); status: COMPLETED; exit: 0; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/f7/3e43bda95be65c39739eb50a95404f started: 1752786714702; exited: 2025-07-17T21:16:50.187790004Z; ]
-Jul-17 16:16:54.839 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process PARSE_MSFRAGGER (parse_msfragger) > jobId: 277923; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/65/d3b9321f01de5747bc76917db3c6c3
-Jul-17 16:16:54.839 [Task submitter] INFO  nextflow.Session - [65/d3b932] Submitted process > PARSE_MSFRAGGER (parse_msfragger)
-Jul-17 16:16:59.700 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 277923; id: 7; name: PARSE_MSFRAGGER (parse_msfragger); status: COMPLETED; exit: 0; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/65/d3b9321f01de5747bc76917db3c6c3 started: 1752787019697; exited: 2025-07-17T21:16:59.168157319Z; ]
-Jul-17 16:16:59.786 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process PROCESS_MSFRAGGER (process_msfragger) > jobId: 277927; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/72/52ea2506579eb0def5170991f31f68
-Jul-17 16:16:59.786 [Task submitter] INFO  nextflow.Session - [72/52ea25] Submitted process > PROCESS_MSFRAGGER (process_msfragger)
-Jul-17 16:18:54.692 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 3 -- submitted tasks are shown below
-~> TaskHandler[jobId: 275498; id: 5; name: RUN_MSFRAGGER (run_msfragger); status: RUNNING; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892 started: 1752787019693; exited: -; ]
-~> TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: -; exited: -; ]
-~> TaskHandler[jobId: 277927; id: 8; name: PROCESS_MSFRAGGER (process_msfragger); status: RUNNING; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/72/52ea2506579eb0def5170991f31f68 started: 1752787079729; exited: -; ]
-Jul-17 16:21:09.704 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 277927; id: 8; name: PROCESS_MSFRAGGER (process_msfragger); status: COMPLETED; exit: 0; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/72/52ea2506579eb0def5170991f31f68 started: 1752787079729; exited: 2025-07-17T21:21:05.992105976Z; ]
-Jul-17 16:21:09.787 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process CHRONOLOGER (chronologer) > jobId: 277955; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/53/f7301fc987523896587900d8606889
-Jul-17 16:21:09.787 [Task submitter] INFO  nextflow.Session - [53/f7301f] Submitted process > CHRONOLOGER (chronologer)
-Jul-17 16:22:14.705 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 275498; id: 5; name: RUN_MSFRAGGER (run_msfragger); status: COMPLETED; exit: 0; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/b6/9502fe027934e847ff4bc7a0d66892 started: 1752787019693; exited: 2025-07-17T21:22:11.251973089Z; ]
-Jul-17 16:22:14.803 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process PARSE_MSFRAGGER (parse_msfragger) > jobId: 277961; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/e8/5153adc811dab3e66e81301d3a6728
-Jul-17 16:22:14.803 [Task submitter] INFO  nextflow.Session - [e8/5153ad] Submitted process > PARSE_MSFRAGGER (parse_msfragger)
-Jul-17 16:22:19.707 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 277961; id: 10; name: PARSE_MSFRAGGER (parse_msfragger); status: COMPLETED; exit: 0; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/e8/5153adc811dab3e66e81301d3a6728 started: 1752787339705; exited: 2025-07-17T21:22:19.215724766Z; ]
-Jul-17 16:22:19.817 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process PROCESS_MSFRAGGER (process_msfragger) > jobId: 277962; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/7c/576fc7198397ef3154ab05d05de23f
-Jul-17 16:22:19.818 [Task submitter] INFO  nextflow.Session - [7c/576fc7] Submitted process > PROCESS_MSFRAGGER (process_msfragger)
-Jul-17 16:22:39.709 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 277962; id: 11; name: PROCESS_MSFRAGGER (process_msfragger); status: COMPLETED; exit: 0; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/7c/576fc7198397ef3154ab05d05de23f started: 1752787359707; exited: 2025-07-17T21:22:39.501985498Z; ]
-Jul-17 16:22:39.814 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process CHRONOLOGER (chronologer) > jobId: 277964; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/9e/0bbb4cbb13cf459c82742228404e4b
-Jul-17 16:22:39.814 [Task submitter] INFO  nextflow.Session - [9e/0bbb4c] Submitted process > CHRONOLOGER (chronologer)
-Jul-17 16:23:54.703 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 3 -- submitted tasks are shown below
-~> TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: RUNNING; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: 1752787380749; exited: -; ]
-~> TaskHandler[jobId: 277955; id: 9; name: CHRONOLOGER (chronologer); status: RUNNING; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/53/f7301fc987523896587900d8606889 started: 1752787319723; exited: -; ]
-~> TaskHandler[jobId: 277964; id: 12; name: CHRONOLOGER (chronologer); status: RUNNING; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/9e/0bbb4cbb13cf459c82742228404e4b started: 1752787380752; exited: -; ]
-Jul-17 16:24:44.711 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 277955; id: 9; name: CHRONOLOGER (chronologer); status: COMPLETED; exit: 0; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/53/f7301fc987523896587900d8606889 started: 1752787319723; exited: 2025-07-17T21:24:41.722002463Z; ]
-Jul-17 16:24:44.827 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process FILTER_MSFRAGGER_CHRONOLOGER (filter) > jobId: 277984; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/9b/49e9f270b89424bda0e2848829d4a5
-Jul-17 16:24:44.827 [Task submitter] INFO  nextflow.Session - [9b/49e9f2] Submitted process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
-Jul-17 16:25:04.735 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 277964; id: 12; name: CHRONOLOGER (chronologer); status: COMPLETED; exit: 0; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/9e/0bbb4cbb13cf459c82742228404e4b started: 1752787380752; exited: 2025-07-17T21:25:04.299491562Z; ]
-Jul-17 16:25:04.817 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process FILTER_MSFRAGGER_CHRONOLOGER (filter) > jobId: 277985; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/38/6e247b8843c0c8255406052b3b1347
-Jul-17 16:25:04.818 [Task submitter] INFO  nextflow.Session - [38/6e247b] Submitted process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
-Jul-17 16:25:59.716 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 277984; id: 13; name: FILTER_MSFRAGGER_CHRONOLOGER (filter); status: COMPLETED; exit: 0; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/9b/49e9f270b89424bda0e2848829d4a5 started: 1752787559714; exited: 2025-07-17T21:25:59.272825243Z; ]
-Jul-17 16:26:19.714 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 277985; id: 14; name: FILTER_MSFRAGGER_CHRONOLOGER (filter); status: COMPLETED; exit: 0; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/38/6e247b8843c0c8255406052b3b1347 started: 1752787574713; exited: 2025-07-17T21:26:15.27924472Z; ]
-Jul-17 16:28:29.718 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 275503; id: 6; name: RUN_MSFRAGGER (run_msfragger); status: COMPLETED; exit: 0; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3a/e18e1746251700a77e88508f5e0007 started: 1752787380749; exited: 2025-07-17T21:28:27.425747743Z; ]
-Jul-17 16:28:29.841 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process PARSE_MSFRAGGER (parse_msfragger) > jobId: 278030; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3c/5feb456bc17d3ba7225d98fbb7fd7a
-Jul-17 16:28:29.841 [Task submitter] INFO  nextflow.Session - [3c/5feb45] Submitted process > PARSE_MSFRAGGER (parse_msfragger)
-Jul-17 16:28:39.719 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 278030; id: 15; name: PARSE_MSFRAGGER (parse_msfragger); status: COMPLETED; exit: 0; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/3c/5feb456bc17d3ba7225d98fbb7fd7a started: 1752787719716; exited: 2025-07-17T21:28:35.868361467Z; ]
-Jul-17 16:28:39.800 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process PROCESS_MSFRAGGER (process_msfragger) > jobId: 278032; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/43/c243c7903b9ed93a17fcd3245b3c64
-Jul-17 16:28:39.800 [Task submitter] INFO  nextflow.Session - [43/c243c7] Submitted process > PROCESS_MSFRAGGER (process_msfragger)
-Jul-17 16:28:54.714 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 1 -- submitted tasks are shown below
-~> TaskHandler[jobId: 278032; id: 16; name: PROCESS_MSFRAGGER (process_msfragger); status: SUBMITTED; exit: -; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/43/c243c7903b9ed93a17fcd3245b3c64 started: -; exited: -; ]
-Jul-17 16:29:04.721 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 278032; id: 16; name: PROCESS_MSFRAGGER (process_msfragger); status: COMPLETED; exit: 0; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/43/c243c7903b9ed93a17fcd3245b3c64 started: 1752787744719; exited: 2025-07-17T21:29:00.346743256Z; ]
-Jul-17 16:29:04.846 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process CHRONOLOGER (chronologer) > jobId: 278035; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/ac/a7f45b01ce1d222e2127bdf5df2095
-Jul-17 16:29:04.847 [Task submitter] INFO  nextflow.Session - [ac/a7f45b] Submitted process > CHRONOLOGER (chronologer)
-Jul-17 16:29:24.719 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 278035; id: 17; name: CHRONOLOGER (chronologer); status: COMPLETED; exit: 0; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/ac/a7f45b01ce1d222e2127bdf5df2095 started: 1752787759719; exited: 2025-07-17T21:29:21.922022727Z; ]
-Jul-17 16:29:24.803 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process FILTER_MSFRAGGER_CHRONOLOGER (filter) > jobId: 278040; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/86/12dbcf1711f56948d9df2ad2b6d13f
-Jul-17 16:29:24.803 [Task submitter] INFO  nextflow.Session - [86/12dbcf] Submitted process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
-Jul-17 16:29:39.721 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 278040; id: 18; name: FILTER_MSFRAGGER_CHRONOLOGER (filter); status: COMPLETED; exit: 0; error: -; workDir: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/work/86/12dbcf1711f56948d9df2ad2b6d13f started: 1752787774730; exited: 2025-07-17T21:29:34.868119348Z; ]
-Jul-17 16:29:39.736 [main] DEBUG nextflow.Session - Session await > all processes finished
-Jul-17 16:29:44.715 [Task monitor] DEBUG n.processor.TaskPollingMonitor - <<< barrier arrives (monitor: lsf) - terminating tasks monitor poll loop
-Jul-17 16:29:44.715 [main] DEBUG nextflow.Session - Session await > all barriers passed
-Jul-17 16:29:44.718 [main] DEBUG nextflow.util.ThreadPoolManager - Thread pool 'PublishDir' shutdown completed (hard=false)
-Jul-17 16:29:44.723 [main] INFO  nextflow.Nextflow - 
+  Script_6d8f61e6a8befa2c: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/update_nce.nf
+  Script_d4a92ede5ecead03: /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/Nextflow/./modules/backpack/triton_align.nf
+Aug-29 15:06:51.444 [main] DEBUG nextflow.script.ScriptRunner - > Awaiting termination 
+Aug-29 15:06:51.444 [main] DEBUG nextflow.Session - Session await
+Aug-29 15:06:51.661 [Actor Thread 8] INFO  nextflow.processor.TaskProcessor - [5a/144790] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:51.661 [Actor Thread 9] INFO  nextflow.processor.TaskProcessor - [24/43547e] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:51.670 [Actor Thread 5] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `msfragger_search_type` -- Initialise it to a default value eg. `params.msfragger_search_type = some_value`
+Aug-29 15:06:51.678 [Actor Thread 9] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'PublishDir' minSize=10; maxSize=10; workQueue=LinkedBlockingQueue[10000]; allowCoreThreadTimeout=false
+Aug-29 15:06:51.690 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [c3/d8a7ad] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:51.692 [Actor Thread 9] INFO  nextflow.processor.TaskProcessor - [e8/8c598a] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:51.702 [Actor Thread 9] INFO  nextflow.processor.TaskProcessor - [f6/dd21aa] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:51.703 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [8a/3fedef] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:51.705 [Actor Thread 5] INFO  nextflow.processor.TaskProcessor - [82/b9c053] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:51.709 [Actor Thread 3] INFO  nextflow.processor.TaskProcessor - [2f/948b13] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:51.764 [Actor Thread 9] INFO  nextflow.processor.TaskProcessor - [3f/2d7e98] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:51.766 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [05/67b543] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:51.766 [Actor Thread 10] INFO  nextflow.processor.TaskProcessor - [74/259332] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:51.769 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [2b/b41227] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:51.778 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [5c/817540] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:51.852 [Actor Thread 3] INFO  nextflow.processor.TaskProcessor - [4e/340b7b] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:51.865 [Actor Thread 8] INFO  nextflow.processor.TaskProcessor - [62/76771f] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:51.869 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [8b/23e87b] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:51.925 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [0e/4e82f6] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:51.925 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [4b/4f250b] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:51.998 [Actor Thread 8] INFO  nextflow.processor.TaskProcessor - [8f/ef2a90] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.006 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [1c/5f9ad4] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.006 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [32/d71ba0] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.007 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [6b/6726b9] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.017 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [71/da5d7c] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.033 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [e7/3f2569] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.034 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [fe/0bdf92] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.041 [Actor Thread 8] INFO  nextflow.processor.TaskProcessor - [37/c5b596] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.057 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [60/958da0] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.080 [Actor Thread 10] DEBUG nextflow.processor.TaskProcessor - Process PARSE_MSFRAGGER > Skipping output binding because one or more optional files are missing: fileoutparam<0:1>
+Aug-29 15:06:52.082 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [2b/dc23ad] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.086 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [0f/832f28] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.086 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [7d/5fbfaa] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.089 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [07/9598b6] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.095 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [f5/971b1d] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.122 [Actor Thread 8] INFO  nextflow.processor.TaskProcessor - [cc/ea3b25] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.130 [Actor Thread 10] INFO  nextflow.processor.TaskProcessor - [17/1be337] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.133 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [6b/73d35e] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.149 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [87/ae859a] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.150 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [d5/bfdfa6] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.150 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [11/c1d825] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.150 [Actor Thread 10] INFO  nextflow.processor.TaskProcessor - [64/5d8e88] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.151 [Actor Thread 10] DEBUG nextflow.processor.TaskProcessor - Process PARSE_MSFRAGGER > Skipping output binding because one or more optional files are missing: fileoutparam<0:1>
+Aug-29 15:06:52.152 [Actor Thread 5] INFO  nextflow.processor.TaskProcessor - [4e/6e85f1] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.152 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [a8/2261cd] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.163 [Actor Thread 8] INFO  nextflow.processor.TaskProcessor - [89/12debf] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.190 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [ac/ad81ee] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.195 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [c7/274a96] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.196 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [85/c081bc] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.204 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [a5/a5152a] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.209 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [16/520724] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.209 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [b7/c673ef] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.209 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [9f/b4d31e] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.211 [Actor Thread 10] INFO  nextflow.processor.TaskProcessor - [9a/fae336] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.220 [Actor Thread 8] INFO  nextflow.processor.TaskProcessor - [c0/1b1606] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.221 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [2f/1aba2a] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.225 [Actor Thread 5] INFO  nextflow.processor.TaskProcessor - [78/c93710] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.225 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [f6/7fd6ee] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.226 [Actor Thread 13] INFO  nextflow.processor.TaskProcessor - [d9/8185df] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.226 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [db/a12d30] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.226 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [0b/bbf98a] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.227 [Actor Thread 3] INFO  nextflow.processor.TaskProcessor - [86/678ca8] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.227 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [a8/4f3be2] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.229 [Actor Thread 20] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `ppm_tol` -- Initialise it to a default value eg. `params.ppm_tol = some_value`
+Aug-29 15:06:52.229 [Actor Thread 21] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `analyzer` -- Initialise it to a default value eg. `params.analyzer = some_value`
+Aug-29 15:06:52.229 [Actor Thread 21] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `reaction` -- Initialise it to a default value eg. `params.reaction = some_value`
+Aug-29 15:06:52.229 [Actor Thread 21] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `polarity` -- Initialise it to a default value eg. `params.polarity = some_value`
+Aug-29 15:06:52.230 [Actor Thread 21] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `min_z` -- Initialise it to a default value eg. `params.min_z = some_value`
+Aug-29 15:06:52.230 [Actor Thread 20] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `max_z` -- Initialise it to a default value eg. `params.max_z = some_value`
+Aug-29 15:06:52.230 [Actor Thread 21] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `min_iso_cs` -- Initialise it to a default value eg. `params.min_iso_cs = some_value`
+Aug-29 15:06:52.230 [Actor Thread 21] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `min_iso_target_int` -- Initialise it to a default value eg. `params.min_iso_target_int = some_value`
+Aug-29 15:06:52.235 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [05/94e515] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.236 [Actor Thread 19] INFO  nextflow.processor.TaskProcessor - [ba/ca9168] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.238 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [f5/f27027] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.239 [Actor Thread 13] INFO  nextflow.processor.TaskProcessor - [36/d5138f] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.239 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [f4/bb45f1] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.239 [Actor Thread 22] INFO  nextflow.processor.TaskProcessor - [d9/bd2a15] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.241 [Actor Thread 10] INFO  nextflow.processor.TaskProcessor - [25/426620] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.246 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [46/839ef0] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.248 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [8f/4b017a] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.248 [Actor Thread 19] INFO  nextflow.processor.TaskProcessor - [34/e4f61d] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.248 [Actor Thread 22] INFO  nextflow.processor.TaskProcessor - [55/f7c60c] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.250 [Actor Thread 3] INFO  nextflow.processor.TaskProcessor - [90/62676f] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.252 [Actor Thread 5] INFO  nextflow.processor.TaskProcessor - [15/ca854f] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.256 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [98/d18ff8] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.257 [Actor Thread 19] INFO  nextflow.processor.TaskProcessor - [c1/afbde5] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.258 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [2a/9ff84d] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.260 [Actor Thread 3] INFO  nextflow.processor.TaskProcessor - [67/3fe7a4] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.261 [Actor Thread 10] INFO  nextflow.processor.TaskProcessor - [9b/620317] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.296 [Actor Thread 18] INFO  nextflow.processor.TaskProcessor - [40/34c2da] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.297 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [6c/442247] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.299 [Actor Thread 3] INFO  nextflow.processor.TaskProcessor - [77/d60511] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.299 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [29/57669c] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.301 [Actor Thread 19] INFO  nextflow.processor.TaskProcessor - [c6/e19eab] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.301 [Actor Thread 5] INFO  nextflow.processor.TaskProcessor - [98/6a5fbb] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.302 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [6a/02c8b7] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.304 [Actor Thread 10] INFO  nextflow.processor.TaskProcessor - [8a/9eb70a] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.305 [Actor Thread 13] INFO  nextflow.processor.TaskProcessor - [c9/e6ff7e] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.305 [Actor Thread 8] INFO  nextflow.processor.TaskProcessor - [9b/dac792] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.307 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [05/46bb94] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.308 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [3b/8003d1] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.308 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [ab/fb0862] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.309 [Actor Thread 21] INFO  nextflow.processor.TaskProcessor - [0a/af5c4f] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.315 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [e4/87b04e] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.315 [Actor Thread 22] INFO  nextflow.processor.TaskProcessor - [3c/813b01] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.316 [Actor Thread 19] INFO  nextflow.processor.TaskProcessor - [5a/ecc17a] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.322 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [50/e0056a] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.322 [Actor Thread 13] INFO  nextflow.processor.TaskProcessor - [cc/163681] Cached process > QUAD (quad)
+Aug-29 15:06:52.322 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [1b/c410f2] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.323 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [88/20af2f] Cached process > QUAD (quad)
+Aug-29 15:06:52.325 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [34/25ecf5] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.329 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [99/8e368b] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.331 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [a2/e6f53d] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.331 [Actor Thread 3] INFO  nextflow.processor.TaskProcessor - [9a/f7ab69] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.332 [Actor Thread 23] INFO  nextflow.processor.TaskProcessor - [b8/0ea35c] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.332 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [fb/5729de] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.332 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [9f/06a286] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.338 [Actor Thread 5] INFO  nextflow.processor.TaskProcessor - [04/b7297e] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.344 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [7a/cae70b] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.345 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [80/2433c2] Cached process > QUAD (quad)
+Aug-29 15:06:52.346 [Actor Thread 13] INFO  nextflow.processor.TaskProcessor - [48/75ea35] Cached process > QUAD (quad)
+Aug-29 15:06:52.346 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [1f/07097d] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.347 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [d5/dc0b9a] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.348 [Actor Thread 10] INFO  nextflow.processor.TaskProcessor - [bb/326515] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.349 [Actor Thread 22] INFO  nextflow.processor.TaskProcessor - [6c/5baabf] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.349 [Actor Thread 19] INFO  nextflow.processor.TaskProcessor - [f0/18e93e] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.349 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [90/e2d03c] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.350 [Actor Thread 21] INFO  nextflow.processor.TaskProcessor - [db/2e72ef] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.359 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [15/cdc9b3] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.368 [Actor Thread 3] INFO  nextflow.processor.TaskProcessor - [d6/adfff3] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.368 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [50/f4a0f0] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.369 [Actor Thread 23] INFO  nextflow.processor.TaskProcessor - [02/8f0d0e] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.371 [Actor Thread 21] INFO  nextflow.processor.TaskProcessor - [8c/23f7d3] Cached process > QUAD (quad)
+Aug-29 15:06:52.372 [Actor Thread 19] INFO  nextflow.processor.TaskProcessor - [b0/df79a0] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.372 [Actor Thread 13] INFO  nextflow.processor.TaskProcessor - [bf/2b8063] Cached process > QUAD (quad)
+Aug-29 15:06:52.374 [Actor Thread 5] INFO  nextflow.processor.TaskProcessor - [d5/475b02] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.375 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [d6/27abf2] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.379 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [9a/81c7af] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.380 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [09/43e3f4] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.382 [Actor Thread 10] INFO  nextflow.processor.TaskProcessor - [63/2dfdbd] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.383 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [a2/a83a84] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.383 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [51/54ea1c] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.383 [Actor Thread 9] INFO  nextflow.processor.TaskProcessor - [d1/4a0cb2] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.387 [Actor Thread 5] INFO  nextflow.processor.TaskProcessor - [1a/e9f245] Cached process > QUAD (quad)
+Aug-29 15:06:52.387 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [f6/8f6bab] Cached process > QUAD (quad)
+Aug-29 15:06:52.388 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [42/abd37e] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.389 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [54/f42cc0] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.393 [Actor Thread 19] INFO  nextflow.processor.TaskProcessor - [c0/fb68ee] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.393 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [1b/9a214d] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.394 [Actor Thread 13] INFO  nextflow.processor.TaskProcessor - [02/aa9537] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.394 [Actor Thread 9] INFO  nextflow.processor.TaskProcessor - [25/b98022] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.398 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [e6/0896e3] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.399 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [f5/7b1da1] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.399 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [0f/0f691d] Cached process > QUAD (quad)
+Aug-29 15:06:52.400 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [3d/87cdb6] Cached process > QUAD (quad)
+Aug-29 15:06:52.403 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [5f/9e6d68] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.403 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [da/7346f7] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.405 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [d9/68424c] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.406 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [27/368fe9] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.406 [Actor Thread 8] INFO  nextflow.processor.TaskProcessor - [56/f1a166] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.412 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [ea/d491f8] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.413 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [bd/859d2f] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.415 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [6a/a6cdc6] Cached process > QUAD (quad)
+Aug-29 15:06:52.420 [Actor Thread 9] INFO  nextflow.processor.TaskProcessor - [36/150519] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.421 [Actor Thread 18] INFO  nextflow.processor.TaskProcessor - [82/d92255] Cached process > RE_ANNOTATE (re_annotate)
+Aug-29 15:06:52.421 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [a4/78e8b9] Cached process > QUAD (quad)
+Aug-29 15:06:52.429 [Actor Thread 19] INFO  nextflow.processor.TaskProcessor - [e4/a4eee6] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.431 [Actor Thread 11] DEBUG nextflow.processor.TaskProcessor - Process `QUAD (13)` is unable to find [UnixPath]: `/scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/59/5ef954a4298663dda79c77c357a264/quad_models.tsv` (pattern: `quad_models.tsv`)
+Aug-29 15:06:52.431 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [59/5ef954] Cached process > QUAD (quad)
+Aug-29 15:06:52.431 [Actor Thread 11] DEBUG nextflow.processor.TaskProcessor - Process QUAD > Skipping output binding because one or more optional files are missing: fileoutparam<0:3>
+Aug-29 15:06:52.441 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [e4/0314d3] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.444 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [07/c7cf65] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.444 [Actor Thread 5] INFO  nextflow.processor.TaskProcessor - [85/edcd43] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.446 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [2a/ed0124] Cached process > QUAD (quad)
+Aug-29 15:06:52.446 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [55/a95192] Cached process > RE_ANNOTATE (re_annotate)
+Aug-29 15:06:52.446 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [db/9b9e77] Cached process > RE_ANNOTATE (re_annotate)
+Aug-29 15:06:52.447 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [2f/7cdd00] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.451 [Actor Thread 19] INFO  nextflow.processor.TaskProcessor - [24/b0a803] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.453 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [9b/45c6a3] Cached process > RAW_TO_MZML (raw_to_mzml)
+Aug-29 15:06:52.454 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [b7/7d1f7f] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.456 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [f9/eecc9c] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.459 [Actor Thread 5] INFO  nextflow.processor.TaskProcessor - [21/83beed] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.460 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [74/de3c75] Cached process > RE_ANNOTATE (re_annotate)
+Aug-29 15:06:52.465 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [84/bf6e48] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.465 [Actor Thread 8] INFO  nextflow.processor.TaskProcessor - [51/cb20db] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.465 [Actor Thread 20] DEBUG nextflow.processor.TaskProcessor - Process PARSE_MSFRAGGER > Skipping output binding because one or more optional files are missing: fileoutparam<0:1>
+Aug-29 15:06:52.465 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [63/8f0099] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.471 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [88/235e55] Cached process > RE_ANNOTATE (re_annotate)
+Aug-29 15:06:52.472 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [28/e13f7e] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.476 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [00/46e28c] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.478 [Actor Thread 14] DEBUG nextflow.processor.TaskProcessor - Process `QUAD (15)` is unable to find [UnixPath]: `/scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/a1/daca63e4368bf0c0ae00bc6c97137a/quad_models.tsv` (pattern: `quad_models.tsv`)
+Aug-29 15:06:52.478 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [a1/daca63] Cached process > QUAD (quad)
+Aug-29 15:06:52.479 [Actor Thread 14] DEBUG nextflow.processor.TaskProcessor - Process QUAD > Skipping output binding because one or more optional files are missing: fileoutparam<0:3>
+Aug-29 15:06:52.481 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [9f/a5f628] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.482 [Actor Thread 7] DEBUG nextflow.processor.TaskProcessor - Process `QUAD (16)` is unable to find [UnixPath]: `/scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/38/4ccc282b401bb4eaf1cc234cb46915/quad_models.tsv` (pattern: `quad_models.tsv`)
+Aug-29 15:06:52.483 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [38/4ccc28] Cached process > QUAD (quad)
+Aug-29 15:06:52.483 [Actor Thread 7] DEBUG nextflow.processor.TaskProcessor - Process QUAD > Skipping output binding because one or more optional files are missing: fileoutparam<0:3>
+Aug-29 15:06:52.486 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [8d/f0d975] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.494 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [b6/5bf28e] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.497 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [a2/2b58ae] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.503 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [20/5bc62a] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.511 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [79/bc97c7] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.511 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [44/5f657c] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.519 [Actor Thread 8] INFO  nextflow.processor.TaskProcessor - [be/659817] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.520 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [98/727b26] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.520 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [0d/b7444a] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.526 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [94/ded6c7] Cached process > QUAD (quad)
+Aug-29 15:06:52.528 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [0d/847b5a] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.530 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [4b/04f352] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.537 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [11/811536] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.539 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [ea/5dfebb] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.546 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [07/8b73a9] Cached process > QUAD (quad)
+Aug-29 15:06:52.546 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [c8/7d5062] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.548 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [3b/71c612] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.563 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [3e/a59cc3] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.564 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [7e/9b0c96] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.565 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620381; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/c6/514e24cef8a275a658f27e64604369
+Aug-29 15:06:52.566 [Task submitter] INFO  nextflow.Session - [c6/514e24] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:06:52.571 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [4e/aa21ee] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.573 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [fe/e34d85] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.580 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [cc/97abb2] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.581 [Actor Thread 8] INFO  nextflow.processor.TaskProcessor - [1d/e40596] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.581 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [67/e56cee] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.583 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [db/73f18b] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.591 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [6b/71a4b6] Cached process > QUAD (quad)
+Aug-29 15:06:52.592 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [c8/6fe786] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.599 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [54/880844] Cached process > QUAD (quad)
+Aug-29 15:06:52.600 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [30/9036e3] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.603 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [8d/c77c54] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.603 [Actor Thread 15] DEBUG nextflow.processor.TaskProcessor - Process PARSE_MSFRAGGER > Skipping output binding because one or more optional files are missing: fileoutparam<0:1>
+Aug-29 15:06:52.609 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [a3/be257f] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.619 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [17/2e2128] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.630 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620382; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/71/12da4092427d556ecdbc27c2bd0a41
+Aug-29 15:06:52.630 [Task submitter] INFO  nextflow.Session - [71/12da40] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:06:52.631 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [17/a3ffcc] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.631 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [94/e96985] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.634 [Actor Thread 8] INFO  nextflow.processor.TaskProcessor - [63/2ff992] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.641 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [cb/f45ac0] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.646 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [1d/ee3711] Cached process > QUAD (quad)
+Aug-29 15:06:52.649 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [94/c9e389] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.651 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [4e/70f20f] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.657 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [11/a9d6dd] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.657 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [c3/5fecdb] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.668 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [b5/bbbbdb] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.669 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [a1/5e1299] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.675 [Actor Thread 8] INFO  nextflow.processor.TaskProcessor - [0b/c07183] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.675 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [ca/48d6bc] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.676 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [87/f426ec] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.677 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [73/479134] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.685 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [56/32aeac] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.686 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [80/dd197f] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.691 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [c5/d79137] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.691 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [0a/7f1747] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.692 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [21/0b1351] Cached process > QUAD (quad)
+Aug-29 15:06:52.698 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [c6/25dcfc] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.698 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [80/21b851] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.706 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [62/e0a4eb] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.707 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [a1/8f1f54] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.714 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [cb/2f1e53] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.715 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [5b/a90ef7] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.722 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [30/5c8ca2] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.727 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [ba/2e0e1e] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.729 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [28/a67895] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.731 [Actor Thread 8] INFO  nextflow.processor.TaskProcessor - [1f/6c788c] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.732 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [bf/1b5e33] Cached process > QUAD (quad)
+Aug-29 15:06:52.733 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [56/d05100] Cached process > QUAD (quad)
+Aug-29 15:06:52.744 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [89/5f75c7] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.749 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [84/190a7c] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.750 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [a8/bc595c] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.757 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [cc/88c726] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.759 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [40/ec8b25] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.767 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [84/a142ce] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.768 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [cd/74bfca] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.774 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [5a/d7f98b] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.774 [Actor Thread 8] INFO  nextflow.processor.TaskProcessor - [e9/1cd24b] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.775 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [96/1c8dcf] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.777 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [76/d744e9] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.783 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [08/c721c6] Cached process > QUAD (quad)
+Aug-29 15:06:52.788 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [ff/c00563] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.793 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [09/05082c] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.793 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [a6/9f6e0c] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.794 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [8b/46f84f] Cached process > QUAD (quad)
+Aug-29 15:06:52.800 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [c6/19cfc1] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.801 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [3f/f67369] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.809 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [dc/416707] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.811 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [59/c2e24d] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.817 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [b2/7ca04a] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.817 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [2d/f9c607] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.819 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [62/896ec9] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.824 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [48/6c5dca] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.829 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [09/b9adb0] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.830 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [f9/71af7f] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.831 [Actor Thread 8] INFO  nextflow.processor.TaskProcessor - [83/39c68e] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.834 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [d4/d9fc0c] Cached process > QUAD (quad)
+Aug-29 15:06:52.835 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [10/64e8c3] Cached process > QUAD (quad)
+Aug-29 15:06:52.839 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [26/69e299] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.840 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [3d/0ec741] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.847 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [c9/4a90a6] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.851 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [1f/2a0514] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.857 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [e4/f3e6bc] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.859 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [61/e555f3] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.864 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [91/d09138] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.864 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [32/aec17c] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.866 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [8c/75f277] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.872 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [2b/56f261] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.875 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [1a/b6175c] Cached process > QUAD (quad)
+Aug-29 15:06:52.880 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [e3/cbb09f] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.882 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [a2/6d783c] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.886 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [7b/0ac8a4] Cached process > QUAD (quad)
+Aug-29 15:06:52.887 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [36/461f8e] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.895 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [95/00f59e] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.896 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [92/0d9646] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.903 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [03/33d1dc] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.907 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [d4/7e8720] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.911 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [85/8f2074] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.913 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [8f/aff722] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.914 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [8d/fd6b2c] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.917 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [9b/c3a216] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.922 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [e1/1da2e6] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.922 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [ab/5b6890] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.926 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [37/13fb4b] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.927 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [fb/cd4c72] Cached process > QUAD (quad)
+Aug-29 15:06:52.928 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [17/b9e981] Cached process > QUAD (quad)
+Aug-29 15:06:52.932 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [2f/41304f] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.935 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [44/ac84e3] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.939 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [7e/6f29d9] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.940 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [62/f70cf9] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.947 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [c2/16166e] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.950 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [aa/adf86c] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.955 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [34/909813] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.956 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [03/dc84b5] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.957 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [78/2bcac8] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.958 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [b4/d3bc49] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:52.960 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [db/ef91a0] Cached process > QUAD (quad)
+Aug-29 15:06:52.966 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [49/da6987] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:52.971 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [53/d7681d] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.974 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [ee/03d989] Cached process > QUAD (quad)
+Aug-29 15:06:52.978 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [6c/938fe6] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:52.978 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [d1/bc6f28] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.986 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [77/3a3ea9] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:52.987 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [5d/ae8611] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:52.994 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [3a/a1785b] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:52.996 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [0e/fc5f68] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:53.001 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [09/fdf5d5] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:53.001 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [b7/06c016] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:53.003 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [17/41be6e] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:53.004 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [96/b006e1] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:53.014 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [d6/2f8e49] Cached process > QUAD (quad)
+Aug-29 15:06:53.018 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [55/c9b53f] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:53.022 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [ad/68fc44] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:53.023 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [c0/6b78e8] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:53.025 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [a2/d4855f] Cached process > QUAD (quad)
+Aug-29 15:06:53.029 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [3c/2a8885] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:53.033 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [d0/807670] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:53.039 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [e0/32e657] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:53.039 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [cb/d15563] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:53.044 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [99/a01098] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:53.045 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [58/fc21e4] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:53.048 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [f4/bf10d0] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:53.052 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [df/6b1e57] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:53.052 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [62/fd1bc4] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:53.052 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [e8/08f63b] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:53.058 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [72/464092] Cached process > QUAD (quad)
+Aug-29 15:06:53.063 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [f9/86765c] Cached process > QUAD (quad)
+Aug-29 15:06:53.066 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [57/ea14dd] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:53.067 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [42/cc4f43] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:53.073 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [d9/f3c017] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:53.074 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [74/0b612e] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:53.081 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [a2/8a4883] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:53.081 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [a7/13e2e8] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:53.089 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [97/be530a] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:53.091 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [1a/a2cbff] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:53.091 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [cb/29d100] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:53.092 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [2b/6a951c] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:53.097 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [72/ef38ad] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:53.100 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [b7/735905] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:53.102 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [e5/314503] Cached process > QUAD (quad)
+Aug-29 15:06:53.105 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [8c/0ad7d3] Cached process > QUAD (quad)
+Aug-29 15:06:53.110 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [de/c90a4a] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:53.111 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [08/c52e10] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:53.117 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [9b/db26b6] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:53.119 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [52/b27dd6] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:53.126 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [d6/fefc8c] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:53.126 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [27/c91dc9] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:53.130 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [e2/d7567a] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:53.133 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [09/3a4084] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:53.133 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [da/0ad3cb] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:53.133 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [7d/b3996e] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:53.138 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [56/ebeae7] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:53.139 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [c4/2b867f] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:53.149 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [34/690e56] Cached process > QUAD (quad)
+Aug-29 15:06:53.150 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [77/a4e2a8] Cached process > QUAD (quad)
+Aug-29 15:06:53.155 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [61/1b1378] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:53.157 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [f6/79eeb6] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:53.163 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [cc/d36ad3] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:53.163 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [d0/264a04] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:53.171 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [64/3d854c] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:53.172 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [6e/49952a] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:53.177 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [ba/c051eb] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:53.177 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [9e/f627a2] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:53.180 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [b6/8a91c6] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:53.183 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [48/3b251f] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:53.184 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [50/e73e44] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:53.184 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [0a/aa2436] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:53.191 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [4f/4675f7] Cached process > QUAD (quad)
+Aug-29 15:06:53.192 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [69/d1f9d8] Cached process > QUAD (quad)
+Aug-29 15:06:53.198 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [be/8ff74c] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:53.200 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [ac/17a20a] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:53.205 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [e1/b39580] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:53.206 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [17/ae10be] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:53.212 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [87/af2b7b] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:53.213 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [90/ecf874] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:53.219 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [aa/842adc] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:53.219 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [a6/81ffdb] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:53.221 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [a3/a41d58] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:53.223 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [15/34c200] Cached process > RUN_MSFRAGGER (run_msfragger)
+Aug-29 15:06:53.226 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [d4/1bd37c] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:53.228 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [f5/b90640] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:53.232 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [2b/ced0e5] Cached process > QUAD (quad)
+Aug-29 15:06:53.234 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [0b/40d137] Cached process > QUAD (quad)
+Aug-29 15:06:53.241 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [34/b6469f] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:53.241 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [4c/9c57e2] Cached process > PARSE_MSFRAGGER (parse_msfragger)
+Aug-29 15:06:53.248 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [fc/86c6e9] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:53.248 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [fe/c6a527] Cached process > PROCESS_MSFRAGGER (process_msfragger)
+Aug-29 15:06:53.256 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [5d/e1d420] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:53.256 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [10/ac9d69] Cached process > CHRONOLOGER (chronologer)
+Aug-29 15:06:53.263 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [fb/25ffe8] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:53.264 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [a4/a44777] Cached process > FILTER_MSFRAGGER_CHRONOLOGER (filter)
+Aug-29 15:06:53.270 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [a6/eb5c23] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:53.271 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [c3/ba4e18] Cached process > ANNOTATE (annotate)
+Aug-29 15:06:53.275 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [1e/f7afc4] Cached process > QUAD (quad)
+Aug-29 15:06:53.276 [Actor Thread 2] INFO  nextflow.processor.TaskProcessor - [05/3780c1] Cached process > QUAD (quad)
+Aug-29 15:06:53.472 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620386; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/b4/8e749932c3bea85ec89cd48c7a165d
+Aug-29 15:06:53.473 [Task submitter] INFO  nextflow.Session - [b4/8e7499] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:06:54.459 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620387; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/9e/c5e92e54c58bf79a6e305940990892
+Aug-29 15:06:54.459 [Task submitter] INFO  nextflow.Session - [9e/c5e92e] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:06:55.465 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620388; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/5a/5089441916ff90ff562d5bb1a7041f
+Aug-29 15:06:55.466 [Task submitter] INFO  nextflow.Session - [5a/508944] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:06:56.469 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620389; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/21/6eed20ddd7bce56777f96245ac0377
+Aug-29 15:06:56.469 [Task submitter] INFO  nextflow.Session - [21/6eed20] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:06:57.463 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620390; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/d8/0da9d364ac7c70b4b71c4693dead53
+Aug-29 15:06:57.463 [Task submitter] INFO  nextflow.Session - [d8/0da9d3] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:07:46.216 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620381; id: 111; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/c6/514e24cef8a275a658f27e64604369 started: 1756498016234; exited: 2025-08-29T20:07:45.104561116Z; ]
+Aug-29 15:07:46.232 [Task monitor] DEBUG nextflow.processor.TaskProcessor - Process RE_ANNOTATE > Skipping output binding because one or more optional files are missing: fileoutparam<0:2>
+Aug-29 15:07:47.068 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620394; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/d8/2d25ef5b252967063e6a1b68bae44e
+Aug-29 15:07:47.068 [Task submitter] INFO  nextflow.Session - [d8/2d25ef] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:08:51.216 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620388; id: 180; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/5a/5089441916ff90ff562d5bb1a7041f started: 1756498021216; exited: 2025-08-29T20:08:48.644532223Z; ]
+Aug-29 15:08:51.463 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620403; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/f7/5a119cb94dd9c8cb49268837a18e65
+Aug-29 15:08:51.463 [Task submitter] INFO  nextflow.Session - [f7/5a119c] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:11:56.225 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 7 -- submitted tasks are shown below
+~> TaskHandler[jobId: 620382; id: 112; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/71/12da4092427d556ecdbc27c2bd0a41 started: 1756498016237; exited: -; ]
+~> TaskHandler[jobId: 620386; id: 171; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/b4/8e749932c3bea85ec89cd48c7a165d started: 1756498021216; exited: -; ]
+~> TaskHandler[jobId: 620387; id: 172; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/9e/c5e92e54c58bf79a6e305940990892 started: 1756498021216; exited: -; ]
+~> TaskHandler[jobId: 620389; id: 184; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/21/6eed20ddd7bce56777f96245ac0377 started: 1756498021217; exited: -; ]
+~> TaskHandler[jobId: 620390; id: 186; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/d8/0da9d364ac7c70b4b71c4693dead53 started: 1756498021217; exited: -; ]
+~> TaskHandler[jobId: 620394; id: 308; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/d8/2d25ef5b252967063e6a1b68bae44e started: 1756498076217; exited: -; ]
+~> TaskHandler[jobId: 620403; id: 294; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/f7/5a119cb94dd9c8cb49268837a18e65 started: 1756498136220; exited: -; ]
+Aug-29 15:13:59.408 [Task submitter] DEBUG n.processor.TaskPollingMonitor - %% executor lsf > tasks in the submission queue: 32 -- tasks to be submitted are shown below
+~> TaskHandler[jobId: null; id: 187; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/c9/bdb7906ea2e975bfcd7207b3b171dd started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 201; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/de/aa1e8979919ddd5a06426132aa9fdf started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 206; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/6c/2aa81fe0d5f4578fc0a2d8234846c3 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 219; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/66/f568d59068a7cc2797bda33c3b3ab5 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 221; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/b8/7bed736057a60210d25f57a611c3cd started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 231; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/e2/7359537ed306829f62d029d2651de4 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 244; name: QUAD (quad); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/38/e0ba089d2d4448b39da19a8e3af5d5 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 248; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/c4/d3277ee7a76195729ff8b5c4b95a2a started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 261; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/ef/cb7dc02ac91be788595773c7e3e643 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 262; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/80/35db8b7d834c293f1e762918ef18b1 started: -; exited: -; ]
+.. remaining tasks omitted.
+Aug-29 15:16:56.238 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 7 -- submitted tasks are shown below
+~> TaskHandler[jobId: 620382; id: 112; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/71/12da4092427d556ecdbc27c2bd0a41 started: 1756498016237; exited: 2025-08-29T20:16:53.634333525Z; ]
+~> TaskHandler[jobId: 620386; id: 171; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/b4/8e749932c3bea85ec89cd48c7a165d started: 1756498021216; exited: -; ]
+~> TaskHandler[jobId: 620387; id: 172; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/9e/c5e92e54c58bf79a6e305940990892 started: 1756498021216; exited: -; ]
+~> TaskHandler[jobId: 620389; id: 184; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/21/6eed20ddd7bce56777f96245ac0377 started: 1756498021217; exited: -; ]
+~> TaskHandler[jobId: 620390; id: 186; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/d8/0da9d364ac7c70b4b71c4693dead53 started: 1756498021217; exited: -; ]
+~> TaskHandler[jobId: 620394; id: 308; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/d8/2d25ef5b252967063e6a1b68bae44e started: 1756498076217; exited: -; ]
+~> TaskHandler[jobId: 620403; id: 294; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/f7/5a119cb94dd9c8cb49268837a18e65 started: 1756498136220; exited: -; ]
+Aug-29 15:16:56.239 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620382; id: 112; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/71/12da4092427d556ecdbc27c2bd0a41 started: 1756498016237; exited: 2025-08-29T20:16:53.634333525Z; ]
+Aug-29 15:16:56.463 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620459; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/be/8f93806db7bd3f79e4b4f7e1ae9f3a
+Aug-29 15:16:56.463 [Task submitter] INFO  nextflow.Session - [be/8f9380] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:18:56.246 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620394; id: 308; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/d8/2d25ef5b252967063e6a1b68bae44e started: 1756498076217; exited: 2025-08-29T20:18:51.356374806Z; ]
+Aug-29 15:18:56.464 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620473; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/d9/fa35e7696bd22f4b018ebedec1f6c3
+Aug-29 15:18:56.464 [Task submitter] INFO  nextflow.Session - [d9/fa35e7] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:19:41.245 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620387; id: 172; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/9e/c5e92e54c58bf79a6e305940990892 started: 1756498021216; exited: 2025-08-29T20:19:36.961939611Z; ]
+Aug-29 15:19:41.249 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620389; id: 184; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/21/6eed20ddd7bce56777f96245ac0377 started: 1756498021217; exited: 2025-08-29T20:19:39.740701824Z; ]
+Aug-29 15:19:41.501 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620483; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/a2/0983b3edf5f804e8405b8003da32a2
+Aug-29 15:19:41.501 [Task submitter] INFO  nextflow.Session - [a2/0983b3] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:19:42.524 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620484; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/c7/829d6a8bbc4a3c8a15b5cad9f8a0ea
+Aug-29 15:19:42.524 [Task submitter] INFO  nextflow.Session - [c7/829d6a] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:20:01.275 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620403; id: 294; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/f7/5a119cb94dd9c8cb49268837a18e65 started: 1756498136220; exited: 2025-08-29T20:19:57.377313455Z; ]
+Aug-29 15:20:01.536 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620486; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/43/c7644262705254197037395740d198
+Aug-29 15:20:01.536 [Task submitter] INFO  nextflow.Session - [43/c76442] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:20:31.249 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620390; id: 186; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/d8/0da9d364ac7c70b4b71c4693dead53 started: 1756498021217; exited: 2025-08-29T20:20:30.934982626Z; ]
+Aug-29 15:20:31.476 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620492; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/a9/feaa5f2756e6670c0a346bc4404de9
+Aug-29 15:20:31.476 [Task submitter] INFO  nextflow.Session - [a9/feaa5f] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:21:06.402 [Task submitter] DEBUG n.processor.TaskPollingMonitor - %% executor lsf > tasks in the submission queue: 26 -- tasks to be submitted are shown below
+~> TaskHandler[jobId: null; id: 187; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/c9/bdb7906ea2e975bfcd7207b3b171dd started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 201; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/de/aa1e8979919ddd5a06426132aa9fdf started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 206; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/6c/2aa81fe0d5f4578fc0a2d8234846c3 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 219; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/66/f568d59068a7cc2797bda33c3b3ab5 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 221; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/b8/7bed736057a60210d25f57a611c3cd started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 231; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/e2/7359537ed306829f62d029d2651de4 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 244; name: QUAD (quad); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/38/e0ba089d2d4448b39da19a8e3af5d5 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 248; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/c4/d3277ee7a76195729ff8b5c4b95a2a started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 261; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/ef/cb7dc02ac91be788595773c7e3e643 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 262; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/80/35db8b7d834c293f1e762918ef18b1 started: -; exited: -; ]
+.. remaining tasks omitted.
+Aug-29 15:21:56.253 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 7 -- submitted tasks are shown below
+~> TaskHandler[jobId: 620386; id: 171; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/b4/8e749932c3bea85ec89cd48c7a165d started: 1756498021216; exited: -; ]
+~> TaskHandler[jobId: 620459; id: 340; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/be/8f93806db7bd3f79e4b4f7e1ae9f3a started: 1756498621263; exited: -; ]
+~> TaskHandler[jobId: 620473; id: 280; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/d9/fa35e7696bd22f4b018ebedec1f6c3 started: 1756498741269; exited: -; ]
+~> TaskHandler[jobId: 620483; id: 421; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/a2/0983b3edf5f804e8405b8003da32a2 started: 1756498786247; exited: -; ]
+~> TaskHandler[jobId: 620484; id: 436; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/c7/829d6a8bbc4a3c8a15b5cad9f8a0ea started: 1756498786249; exited: -; ]
+~> TaskHandler[jobId: 620486; id: 343; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/43/c7644262705254197037395740d198 started: 1756498806248; exited: -; ]
+~> TaskHandler[jobId: 620492; id: 373; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/a9/feaa5f2756e6670c0a346bc4404de9 started: 1756498836251; exited: -; ]
+Aug-29 15:22:11.257 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620484; id: 436; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/c7/829d6a8bbc4a3c8a15b5cad9f8a0ea started: 1756498786249; exited: 2025-08-29T20:22:10.858833829Z; ]
+Aug-29 15:22:11.468 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620499; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/b9/54ff55b944efa7087ee6df74fe8a9e
+Aug-29 15:22:11.468 [Task submitter] INFO  nextflow.Session - [b9/54ff55] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:22:41.259 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620459; id: 340; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/be/8f93806db7bd3f79e4b4f7e1ae9f3a started: 1756498621263; exited: 2025-08-29T20:22:38.461826386Z; ]
+Aug-29 15:22:41.468 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620510; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/8f/f0c2b415a626e1adc2d07bdd8c45b8
+Aug-29 15:22:41.468 [Task submitter] INFO  nextflow.Session - [8f/f0c2b4] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:23:41.258 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620386; id: 171; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/b4/8e749932c3bea85ec89cd48c7a165d started: 1756498021216; exited: 2025-08-29T20:23:38.136652015Z; ]
+Aug-29 15:23:41.469 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620519; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/66/f568d59068a7cc2797bda33c3b3ab5
+Aug-29 15:23:41.470 [Task submitter] INFO  nextflow.Session - [66/f568d5] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:26:06.266 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620473; id: 280; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/d9/fa35e7696bd22f4b018ebedec1f6c3 started: 1756498741269; exited: 2025-08-29T20:26:04.958156849Z; ]
+Aug-29 15:26:06.468 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620542; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/16/eeba44db751a21ce84cec55c9990cf
+Aug-29 15:26:06.469 [Task submitter] INFO  nextflow.Session - [16/eeba44] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:26:41.402 [Task submitter] DEBUG n.processor.TaskPollingMonitor - %% executor lsf > tasks in the submission queue: 22 -- tasks to be submitted are shown below
+~> TaskHandler[jobId: null; id: 187; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/c9/bdb7906ea2e975bfcd7207b3b171dd started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 201; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/de/aa1e8979919ddd5a06426132aa9fdf started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 206; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/6c/2aa81fe0d5f4578fc0a2d8234846c3 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 221; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/b8/7bed736057a60210d25f57a611c3cd started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 231; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/e2/7359537ed306829f62d029d2651de4 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 244; name: QUAD (quad); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/38/e0ba089d2d4448b39da19a8e3af5d5 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 248; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/c4/d3277ee7a76195729ff8b5c4b95a2a started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 261; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/ef/cb7dc02ac91be788595773c7e3e643 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 262; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/80/35db8b7d834c293f1e762918ef18b1 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 295; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/60/6a6b96b20bc78b58d88656da6c5b67 started: -; exited: -; ]
+.. remaining tasks omitted.
+Aug-29 15:26:56.264 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 7 -- submitted tasks are shown below
+~> TaskHandler[jobId: 620483; id: 421; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/a2/0983b3edf5f804e8405b8003da32a2 started: 1756498786247; exited: -; ]
+~> TaskHandler[jobId: 620486; id: 343; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/43/c7644262705254197037395740d198 started: 1756498806248; exited: -; ]
+~> TaskHandler[jobId: 620492; id: 373; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/a9/feaa5f2756e6670c0a346bc4404de9 started: 1756498836251; exited: -; ]
+~> TaskHandler[jobId: 620499; id: 311; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/b9/54ff55b944efa7087ee6df74fe8a9e started: 1756498936254; exited: -; ]
+~> TaskHandler[jobId: 620510; id: 374; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/8f/f0c2b415a626e1adc2d07bdd8c45b8 started: 1756498971259; exited: -; ]
+~> TaskHandler[jobId: 620519; id: 219; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/66/f568d59068a7cc2797bda33c3b3ab5 started: 1756499026259; exited: -; ]
+~> TaskHandler[jobId: 620542; id: 276; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/16/eeba44db751a21ce84cec55c9990cf started: 1756499171262; exited: -; ]
+Aug-29 15:27:46.268 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620510; id: 374; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/8f/f0c2b415a626e1adc2d07bdd8c45b8 started: 1756498971259; exited: 2025-08-29T20:27:44.957583885Z; ]
+Aug-29 15:27:46.473 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620557; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/8a/e3edc1ba695f90f46bf781a6631dce
+Aug-29 15:27:46.473 [Task submitter] INFO  nextflow.Session - [8a/e3edc1] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:28:41.272 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620492; id: 373; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/a9/feaa5f2756e6670c0a346bc4404de9 started: 1756498836251; exited: 2025-08-29T20:28:39.259127168Z; ]
+Aug-29 15:28:41.471 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620563; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/72/4744316491b8a5e1929453c04e8b96
+Aug-29 15:28:41.471 [Task submitter] INFO  nextflow.Session - [72/474431] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:28:56.269 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620486; id: 343; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/43/c7644262705254197037395740d198 started: 1756498806248; exited: 2025-08-29T20:28:55.184309601Z; ]
+Aug-29 15:28:56.574 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process QUAD (quad) > jobId: 620567; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/38/e0ba089d2d4448b39da19a8e3af5d5
+Aug-29 15:28:56.575 [Task submitter] INFO  nextflow.Session - [38/e0ba08] Submitted process > QUAD (quad)
+Aug-29 15:29:06.270 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620567; id: 244; name: QUAD (quad); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/38/e0ba089d2d4448b39da19a8e3af5d5 started: 1756499341295; exited: 2025-08-29T20:29:06.040562282Z; ]
+Aug-29 15:29:06.463 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620569; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/70/39c2092a1b8ddbbfb5d04f60c09cb2
+Aug-29 15:29:06.463 [Task submitter] INFO  nextflow.Session - [70/39c209] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:31:43.402 [Task submitter] DEBUG n.processor.TaskPollingMonitor - %% executor lsf > tasks in the submission queue: 19 -- tasks to be submitted are shown below
+~> TaskHandler[jobId: null; id: 187; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/c9/bdb7906ea2e975bfcd7207b3b171dd started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 201; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/de/aa1e8979919ddd5a06426132aa9fdf started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 206; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/6c/2aa81fe0d5f4578fc0a2d8234846c3 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 221; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/b8/7bed736057a60210d25f57a611c3cd started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 231; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/e2/7359537ed306829f62d029d2651de4 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 248; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/c4/d3277ee7a76195729ff8b5c4b95a2a started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 261; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/ef/cb7dc02ac91be788595773c7e3e643 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 262; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/80/35db8b7d834c293f1e762918ef18b1 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 295; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/60/6a6b96b20bc78b58d88656da6c5b67 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 326; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/4f/ccb88df79b814706566639acdf3cb1 started: -; exited: -; ]
+.. remaining tasks omitted.
+Aug-29 15:31:56.275 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 7 -- submitted tasks are shown below
+~> TaskHandler[jobId: 620483; id: 421; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/a2/0983b3edf5f804e8405b8003da32a2 started: 1756498786247; exited: -; ]
+~> TaskHandler[jobId: 620499; id: 311; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/b9/54ff55b944efa7087ee6df74fe8a9e started: 1756498936254; exited: -; ]
+~> TaskHandler[jobId: 620519; id: 219; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/66/f568d59068a7cc2797bda33c3b3ab5 started: 1756499026259; exited: -; ]
+~> TaskHandler[jobId: 620542; id: 276; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/16/eeba44db751a21ce84cec55c9990cf started: 1756499171262; exited: -; ]
+~> TaskHandler[jobId: 620557; id: 448; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/8a/e3edc1ba695f90f46bf781a6631dce started: 1756499271269; exited: -; ]
+~> TaskHandler[jobId: 620563; id: 327; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/72/4744316491b8a5e1929453c04e8b96 started: 1756499326271; exited: -; ]
+~> TaskHandler[jobId: 620569; id: 406; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/70/39c2092a1b8ddbbfb5d04f60c09cb2 started: 1756499351269; exited: -; ]
+Aug-29 15:32:41.280 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620569; id: 406; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/70/39c2092a1b8ddbbfb5d04f60c09cb2 started: 1756499351269; exited: 2025-08-29T20:32:38.237741057Z; ]
+Aug-29 15:32:41.471 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620687; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/c9/bdb7906ea2e975bfcd7207b3b171dd
+Aug-29 15:32:41.471 [Task submitter] INFO  nextflow.Session - [c9/bdb790] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:33:31.281 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620542; id: 276; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/16/eeba44db751a21ce84cec55c9990cf started: 1756499171262; exited: 2025-08-29T20:33:28.395571599Z; ]
+Aug-29 15:33:31.468 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620695; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/82/afa9f842013b77f3e1dcfa4b85e3b1
+Aug-29 15:33:31.469 [Task submitter] INFO  nextflow.Session - [82/afa9f8] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:33:56.285 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620563; id: 327; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/72/4744316491b8a5e1929453c04e8b96 started: 1756499326271; exited: 2025-08-29T20:33:51.998743376Z; ]
+Aug-29 15:33:56.510 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620696; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/e2/7359537ed306829f62d029d2651de4
+Aug-29 15:33:56.510 [Task submitter] INFO  nextflow.Session - [e2/735953] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:35:36.290 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620687; id: 187; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/c9/bdb7906ea2e975bfcd7207b3b171dd started: 1756499566282; exited: 2025-08-29T20:35:34.823675917Z; ]
+Aug-29 15:35:36.464 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620707; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/60/6a6b96b20bc78b58d88656da6c5b67
+Aug-29 15:35:36.464 [Task submitter] INFO  nextflow.Session - [60/6a6b96] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:36:06.290 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620483; id: 421; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/a2/0983b3edf5f804e8405b8003da32a2 started: 1756498786247; exited: 2025-08-29T20:36:04.846129058Z; ]
+Aug-29 15:36:06.461 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620714; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/80/35db8b7d834c293f1e762918ef18b1
+Aug-29 15:36:06.461 [Task submitter] INFO  nextflow.Session - [80/35db8b] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:36:26.289 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620519; id: 219; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/66/f568d59068a7cc2797bda33c3b3ab5 started: 1756499026259; exited: 2025-08-29T20:36:25.022207665Z; ]
+Aug-29 15:36:26.509 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620719; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/2d/4bb5449f98048661a72cc1a4323162
+Aug-29 15:36:26.509 [Task submitter] INFO  nextflow.Session - [2d/4bb544] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:36:55.407 [Task submitter] DEBUG n.processor.TaskPollingMonitor - %% executor lsf > tasks in the submission queue: 13 -- tasks to be submitted are shown below
+~> TaskHandler[jobId: null; id: 201; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/de/aa1e8979919ddd5a06426132aa9fdf started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 206; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/6c/2aa81fe0d5f4578fc0a2d8234846c3 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 221; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/b8/7bed736057a60210d25f57a611c3cd started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 248; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/c4/d3277ee7a76195729ff8b5c4b95a2a started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 261; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/ef/cb7dc02ac91be788595773c7e3e643 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 326; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/4f/ccb88df79b814706566639acdf3cb1 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 356; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/95/ef498a6a234c49d1072dc77cab0c03 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 360; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/7c/1cc230a021750b983c37f212db3ea9 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 389; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/6d/a9e560eb9e4932e1d8de776734e93a started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 390; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/d4/215e10cbb42ad35a7cf3c791d21d7b started: -; exited: -; ]
+.. remaining tasks omitted.
+Aug-29 15:36:56.288 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 7 -- submitted tasks are shown below
+~> TaskHandler[jobId: 620499; id: 311; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/b9/54ff55b944efa7087ee6df74fe8a9e started: 1756498936254; exited: -; ]
+~> TaskHandler[jobId: 620557; id: 448; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/8a/e3edc1ba695f90f46bf781a6631dce started: 1756499271269; exited: -; ]
+~> TaskHandler[jobId: 620695; id: 405; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/82/afa9f842013b77f3e1dcfa4b85e3b1 started: 1756499621282; exited: -; ]
+~> TaskHandler[jobId: 620696; id: 231; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/e2/7359537ed306829f62d029d2651de4 started: 1756499641308; exited: -; ]
+~> TaskHandler[jobId: 620707; id: 295; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/60/6a6b96b20bc78b58d88656da6c5b67 started: 1756499741289; exited: -; ]
+~> TaskHandler[jobId: 620714; id: 262; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/80/35db8b7d834c293f1e762918ef18b1 started: 1756499771290; exited: -; ]
+~> TaskHandler[jobId: 620719; id: 422; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/2d/4bb5449f98048661a72cc1a4323162 started: 1756499791290; exited: -; ]
+Aug-29 15:38:56.293 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620499; id: 311; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/b9/54ff55b944efa7087ee6df74fe8a9e started: 1756498936254; exited: 2025-08-29T20:38:51.465585857Z; ]
+Aug-29 15:38:56.475 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620744; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/c4/d3277ee7a76195729ff8b5c4b95a2a
+Aug-29 15:38:56.475 [Task submitter] INFO  nextflow.Session - [c4/d3277e] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:39:06.295 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620707; id: 295; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/60/6a6b96b20bc78b58d88656da6c5b67 started: 1756499741289; exited: 2025-08-29T20:39:04.448594972Z; ]
+Aug-29 15:39:06.466 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620746; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/de/aa1e8979919ddd5a06426132aa9fdf
+Aug-29 15:39:06.466 [Task submitter] INFO  nextflow.Session - [de/aa1e89] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:41:16.301 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620719; id: 422; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/2d/4bb5449f98048661a72cc1a4323162 started: 1756499791290; exited: 2025-08-29T20:41:14.121193554Z; ]
+Aug-29 15:41:16.501 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620765; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/0a/44cc84ac7101862cfbafe4427ad385
+Aug-29 15:41:16.501 [Task submitter] INFO  nextflow.Session - [0a/44cc84] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:41:26.301 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620557; id: 448; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/8a/e3edc1ba695f90f46bf781a6631dce started: 1756499271269; exited: 2025-08-29T20:41:22.640550506Z; ]
+Aug-29 15:41:26.563 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620767; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/d4/215e10cbb42ad35a7cf3c791d21d7b
+Aug-29 15:41:26.563 [Task submitter] INFO  nextflow.Session - [d4/215e10] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:41:56.299 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 7 -- submitted tasks are shown below
+~> TaskHandler[jobId: 620695; id: 405; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/82/afa9f842013b77f3e1dcfa4b85e3b1 started: 1756499621282; exited: -; ]
+~> TaskHandler[jobId: 620696; id: 231; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/e2/7359537ed306829f62d029d2651de4 started: 1756499641308; exited: -; ]
+~> TaskHandler[jobId: 620714; id: 262; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/80/35db8b7d834c293f1e762918ef18b1 started: 1756499771290; exited: -; ]
+~> TaskHandler[jobId: 620744; id: 248; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/c4/d3277ee7a76195729ff8b5c4b95a2a started: 1756499941387; exited: -; ]
+~> TaskHandler[jobId: 620746; id: 201; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/de/aa1e8979919ddd5a06426132aa9fdf started: 1756499951295; exited: -; ]
+~> TaskHandler[jobId: 620765; id: 437; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/0a/44cc84ac7101862cfbafe4427ad385 started: 1756500081301; exited: -; ]
+~> TaskHandler[jobId: 620767; id: 390; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/d4/215e10cbb42ad35a7cf3c791d21d7b started: 1756500091300; exited: -; ]
+Aug-29 15:42:04.403 [Task submitter] DEBUG n.processor.TaskPollingMonitor - %% executor lsf > tasks in the submission queue: 9 -- tasks to be submitted are shown below
+~> TaskHandler[jobId: null; id: 206; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/6c/2aa81fe0d5f4578fc0a2d8234846c3 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 221; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/b8/7bed736057a60210d25f57a611c3cd started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 261; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/ef/cb7dc02ac91be788595773c7e3e643 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 326; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/4f/ccb88df79b814706566639acdf3cb1 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 356; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/95/ef498a6a234c49d1072dc77cab0c03 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 360; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/7c/1cc230a021750b983c37f212db3ea9 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 389; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/6d/a9e560eb9e4932e1d8de776734e93a started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 449; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/88/1abba5986b909d9a28677afddb1351 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 450; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/10/17e206be1424785b177909274b51c1 started: -; exited: -; ]
+Aug-29 15:42:26.303 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620695; id: 405; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/82/afa9f842013b77f3e1dcfa4b85e3b1 started: 1756499621282; exited: 2025-08-29T20:42:25.347012444Z; ]
+Aug-29 15:42:26.476 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620777; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/4f/ccb88df79b814706566639acdf3cb1
+Aug-29 15:42:26.477 [Task submitter] INFO  nextflow.Session - [4f/ccb88d] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:43:46.311 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620744; id: 248; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/c4/d3277ee7a76195729ff8b5c4b95a2a started: 1756499941387; exited: 2025-08-29T20:43:45.897131689Z; ]
+Aug-29 15:43:46.505 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620784; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/ef/cb7dc02ac91be788595773c7e3e643
+Aug-29 15:43:46.505 [Task submitter] INFO  nextflow.Session - [ef/cb7dc0] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:44:11.308 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620696; id: 231; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/e2/7359537ed306829f62d029d2651de4 started: 1756499641308; exited: 2025-08-29T20:44:10.595232727Z; ]
+Aug-29 15:44:11.499 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620788; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/88/1abba5986b909d9a28677afddb1351
+Aug-29 15:44:11.499 [Task submitter] INFO  nextflow.Session - [88/1abba5] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:46:01.314 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620784; id: 261; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/ef/cb7dc02ac91be788595773c7e3e643 started: 1756500231310; exited: 2025-08-29T20:45:58.057433917Z; ]
+Aug-29 15:46:01.467 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620802; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/6c/2aa81fe0d5f4578fc0a2d8234846c3
+Aug-29 15:46:01.467 [Task submitter] INFO  nextflow.Session - [6c/2aa81f] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:46:56.314 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 7 -- submitted tasks are shown below
+~> TaskHandler[jobId: 620714; id: 262; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/80/35db8b7d834c293f1e762918ef18b1 started: 1756499771290; exited: -; ]
+~> TaskHandler[jobId: 620746; id: 201; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/de/aa1e8979919ddd5a06426132aa9fdf started: 1756499951295; exited: -; ]
+~> TaskHandler[jobId: 620765; id: 437; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/0a/44cc84ac7101862cfbafe4427ad385 started: 1756500081301; exited: -; ]
+~> TaskHandler[jobId: 620767; id: 390; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/d4/215e10cbb42ad35a7cf3c791d21d7b started: 1756500091300; exited: -; ]
+~> TaskHandler[jobId: 620777; id: 326; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/4f/ccb88df79b814706566639acdf3cb1 started: 1756500151306; exited: -; ]
+~> TaskHandler[jobId: 620788; id: 449; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/88/1abba5986b909d9a28677afddb1351 started: 1756500256311; exited: -; ]
+~> TaskHandler[jobId: 620802; id: 206; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/6c/2aa81fe0d5f4578fc0a2d8234846c3 started: 1756500366311; exited: -; ]
+Aug-29 15:47:06.401 [Task submitter] DEBUG n.processor.TaskPollingMonitor - %% executor lsf > tasks in the submission queue: 5 -- tasks to be submitted are shown below
+~> TaskHandler[jobId: null; id: 221; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/b8/7bed736057a60210d25f57a611c3cd started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 356; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/95/ef498a6a234c49d1072dc77cab0c03 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 360; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/7c/1cc230a021750b983c37f212db3ea9 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 389; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/6d/a9e560eb9e4932e1d8de776734e93a started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 450; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/10/17e206be1424785b177909274b51c1 started: -; exited: -; ]
+Aug-29 15:47:46.320 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620767; id: 390; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/d4/215e10cbb42ad35a7cf3c791d21d7b started: 1756500091300; exited: 2025-08-29T20:47:42.435555715Z; ]
+Aug-29 15:47:46.462 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620817; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/10/17e206be1424785b177909274b51c1
+Aug-29 15:47:46.463 [Task submitter] INFO  nextflow.Session - [10/17e206] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:48:36.321 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620817; id: 450; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/10/17e206be1424785b177909274b51c1 started: 1756500471320; exited: 2025-08-29T20:48:32.923106562Z; ]
+Aug-29 15:48:36.338 [Task monitor] DEBUG nextflow.processor.TaskProcessor - Process RE_ANNOTATE > Skipping output binding because one or more optional files are missing: fileoutparam<0:2>
+Aug-29 15:48:36.469 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620821; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/95/ef498a6a234c49d1072dc77cab0c03
+Aug-29 15:48:36.469 [Task submitter] INFO  nextflow.Session - [95/ef498a] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:50:06.350 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620765; id: 437; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/0a/44cc84ac7101862cfbafe4427ad385 started: 1756500081301; exited: 2025-08-29T20:50:03.978739324Z; ]
+Aug-29 15:50:06.514 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620836; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/b8/7bed736057a60210d25f57a611c3cd
+Aug-29 15:50:06.514 [Task submitter] INFO  nextflow.Session - [b8/7bed73] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:51:56.323 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 7 -- submitted tasks are shown below
+~> TaskHandler[jobId: 620714; id: 262; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/80/35db8b7d834c293f1e762918ef18b1 started: 1756499771290; exited: -; ]
+~> TaskHandler[jobId: 620746; id: 201; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/de/aa1e8979919ddd5a06426132aa9fdf started: 1756499951295; exited: -; ]
+~> TaskHandler[jobId: 620777; id: 326; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/4f/ccb88df79b814706566639acdf3cb1 started: 1756500151306; exited: -; ]
+~> TaskHandler[jobId: 620788; id: 449; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/88/1abba5986b909d9a28677afddb1351 started: 1756500256311; exited: -; ]
+~> TaskHandler[jobId: 620802; id: 206; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/6c/2aa81fe0d5f4578fc0a2d8234846c3 started: 1756500366311; exited: -; ]
+~> TaskHandler[jobId: 620821; id: 356; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/95/ef498a6a234c49d1072dc77cab0c03 started: 1756500521319; exited: -; ]
+~> TaskHandler[jobId: 620836; id: 221; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/b8/7bed736057a60210d25f57a611c3cd started: 1756500616324; exited: -; ]
+Aug-29 15:52:08.401 [Task submitter] DEBUG n.processor.TaskPollingMonitor - %% executor lsf > tasks in the submission queue: 2 -- tasks to be submitted are shown below
+~> TaskHandler[jobId: null; id: 360; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/7c/1cc230a021750b983c37f212db3ea9 started: -; exited: -; ]
+~> TaskHandler[jobId: null; id: 389; name: RE_ANNOTATE (re_annotate); status: NEW; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/6d/a9e560eb9e4932e1d8de776734e93a started: -; exited: -; ]
+Aug-29 15:52:46.329 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620746; id: 201; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/de/aa1e8979919ddd5a06426132aa9fdf started: 1756499951295; exited: 2025-08-29T20:52:41.452401908Z; ]
+Aug-29 15:52:46.472 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620851; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/6d/a9e560eb9e4932e1d8de776734e93a
+Aug-29 15:52:46.472 [Task submitter] INFO  nextflow.Session - [6d/a9e560] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:53:01.327 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620821; id: 356; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/95/ef498a6a234c49d1072dc77cab0c03 started: 1756500521319; exited: 2025-08-29T20:53:00.01815993Z; ]
+Aug-29 15:53:01.496 [Task submitter] DEBUG nextflow.executor.GridTaskHandler - [LSF] submitted process RE_ANNOTATE (re_annotate) > jobId: 620853; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/7c/1cc230a021750b983c37f212db3ea9
+Aug-29 15:53:01.496 [Task submitter] INFO  nextflow.Session - [7c/1cc230] Submitted process > RE_ANNOTATE (re_annotate)
+Aug-29 15:53:06.350 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620802; id: 206; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/6c/2aa81fe0d5f4578fc0a2d8234846c3 started: 1756500366311; exited: 2025-08-29T20:53:04.975408449Z; ]
+Aug-29 15:54:06.331 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620714; id: 262; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/80/35db8b7d834c293f1e762918ef18b1 started: 1756499771290; exited: 2025-08-29T20:54:03.998323941Z; ]
+Aug-29 15:56:56.331 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 5 -- submitted tasks are shown below
+~> TaskHandler[jobId: 620777; id: 326; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/4f/ccb88df79b814706566639acdf3cb1 started: 1756500151306; exited: -; ]
+~> TaskHandler[jobId: 620788; id: 449; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/88/1abba5986b909d9a28677afddb1351 started: 1756500256311; exited: -; ]
+~> TaskHandler[jobId: 620836; id: 221; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/b8/7bed736057a60210d25f57a611c3cd started: 1756500616324; exited: -; ]
+~> TaskHandler[jobId: 620851; id: 389; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/6d/a9e560eb9e4932e1d8de776734e93a started: 1756500771329; exited: -; ]
+~> TaskHandler[jobId: 620853; id: 360; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/7c/1cc230a021750b983c37f212db3ea9 started: 1756500786354; exited: -; ]
+Aug-29 15:57:56.337 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620777; id: 326; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/4f/ccb88df79b814706566639acdf3cb1 started: 1756500151306; exited: 2025-08-29T20:57:55.65155855Z; ]
+Aug-29 15:59:41.340 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620788; id: 449; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/88/1abba5986b909d9a28677afddb1351 started: 1756500256311; exited: 2025-08-29T20:59:40.45280744Z; ]
+Aug-29 16:00:56.338 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620853; id: 360; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/7c/1cc230a021750b983c37f212db3ea9 started: 1756500786354; exited: 2025-08-29T21:00:52.144775188Z; ]
+Aug-29 16:01:26.343 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620836; id: 221; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/b8/7bed736057a60210d25f57a611c3cd started: 1756500616324; exited: 2025-08-29T21:01:22.626598347Z; ]
+Aug-29 16:01:56.340 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 1 -- submitted tasks are shown below
+~> TaskHandler[jobId: 620851; id: 389; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/6d/a9e560eb9e4932e1d8de776734e93a started: 1756500771329; exited: -; ]
+Aug-29 16:06:56.346 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor lsf > tasks to be completed: 1 -- submitted tasks are shown below
+~> TaskHandler[jobId: 620851; id: 389; name: RE_ANNOTATE (re_annotate); status: RUNNING; exit: -; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/6d/a9e560eb9e4932e1d8de776734e93a started: 1756500771329; exited: -; ]
+Aug-29 16:08:01.353 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[jobId: 620851; id: 389; name: RE_ANNOTATE (re_annotate); status: COMPLETED; exit: 0; error: -; workDir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/work/6d/a9e560eb9e4932e1d8de776734e93a started: 1756500771329; exited: 2025-08-29T21:07:56.628527607Z; ]
+Aug-29 16:08:01.372 [main] DEBUG nextflow.Session - Session await > all processes finished
+Aug-29 16:08:06.347 [Task monitor] DEBUG n.processor.TaskPollingMonitor - <<< barrier arrives (monitor: lsf) - terminating tasks monitor poll loop
+Aug-29 16:08:06.348 [main] DEBUG nextflow.Session - Session await > all barriers passed
+Aug-29 16:08:06.354 [main] DEBUG nextflow.util.ThreadPoolManager - Thread pool 'PublishDir' shutdown completed (hard=false)
+Aug-29 16:08:06.359 [main] INFO  nextflow.Nextflow - 
     =======================================================
     Pipeline completed!
     =======================================================
     Status    : SUCCESS
-    Duration  : 2h 25m 57s
-    Output dir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/results/phospho
+    Duration  : 1h 1m 17s
+    Output dir: /scratch1/fs1/d.goldfarb/Vivian/Nextflow/results/mixed_mods
     
     ✓ All processes completed successfully
     =======================================================
     
-Jul-17 16:29:44.728 [main] DEBUG n.trace.WorkflowStatsObserver - Workflow completed > WorkflowStats[succeededCount=18; failedCount=0; ignoredCount=0; cachedCount=0; pendingCount=0; submittedCount=0; runningCount=0; retriesCount=0; abortedCount=0; succeedDuration=1h 22m 4s; failedDuration=0ms; cachedDuration=0ms;loadCpus=0; loadMemory=0; peakRunning=3; peakCpus=8; peakMemory=80 GB; ]
-Jul-17 16:29:44.887 [main] DEBUG nextflow.cache.CacheDB - Closing CacheDB done
-Jul-17 16:29:44.919 [main] DEBUG nextflow.util.ThreadPoolManager - Thread pool 'FileTransfer' shutdown completed (hard=false)
-Jul-17 16:29:44.920 [main] DEBUG nextflow.script.ScriptRunner - > Execution complete -- Goodbye
+Aug-29 16:08:06.363 [main] DEBUG n.trace.WorkflowStatsObserver - Workflow completed > WorkflowStats[succeededCount=42; failedCount=0; ignoredCount=0; cachedCount=408; pendingCount=0; submittedCount=0; runningCount=0; retriesCount=0; abortedCount=0; succeedDuration=12h 6m 1s; failedDuration=0ms; cachedDuration=2d 2h 53m 3s;loadCpus=0; loadMemory=0; peakRunning=7; peakCpus=14; peakMemory=140 GB; ]
+Aug-29 16:08:06.460 [main] DEBUG nextflow.cache.CacheDB - Closing CacheDB done
+Aug-29 16:08:06.490 [main] DEBUG nextflow.util.ThreadPoolManager - Thread pool 'FileTransfer' shutdown completed (hard=false)
+Aug-29 16:08:06.490 [main] DEBUG nextflow.script.ScriptRunner - > Execution complete -- Goodbye

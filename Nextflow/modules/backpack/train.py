@@ -53,7 +53,7 @@ else:
 
 # Debug output
 print(f"mod_config loaded: {mod_config}")
-print(f"L57.0214 in mdic: {'L57.0214' in D.mdic}")
+#print(f"L57.0214 in mdic: {'L57.0214' in D.mdic}")
 print(f"mdic keys: {list(D.mdic.keys())}")
 print(f"mdic size: {len(D.mdic)}")
 
@@ -113,7 +113,8 @@ class MirrorPlotCallback(L.Callback):
         val_dataset = dm.getAltimeterDataset("val")
         
         entry = val_dataset.get_target_plot(0)
-        [sample, targ, mask, seq, mod, charge, nce, min_mz, max_mz, LOD, weight, moverz, annotated] = entry
+        #[sample, targ, mask, seq, mod, charge, nce, min_mz, max_mz, LOD, weight, moverz, annotated] = entry
+        [sample, targ, mask, seq, mod, charge, nce, min_mz, max_mz, LOD, moverz, annotated] = entry
         
         trainer.model.eval()
         with torch.no_grad():
@@ -197,7 +198,8 @@ class MirrorPlotCallback(L.Callback):
     
     def mirrorplot(self, entry, pred, mzpred, ionspred, pl_module, maxnorm=True, save=True):
 
-        [sample, targ, mask, seq, mod, charge, nce, min_mz, max_mz, LOD, weight, mz, annotated] = entry
+        #[sample, targ, mask, seq, mod, charge, nce, min_mz, max_mz, LOD, weight, mz, annotated] = entry
+        [sample, targ, mask, seq, mod, charge, nce, min_mz, max_mz, LOD, mz, annotated] = entry
 
         plt.close('all')
 

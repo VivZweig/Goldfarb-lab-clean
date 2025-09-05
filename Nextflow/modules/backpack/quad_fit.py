@@ -29,25 +29,92 @@ parser = argparse.ArgumentParser(
 parser.add_argument("msp_path")
 parser.add_argument("raw_path")
 parser.add_argument("out_path")
+parser.add_argument("--max-zero-intensity-ratio", type=float, default=0.8, 
+                   help="Maximum ratio of scans with zero center isotope intensity before terminating (default: 0.8)")
+parser.add_argument("--min-scans-check", type=int, default=100,
+                   help="Minimum number of scans to process before checking failure ratio (default: 100)")
 args = parser.parse_args()
 
 if not os.path.exists(args.out_path): os.makedirs(args.out_path)
+
+# Tracking variables for early termination
+zero_intensity_count = 0
+total_scans_processed = 0
     
 def processFile(file, raw_path):
+    global zero_intensity_count, total_scans_processed
+    
     filename = file.split('/')[-1]
-    print(filename)
+    print("Processing file: {}".format(filename))
     
     cal_date = extractCal(raw_path)
     
-    with open(os.path.join(args.out_path, filename + ".quad"), 'w') as outfile:
-        #outfile.write("\t".join(["z", "mz", "center_iso", "ratio_index", "ratio"]))
-        for i, scan in enumerate(msp.read_msp_file(file)):
-            if i > 0 and i % 10000 == 0: print(i)
-            
-            if scan.getAnnotatedBasePeakIntensity() <= 0: continue
-            
-            scan = fit_scan(scan, cal_date, outfile)
+    scan_count = 0
+    successful_scans = 0
+    failed_scans = 0
     
+    with open(os.path.join(args.out_path, filename + ".quad"), 'w') as outfile:
+        for i, scan in enumerate(msp.read_msp_file(file)):
+            if i > 0 and i % 10000 == 0: 
+                print("Processed {} scans".format(i))
+            
+            if scan.getAnnotatedBasePeakIntensity() <= 0: 
+                continue
+            
+            scan_count += 1
+            total_scans_processed += 1
+            
+            try:
+                result_scan = fit_scan(scan, cal_date, outfile)
+                if result_scan is not None:
+                    successful_scans += 1
+                else:
+                    failed_scans += 1
+            except Exception as e:
+                print("Error processing scan {}: {}".format(scan_count, str(e)))
+                failed_scans += 1
+                continue
+            
+            # Check for early termination after processing minimum number of scans
+            if (total_scans_processed >= args.min_scans_check and 
+                total_scans_processed % 50 == 0):  # Check every 50 scans after minimum
+                
+                zero_ratio = float(zero_intensity_count) / float(total_scans_processed)
+                
+                if zero_ratio > args.max_zero_intensity_ratio:
+                    print("TERMINATING: Too many scans with zero center isotope intensity")
+                    print("  Zero intensity scans: {} / {} ({:.1%})".format(
+                        zero_intensity_count, total_scans_processed, zero_ratio))
+                    print("  Threshold exceeded: {:.1%}".format(args.max_zero_intensity_ratio))
+                    print("  This file appears to have systematic issues with isotope detection")
+                    
+                    # Create a marker file to indicate early termination
+                    marker_file = os.path.join(args.out_path, filename + ".terminated")
+                    with open(marker_file, 'w') as marker:
+                        marker.write("File terminated due to excessive zero center isotope intensity\n")
+                        marker.write("Zero intensity ratio: {:.3f}\n".format(zero_ratio))
+                        marker.write("Scans processed: {}\n".format(total_scans_processed))
+                        marker.write("Threshold: {:.3f}\n".format(args.max_zero_intensity_ratio))
+                    
+                    # Exit with a specific code to indicate early termination
+                    sys.exit(2)
+    
+    print("Processing Summary:")
+    print("  Total scans with base peak: {}".format(scan_count))
+    print("  Successfully processed: {}".format(successful_scans))
+    print("  Failed processing: {}".format(failed_scans))
+    print("  Zero center isotope intensity: {} ({:.1%})".format(
+        zero_intensity_count, float(zero_intensity_count) / float(total_scans_processed) if total_scans_processed > 0 else 0))
+    
+    # Check if we have enough successful scans for meaningful analysis
+    if successful_scans < 10:
+        print("WARNING: Very few successful scans ({}) - results may not be reliable".format(successful_scans))
+        # Create a marker file to indicate insufficient data
+        marker_file = os.path.join(args.out_path, filename + ".insufficient_data")
+        with open(marker_file, 'w') as marker:
+            marker.write("File processed but has insufficient successful scans\n")
+            marker.write("Successful scans: {}\n".format(successful_scans))
+            marker.write("Total scans: {}\n".format(scan_count))
             
 def extractCal(file):
      # extract calibration date
@@ -82,6 +149,7 @@ def get_clean_frags(scan):
                     clean_frags.remove(annot_name)
     return clean_frags
 
+# skips if no isotopes are observed
 def get_observed_isotopes(scan, frags, max_iso):
     frag2isotopes = defaultdict(lambda: np.zeros(max_iso+1))
     frag2annot = dict()
@@ -90,7 +158,13 @@ def get_observed_isotopes(scan, frags, max_iso):
             annot = annot_list.entries[0]
             annot_name = annot.getName()
             if annot_name not in frags: continue
-            if annot.isotope > max_iso: continue
+            
+            # Fix: Check if isotope is None before comparison
+            if annot.isotope is None:
+                continue  # Skip annotations without isotope information
+            if annot.isotope > max_iso: 
+                continue
+                
             frag2isotopes[annot_name][annot.isotope] = scan.spectrum[i].getIntensity()
             frag2annot[annot_name] = annot
     return frag2isotopes, frag2annot
@@ -118,6 +192,8 @@ def get_center_isotope(scan, min_iso, max_iso):
     return best_iso
             
 def fit_scan(scan, cal_date, outfile):
+    global zero_intensity_count
+    
     # get isotope range
     max_iso = scan.getMaxIsotope()
     min_iso = scan.getMinIsotope()
@@ -136,14 +212,20 @@ def fit_scan(scan, cal_date, outfile):
     
     frag2isotopes_init, frag2annot = get_observed_isotopes(scan, clean_frags, max_iso)
     
-    
     # get the top X% abundant fragments
     frag_sums_init = [(frag, sum(frag2isotopes_init[frag])) for frag in frag2isotopes_init]
     frag_sums_init = sorted(frag_sums_init, key=lambda tup: -tup[1])
+    
+    # Check if we have any fragments at all
+    if len(frag_sums_init) == 0:
+        return None
+    
     total = sum([frag[1] for frag in frag_sums_init])
     prefix_sums = [sum([frag_sums_init[j][1] for j in range(0,i+1)])/total for i in range(len(frag_sums_init))]    
     last_index = bisect.bisect_left(prefix_sums, 0.25) + 1
     
+    # Ensure last_index doesn't exceed the length of frag_sums_init
+    last_index = min(last_index, len(frag_sums_init))
     
     frag2isotopes = dict()
     frag_sums = []
@@ -159,7 +241,6 @@ def fit_scan(scan, cal_date, outfile):
         
     last_index = len(frag2isotopes)
     if last_index == 0: return
-        
 
     # build matrix
     num_iso = (max_iso - min_iso) + 1
@@ -258,7 +339,7 @@ def fit_scan(scan, cal_date, outfile):
         return
         
     if x[center_iso-min_iso] == 0:
-        print("Center isotope has zero intensity")
+        zero_intensity_count += 1
         return
     
     # Check if theoretical distribution is valid
@@ -279,6 +360,7 @@ def fit_scan(scan, cal_date, outfile):
         if ratio_theo <= 0.25 or ratio_theo >= 4: continue
         
         ratio = x[i] / x[center_iso-min_iso]
+        efficiency = ratio / ratio_theo
         
         try:
             outfile.write("\t".join([str(scan.fileMetaData.created_date),
@@ -286,26 +368,13 @@ def fit_scan(scan, cal_date, outfile):
                                      str(scan.metaData.z),
                                      str(cal_date),
                                      str((scan.metaData.monoMz + (((oms.Constants.C13C12_MASSDIFF_U * i) + min_iso) / scan.metaData.z)) - scan.metaData.isoCenter),
-                                     str(ratio / ratio_theo)]))
+                                     str(efficiency)]))
             outfile.write("\n")
         except Exception as e:
             print("Error writing output: " + str(e))
             continue
     
-    # if x_theo.shape[0] < 2: return
-    # if x.shape[0] < 2: return
-    # if x[0] == 0: return
-    
-    
-    # ratio_theo = x_theo[1] / x_theo[0]
-    # ratio = x[1] / x[0]
-    # outfile.write("\t".join([str(scan.fileMetaData.created_date),
-    #                          str(scan.metaData.isoCenter),
-    #                          str(scan.metaData.z),
-    #                          str(min_iso) + "-" + str(max_iso),
-    #                          str((scan.metaData.monoMz + (oms.Constants.C13C12_MASSDIFF_U / scan.metaData.z)) - scan.metaData.isoCenter),
-    #                          str(ratio / ratio_theo)]))
-    # outfile.write("\n")
-    
-    
+    return True
+
+# Run the main processing
 processFile(args.msp_path, args.raw_path)

@@ -4,7 +4,6 @@ NCE Alignment Script - Modified to match NCE_align.py logic
 Aligns theoretical NCE values with optimal NCE based on spectral angle comparison
 between predicted (from Triton spline coefficients) and observed spectra.
 """
-
 import argparse
 import re
 import pandas as pd
@@ -508,20 +507,23 @@ def save_debug_data(debug_data, output_prefix):
     df['observed_intensity'] = np.round(df['observed_intensity'].astype(float), 2)
     
     df.to_csv(debug_file, index=False)
-    print("Debug data saved to: {}".format(debug_file))
-    print("Debug data contains {} ion records".format(len(df)))
+    #print("Debug data saved to: {}".format(debug_file))
+    #print("Debug data contains {} ion records".format(len(df)))
 
 
-def save_results(offsets, valid_NCEs, num_precursors, num_scans, output_file, filename, precursors):
+def save_results(offsets, valid_NCEs, num_precursors, num_scans, output_file, filename, precursors, filtered_precursors=None):
     """Save results in the same format as NCE_align.py."""
     target_NCEs = determine_target_NCEs(filename)
     
     # Only include target NCEs that are actually present in valid_NCEs
     present_target_NCEs = [nce for nce in target_NCEs if nce in valid_NCEs]
     
-    # Get representative date and instrument info from precursors
+    # Use filtered_precursors if available, otherwise fall back to all precursors
+    precursors_to_check = filtered_precursors if filtered_precursors is not None else precursors
+    
+    # Get representative date and instrument info from precursors (prefer filtered)
     sample_precursor = None
-    for precursor in precursors:
+    for precursor in precursors_to_check:
         if precursor.get('created_date') and precursor.get('instrument_id'):
             sample_precursor = precursor
             break
@@ -534,12 +536,19 @@ def save_results(offsets, valid_NCEs, num_precursors, num_scans, output_file, fi
         created_date_str = "NA"
         instrument_id = "unknown"
     
-    # Check if any precursor has a cal_date
+    # Check if any precursor has a cal_date (prefer filtered_precursors)
     cal_date_str = "NA"
-    for precursor in precursors:
+    for precursor in precursors_to_check:
         if precursor.get('cal_date'):
             cal_date_str = precursor['cal_date'].strftime('%Y-%m-%d')
             break
+    
+    # If no cal_date found and we're using filtered_precursors, also check all precursors
+    if cal_date_str == "NA" and filtered_precursors is not None:
+        for precursor in precursors:
+            if precursor.get('cal_date'):
+                cal_date_str = precursor['cal_date'].strftime('%Y-%m-%d')
+                break
     
     with open(output_file, "w") as outfile:
         # Write header with calibrated_nce column
@@ -560,6 +569,9 @@ def save_results(offsets, valid_NCEs, num_precursors, num_scans, output_file, fi
     print("Offsets: {}".format(offsets))
     print("Precursors per NCE: {}".format(num_precursors))
     print("Scans per NCE: {}".format(num_scans))
+    print("Using {} precursors for date/instrument info".format(
+        "filtered" if filtered_precursors is not None else "all"
+    ))
 
 
 def main():
@@ -598,16 +610,15 @@ def main():
         filtered_precursors, predictions_by_name, knots
     )
     
-    # Save results - pass precursors for date extraction
+    # Save results - pass both precursors and filtered_precursors
     filename = os.path.basename(args.deisotoped_msp).split('.')[0]
     output_file = "{}.NCE".format(args.output_prefix)
-    save_results(offsets, valid_NCEs, num_precursors, num_scans, output_file, filename, precursors)
+    save_results(offsets, valid_NCEs, num_precursors, num_scans, output_file, filename, precursors, filtered_precursors)
     
     # Save debug data
     save_debug_data(debug_data, args.output_prefix)
     
     print("Complete!")
-
 
 if __name__ == "__main__":
     main()

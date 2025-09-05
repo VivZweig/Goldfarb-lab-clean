@@ -11,12 +11,14 @@ process TRITON_ALIGN {
     script:
     def base_name = triton_parsed.baseName.replaceAll('_parsed', '')
     """
+    echo "=== Running triton_align.py ==="
     # Run NCE alignment
     python3 ${projectDir}/modules/backpack/triton_align.py \\
         ${deisotoped_msp} \\
         ${triton_parsed} \\
         --knots_file ${knots} \\
         --output_prefix ${base_name}
+    echo "=== triton_align.py finished ==="
     
     # Rename output files to include task index
     mv ${base_name}.NCE ${task.index}_${base_name}.NCE

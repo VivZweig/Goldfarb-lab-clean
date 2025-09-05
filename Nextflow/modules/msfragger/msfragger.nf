@@ -41,7 +41,7 @@ process RUN_MSFRAGGER {
     cp ${workflow_file} temp_workflow.workflow
 
     # Edit workflow with Python script
-    python3 /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/MSFragger/filter_by_PTM.py temp_workflow.workflow ${mzml_file} ${search_type} ${num_mods} ${database_path}
+    python3 /storage1/fs1/d.goldfarb/Active/RIS_Goldfarb_Lab/Users/Vivian/MSFragger/filter_by_PTM.py temp_workflow.workflow ${mzml_file} ${num_mods} ${database_path} ${search_type}
 
     # Run FragPipe
     \$FRAGPIPE_CMD --headless \\

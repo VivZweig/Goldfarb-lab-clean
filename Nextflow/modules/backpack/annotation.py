@@ -30,18 +30,19 @@ IMMONIUM_ION_FORMULA = {
     'IY' : "C8H9NO"
 }
 
+# Enhanced phosphate formula dictionary to handle multiple losses
 PHOSPHATE_FORMULAS = {
     'HPO3': 'HPO3',
     'H3PO4': 'H3PO4', 
-    'H5PO5': 'H5PO5',
-    'H7PO6': 'H7PO6',
-    '2HPO3': 'H2P2O6',     # 2 * HPO3
-    '2H3PO4': 'H6P2O8',    # 2 * H3PO4
-    '2H5PO5': 'H10P2O10',  # 2 * H5PO5
-    '3H3PO4': 'H9P3O12'    # 3 * H3PO4
+    'H2P2O6': 'H2P2O6',        # 2 * HPO3
+    'H6P2O8': 'H6P2O8',        # 2 * H3PO4
+    'H3P3O9': 'H3P3O9',        # 3 * HPO3
+    'H9P3O12': 'H9P3O12',      # 3 * H3PO4
+    'H4P4O12': 'H4P4O12',      # 4 * HPO3
+    'H12P4O16': 'H12P4O16',    # 4 * H3PO4
+    'H5P5O15': 'H5P5O15',      # 5 * HPO3
+    'H15P5O20': 'H15P5O20',    # 5 * H3PO4
 }
-
-
 class annotation:
     
     def __init__(self, name, NL, NG, frag_z, frag_iso, error):
@@ -51,7 +52,7 @@ class annotation:
         self.z = frag_z
         self.isotope = frag_iso
         self.error = error
-        self._cached_mass = None  # Add this line to store modified mass
+        self._cached_mass = None
         self.length = None
         if self.name[0] in "abcxyz":
             self.length = int(self.name[1:])
@@ -70,7 +71,7 @@ class annotation:
             error = float(entry.split("/")[-1][:-3])
             entry = entry.split("/")[0]
         else:
-            error = 0.0#None
+            error = 0.0
         
         # get fragment isotope
         isotope = entry.split("+")[-1]
@@ -152,7 +153,6 @@ class annotation:
         else:
             return frag_formula.getMonoWeight()
     
-    
     def getMZ(self, pep):
         frag_formula = self.getEmpiricalFormula(pep)
         
@@ -188,6 +188,35 @@ class annotation:
             out += "+" + "+".join(self.NG)
         return out
     
+    def _parse_phosphate_formula(self, phosphate_loss):
+        """
+        Parse phosphate loss strings to get the correct chemical formula.
+        Handles formats like 'HPO3', '2HPO3', 'H3PO4', '2H3PO4', etc.
+        """
+        # Check if it's a predefined phosphate formula
+        if phosphate_loss in PHOSPHATE_FORMULAS:
+            return PHOSPHATE_FORMULAS[phosphate_loss]
+        
+        # Handle numbered phosphate losses (e.g., "2HPO3", "3H3PO4")
+        match = re.match(r'^(\d+)(.+)$', phosphate_loss)
+        if match:
+            count = int(match.group(1))
+            base_formula = match.group(2)
+            
+            if base_formula in PHOSPHATE_FORMULAS:
+                # Calculate the multiplied formula
+                base_emp_formula = oms.EmpiricalFormula(PHOSPHATE_FORMULAS[base_formula])
+                result_formula = oms.EmpiricalFormula()
+                
+                # Multiply each element by the count
+                for element, count_elem in base_emp_formula.getElementalComposition().items():
+                    result_formula.setElementalComposition({element: count_elem * count})
+                
+                return result_formula.toString()
+        
+        # If not a recognized phosphate loss, return as-is for standard processing
+        return phosphate_loss
+    
     def getEmpiricalFormula(self, pep):
         # get elemental composition
         if self.name[0] == "p":
@@ -214,7 +243,7 @@ class annotation:
             frag_formula = oms.EmpiricalFormula(IMMONIUM_ION_FORMULA[self.name])
             frag_formula.setCharge(self.z)
         
-        # Apply neutral losses and gains by calculating mass difference
+        # Enhanced neutral loss/gain handling with better phosphate support
         if self.NL or self.NG:
             try:
                 base_mass = frag_formula.getMonoWeight()
@@ -222,14 +251,21 @@ class annotation:
                 # Subtract neutral losses
                 if self.NL:
                     for nl in self.NL:
-                        if nl in PHOSPHATE_FORMULAS:
-                            nl_formula = oms.EmpiricalFormula(PHOSPHATE_FORMULAS[nl])
+                        # Check if it's a phosphate loss first
+                        if any(phos in nl for phos in ['HPO', 'H3PO4', 'H5PO5', 'H7PO6']):
+                            formula_string = self._parse_phosphate_formula(nl)
+                            nl_formula = oms.EmpiricalFormula(formula_string)
                             base_mass -= nl_formula.getMonoWeight()
+                            #print("DEBUG: Applied phosphate loss {} -> {}, mass loss: {:.4f}".format(nl, formula_string, nl_formula.getMonoWeight()))
                         elif nl[0].isdigit():
+                            # Handle numbered losses (e.g., "2H2O", "3NH3")
                             nl_count = int(re.search("^\d*", nl).group(0))
-                            nl_formula = oms.EmpiricalFormula(nl[len(str(nl_count)):])
+                            nl_base = nl[len(str(nl_count)):]
+                            nl_formula = oms.EmpiricalFormula(nl_base)
                             base_mass -= nl_count * nl_formula.getMonoWeight()
+                            #print("DEBUG: Applied {}x {} loss, total mass loss: {:.4f}".format(nl_count, nl_base, nl_count * nl_formula.getMonoWeight()))
                         else:
+                            # Standard single losses (H2O, NH3, CO, etc.)
                             nl_formula = oms.EmpiricalFormula(nl)
                             base_mass -= nl_formula.getMonoWeight()
                 
@@ -238,24 +274,24 @@ class annotation:
                     for ng in self.NG:
                         if ng[0].isdigit():
                             ng_count = int(re.search("^\d*", ng).group(0))
-                            ng_formula = oms.EmpiricalFormula(ng[len(str(ng_count)):])
+                            ng_base = ng[len(str(ng_count)):]
+                            ng_formula = oms.EmpiricalFormula(ng_base)
                             base_mass += ng_count * ng_formula.getMonoWeight()
                         else:
                             ng_formula = oms.EmpiricalFormula(ng)
                             base_mass += ng_formula.getMonoWeight()
                 
-                # Store the modified mass in our annotation object
+                # Store the modified mass
                 self._cached_mass = base_mass
                 
             except Exception as e:
-                print("Warning: Could not apply neutral losses/gains: {}".format(e))
+                #print("Warning: Could not apply neutral losses/gains for {}: {}".format(self.getNLString(), e))
                 self._cached_mass = None
         else:
             self._cached_mass = None
         
         return frag_formula
 
-    
     def getTheoreticalIsotopeDistribution(self, pep, iso2efficiency):
         
         pep_formula = pep.getFormula()
@@ -279,9 +315,7 @@ class annotation:
                 for iso_index in range(len(frag_iso_dist.getContainer())):
                     weighted_frag_dist[iso_index] += pep_iso_dist.getContainer()[iso].getIntensity() * iso2efficiency[iso] * frag_iso_dist.getContainer()[iso_index].getIntensity()
                     if isnan(weighted_frag_dist[iso_index]):
-                        #frag_start = int(self.name[4:].split(">")[0])
                         print(pep_formula.toString(), frag_formula.toString(), self.getIsoName(), pep.toString(), self.length)
-                        #print(pep_formula.toString(), frag_formula.toString(), self.getIsoName(), pep.toString(), frag_start, self.length, pep.getSubsequence(frag_start, self.length).toString())
 
         return weighted_frag_dist
     
@@ -291,9 +325,6 @@ class annotation:
     def getMostAbundantIsotopes(self, pep, iso2efficiency, threshold=0.8):
         isotope_dist = self.getTheoreticalIsotopeDistribution(pep, iso2efficiency)
         return [i for i, prob in enumerate(isotope_dist) if prob/max(isotope_dist) >= threshold]
-            
-             
-
 
 class annotation_list:
     def __init__(self, annotations):

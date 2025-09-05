@@ -77,9 +77,12 @@ class AltimeterDataset(Dataset):
             idx = idx.tolist()
 
         samples, info = self.input_from_str(self.labels[idx])
-        seq, mod, charge, nce, min_mz, max_mz, LOD, weight = info
+        #seq, mod, charge, nce, min_mz, max_mz, LOD, weight = info
+        seq, mod, charge, nce, min_mz, max_mz, LOD = info
         targ, _, mask = self.target(self.worked_id2fdata[worker_id], self.positions[idx], return_mz=False)
-        sample = {'samples': samples, 'targ': targ, 'mask': mask, 'seq': seq, 'mod': mod, 'charge': charge, 'nce': nce, 'min_mz': min_mz, 'max_mz': max_mz, 'LOD': LOD, 'weight': weight}
+        #sample = {'samples': samples, 'targ': targ, 'mask': mask, 'seq': seq, 'mod': mod, 'charge': charge, 'nce': nce, 'min_mz': min_mz, 'max_mz': max_mz, 'LOD': LOD, 'weight': weight}
+        sample = {'samples': samples, 'targ': targ, 'mask': mask, 'seq': seq, 'mod': mod, 'charge': charge, 'nce': nce, 'min_mz': min_mz, 'max_mz': max_mz, 'LOD': LOD}
+
 
         if self.transform:
             sample = self.transform(sample)
@@ -88,24 +91,28 @@ class AltimeterDataset(Dataset):
     
     def get_target_plot(self, idx):
         samples, info = self.input_from_str(self.labels[idx])
-        seq, mod, charge, nce, min_mz, max_mz, LOD, weight = info
+        #seq, mod, charge, nce, min_mz, max_mz, LOD, weight = info
+        seq, mod, charge, nce, min_mz, max_mz, LOD = info
         targ, moverz, annotated, mask = self.target_plot(self.worked_id2fdata[0], self.positions[idx])
         
-        return [samples, targ, mask, seq, mod, charge, nce, min_mz, max_mz, LOD, weight, moverz, annotated]
+        #return [samples, targ, mask, seq, mod, charge, nce, min_mz, max_mz, LOD, weight, moverz, annotated]
+        return [samples, targ, mask, seq, mod, charge, nce, min_mz, max_mz, LOD, moverz, annotated]
     
     def input_from_str(self, strings):
         [seq,other] = strings.split('/')
         osplit = other.split("_")
        
-        [charge, mod, nce, scan_range, LOD, weight] = osplit
+        #[charge, mod, nce, scan_range, LOD, weight] = osplit
+        [charge, mod, nce, scan_range, LOD] = osplit
         charge = int(charge)
         nce = float(nce[3:])
         min_mz = float(scan_range.split("-")[0])
         max_mz = float(scan_range.split("-")[1])
         LOD = float(LOD)
-        weight = float(weight)
+        #weight = float(weight)
             
-        info = (seq, mod, charge, nce, min_mz, max_mz, LOD, weight)
+        #info = (seq, mod, charge, nce, min_mz, max_mz, LOD, weight)
+        info = (seq, mod, charge, nce, min_mz, max_mz, LOD)
         out = self.inptsr(info)
         return out, info
     
@@ -225,7 +232,8 @@ class AltimeterDataset(Dataset):
               Only outputs a) if not self.embed
 
         """
-        (seq, mod, charge, nce, _, _, _, _) = info
+        #(seq, mod, charge, nce, _, _, _, _) = info
+        (seq, mod, charge, nce, _, _, _) = info
         output = torch.zeros((self.channels, self.D.seq_len), dtype=torch.float32)
         
         # Sequence
@@ -341,15 +349,48 @@ class AltimeterDataset(Dataset):
                 ):
                 # Do not write if a/b/y is longer than length-1 of peptide
                 a = False
-            if ('H3PO4' in ion):
+                
+            ### Added this stuff 
+
+            PHOSPHATE_FORMULAS = {
+                'HPO3',
+                'H3PO4', 
+                'H2P2O6',        # 2 * HPO3
+                'H6P2O8',       # 2 * H3PO4
+                'H3P3O9',        # 3 * HPO3
+                '3H9P3O12',      # 3 * H3PO4
+                'H4P4O12',       # 4 * HPO3
+                'H12P4O16',     # 4 * H3PO4
+                'H5P5O15',       # 5 * HPO3
+                'H15P5O20',     # 5 * H3PO4
+            }
+
+            # Extract base phosphate formula and multiplier from ion name
+            base_phosphate_formula = None
+            phosphate_multiplier = 1
+
+            # Check for phosphate formulas in ion name and extract multiplier
+            for phosphate_formula in PHOSPHATE_FORMULAS.keys():
+                if phosphate_formula in ion:
+                    if phosphate_formula[0].isdigit():
+                        phosphate_multiplier = int(re.search(r'^\d+', phosphate_formula).group(0))
+                        base_phosphate_formula = phosphate_formula[len(str(phosphate_multiplier)):]
+                    else:
+                        phosphate_multiplier = 1
+                        base_phosphate_formula = phosphate_formula
+                    break
+
+            # Execute H3PO4 check if H3PO4 is the base formula (after multiplier extraction)
+            if base_phosphate_formula == 'H3PO4':
                 # Do not write Phospho specific neutrals for non-phosphopeptide
-                nl_count = 1
+                nl_count = phosphate_multiplier  # Use extracted multiplier as base count
                 for nl in annot.NL:
-                    if 'CH4SO' in nl:
+                    if 'H3PO4' in nl:
                         if nl[0].isdigit():
-                            nl_count = int(re.search("^\d*", nl).group(0))
-                if sum(['Phospho' == mod for mod in mods]) < nl_count:
+                            nl_count = int(re.search(r"^\d*", nl).group(0))
+                if self.getModCount(seq, ion, ext, 'Phospho', modlst) < nl_count:
                     a = False
+
             if ('CH4SO' in ion):
                 nl_count = 1
                 for nl in annot.NL:

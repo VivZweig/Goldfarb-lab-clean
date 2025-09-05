@@ -120,5 +120,6 @@ process CHRONOLOGER {
         echo "WARNING: Chronologer did not produce expected output"
         exit 1
     fi
+
     """
 }

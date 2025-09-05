@@ -2,13 +2,13 @@ process ANNOTATE {
     tag "annotate"
     label "annotate"
 
-    publishDir "${params.outdir}/annotate/", mode: 'symlink'
+    publishDir "${params.outdir}/annotate/", mode: 'copy'
 
     input: 
     tuple path(raw_file), path(filtered_results)
 
     output: 
-    tuple path(raw_file), path("*.msp")
+    tuple path(raw_file), path(filtered_results), path("*.msp")
 
     script: 
     """

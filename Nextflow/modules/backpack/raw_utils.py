@@ -126,13 +126,19 @@ def getMS2ScanMetaData(rawFile, scan_id, scanEvent, scanFilter, peptide, ppm_tol
     return MS2MetaData(key2val)
 
 def evalQuad(model, offset):
-    if offset < 0:
-        a = model.left_a
-        b = model.left_b
-    else:
-        a = model.right_a
-        b = model.right_b
-    return 1 / (1 + pow(abs(offset)/a, 2*b))
+    try:
+        if offset < 0:
+            a = float(model['left_a'])  # Use bracket notation for pandas Series
+            b = float(model['left_b'])
+        else:
+            a = float(model['right_a'])
+            b = float(model['right_b'])
+        return 1 / (1 + pow(abs(offset)/a, 2*b))
+    except (KeyError, AttributeError, TypeError, ValueError) as e:
+        print("ERROR in evalQuad with model access: {}".format(e))
+        print("Model type: {}".format(type(model)))
+        print("Model index: {}".format(model.index.tolist() if hasattr(model, 'index') else 'No index'))
+        return 1.0  # Fallback to full efficiency
 
 def computeIsoEfficiency(quad_model, iso_center, target_mz, target_z):
     iso2eff = dict()

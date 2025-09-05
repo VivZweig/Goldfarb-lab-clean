@@ -34,11 +34,11 @@ def convert_modifications_to_unimod(peptide, mod_part):
         '+16': 'UNIMOD:35',        # Oxidation (M) - SUPPORTED
     }
     
-    print("DEBUG convert_modifications: peptide={}, mod_part={}".format(peptide, mod_part), file=sys.stderr)
+    #print("DEBUG convert_modifications: peptide={}, mod_part={}".format(peptide, mod_part), file=sys.stderr)
     
     # Remove leading digits and underscores
     clean_mod_part = re.sub(r'^\d+_?', '', mod_part)
-    print("DEBUG: Cleaned mod_part: {}".format(clean_mod_part), file=sys.stderr)
+    #print("DEBUG: Cleaned mod_part: {}".format(clean_mod_part), file=sys.stderr)
     
     # Extract individual modifications
     supported_modifications = []
@@ -49,17 +49,17 @@ def convert_modifications_to_unimod(peptide, mod_part):
     mod_pattern = r'\((\d+),([A-Z+\-]),([^)]+)\)'
     matches = re.findall(mod_pattern, clean_mod_part)
     
-    print("DEBUG: Found {} total modifications: {}".format(len(matches), matches), file=sys.stderr)
+    #print("DEBUG: Found {} total modifications: {}".format(len(matches), matches), file=sys.stderr)
     
     # Process each modification
     for position, residue_or_terminus, modification in matches:
         pos = int(position)
         
-        print("DEBUG: Checking mod: {} at position {} on {}".format(modification, position, residue_or_terminus), file=sys.stderr)
+        #print("DEBUG: Checking mod: {} at position {} on {}".format(modification, position, residue_or_terminus), file=sys.stderr)
         
         # FIXED: Check for terminal modifications and reject them
         if residue_or_terminus in ['+', '-']:
-            print("REJECTED: Peptide {} has terminal modification {} at position {} - terminal modifications not supported".format(
+            print("Error: Peptide {} has terminal modification {} at position {} - terminal modifications not supported".format(
                 peptide, modification, position), file=sys.stderr)
             return None
         
@@ -71,7 +71,7 @@ def convert_modifications_to_unimod(peptide, mod_part):
                 residue_or_terminus, pos, modification, residue_or_terminus, pos, unimod_id), file=sys.stderr)
         else:
             # Unsupported modification found - reject the entire peptide
-            print("REJECTED: Peptide {} has unsupported modification {} on {} at position {} - peptide will be excluded".format(
+            print("Error: Peptide {} has unsupported modification {} on {} at position {} - peptide will be excluded".format(
                 peptide, modification, residue_or_terminus, position), file=sys.stderr)
             return None
     
@@ -83,7 +83,7 @@ def convert_modifications_to_unimod(peptide, mod_part):
     if mod_part and '(' in mod_part and not matches:
         # mod_part contains parentheses (indicating modifications) but no modifications were parsed
         # This means there are modifications in an unrecognized format
-        print("REJECTED: Peptide {} has modifications in unrecognized format: {} - peptide will be excluded".format(
+        print("Error: Peptide {} has modifications in unrecognized format: {} - peptide will be excluded".format(
             peptide, mod_part), file=sys.stderr)
         return None
     
@@ -111,10 +111,10 @@ def convert_modifications_to_unimod(peptide, mod_part):
                 return None
         
         result = ''.join(peptide_list)
-        print("DEBUG: Final peptide with supported modifications: {}".format(result), file=sys.stderr)
+        #print("DEBUG: Final peptide with supported modifications: {}".format(result), file=sys.stderr)
         return result
     else:
-        print("DEBUG: No modifications found, returning unmodified peptide: {}".format(peptide), file=sys.stderr)
+        #print("DEBUG: No modifications found, returning unmodified peptide: {}".format(peptide), file=sys.stderr)
         return peptide
 
 def parse_msp_file(filename):
@@ -191,11 +191,11 @@ def parse_msp_file(filename):
             continue
         
         # Debug output to see what's happening
-        if mod_part:
-            print("DEBUG: Original peptide: {}".format(peptide), file=sys.stderr)
-            print("DEBUG: Modifications: {}".format(mod_part), file=sys.stderr)
-            print("DEBUG: Processed peptide: {}".format(processed_peptide), file=sys.stderr)
-            print("DEBUG: ---", file=sys.stderr)
+        #if mod_part:
+            #print("DEBUG: Original peptide: {}".format(peptide), file=sys.stderr)
+            #print("DEBUG: Modifications: {}".format(mod_part), file=sys.stderr)
+            #print("DEBUG: Processed peptide: {}".format(processed_peptide), file=sys.stderr)
+            #print("DEBUG: ---", file=sys.stderr)
         
         # Create clean sample_id from peptide, charge, and modifications only
         sample_id = re.sub(r'[^a-zA-Z0-9_-]', '_', unique_key)
@@ -251,7 +251,7 @@ def create_batch_json(entries, batch_id):
         json_str = json.dumps(batch_request)
         # Test parse to make sure it's valid
         json.loads(json_str)
-        print("DEBUG: Successfully created valid JSON for batch {}".format(batch_id), file=sys.stderr)
+        #print("DEBUG: Successfully created valid JSON for batch {}".format(batch_id), file=sys.stderr)
     except (TypeError, ValueError) as e:
         print("ERROR: Invalid JSON created for batch {}: {}".format(batch_id, e), file=sys.stderr)
         return None

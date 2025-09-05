@@ -21,7 +21,7 @@ mods:
   C[+57.0215]: Carbamidomethyl
   X[+57.021465]: Carbamidomethyl
   X[+57.0215]: Carbamidomethyl
-  L57.0214: Carbamidomethyl  # Added - this is the exact key format
+  #L57.0214: Carbamidomethyl  # Added - this is the exact key format
   
   # Phosphorylation variants
   S[+79.966331]: Phospho
@@ -42,4 +42,4 @@ mods2:
   "+57.0215": Carbamidomethyl
   "+79.966331": Phospho
   "+79.9663": Phospho
-  "L57.0214": Carbamidomethyl  # Added - exact key format
+  #"L57.0214": Carbamidomethyl  # Added - exact key format

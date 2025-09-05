@@ -13,6 +13,7 @@ from collections import defaultdict
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import PolynomialFeatures
 from sklearn.linear_model import RANSACRegressor
+from itertools import combinations_with_replacement
 
 AAs = "ACDEFGHIKLMNPQRSTVWY"
 TERMINAL_FRAG_TYPES = "aby"
@@ -171,19 +172,15 @@ IMMONIUM_NLs = {
             (["H2O"], ["CO"])]
 }
 
-PHOSPHATE_LOSSES = [
-    'HPO3',      # HPO3
-    'H3PO4',     # H3PO4  
-    'H5PO5',     # H5PO5
-    'H7PO6',     # H7PO6
-    '2HPO3',     # H2P2O6 (2 * HPO3)
-    '2H3PO4',    # H6P2O8 (2 * H3PO4)
-    '2H5PO5',    # H10P2O10 (2 * H5PO5)
-    '3H3PO4'     # H9P3O12 (3 * H3PO4)
-] 
+# Enhanced phosphate loss definitions
+PHOSPHATE_LOSSES = {
+    'HPO3': 'HPO3',        # 79.9663 Da - Most common
+    'H3PO4': 'H3PO4',      # 97.9769 Da - Phosphoric acid
+    'H5PO5': 'H5PO5',      # 115.9875 Da - Hydrated phosphoric acid
+    'H7PO6': 'H7PO6',      # 133.9981 Da - Dihydrated phosphoric acid
+}
 
 class annotator:
-    # modify for phosphate? Yes 
     def __init__(self):
         self.match2stats = defaultdict(list)
         for imm in IMMONIUM_ION_FORMULA:
@@ -226,7 +223,7 @@ class annotator:
         mod_count = 0
         for aa in peptide:
             if aa.getOneLetterCode() in mod_aa and aa.isModified() and aa.getModificationName() == mod:
-                print(aa.getModificationName()) # get rid of this later (just want to see what the mods look like)
+                #print(aa.getModificationName()) # get rid of this later (just want to see what the mods look like)
                 mod_count += 1
         return mod_count
 
@@ -241,14 +238,82 @@ class annotator:
                     # Check if mass matches phosphorylation (79.9663 ± 0.01 Da)
                     if abs(mod_mass - 79.9663) < 0.01:
                         phosphate_count += 1
-                        print("DEBUG: Found phospho modification on", aa.getOneLetterCode(), "mass:", mod_mass)
+                        #print("DEBUG: Found phospho modification on {} mass: {}".format(aa.getOneLetterCode(), mod_mass))
                 except:
                     # Fallback to name-based detection
                     mod_name = aa.getModificationName()
-                    print("DEBUG: Checking mod name:", mod_name)
+                    #print("DEBUG: Checking mod name: {}".format(mod_name))
                     if any(term in mod_name.lower() for term in ["phospho", "79.966"]):
                         phosphate_count += 1
         return phosphate_count
+
+    def debugPhosphorylationSites(self, peptide):
+        """Debug function to print detailed phosphorylation information"""
+        #print("DEBUG: Full peptide sequence: {}".format(peptide.toString()))
+        total_phospho = 0
+        for i, aa in enumerate(peptide):
+            if aa.isModified():
+                mod_name = aa.getModificationName()
+                try:
+                    mod_mass = aa.getModification().getDiffMonoMass()
+                    #print("DEBUG: Position {}: {} modified with {} (mass: {:.4f})".format(
+                    #    i+1, aa.getOneLetterCode(), mod_name, mod_mass))
+                    if abs(mod_mass - 79.9663) < 0.01:
+                        total_phospho += 1
+                except:
+                    #print("DEBUG: Position {}: {} modified with {} (mass unknown)".format(
+                    #    i+1, aa.getOneLetterCode(), mod_name))
+                    if any(term in mod_name.lower() for term in ["phospho", "79.966"]):
+                        total_phospho += 1
+        
+        #print("DEBUG: Total phosphorylation sites detected: {}".format(total_phospho))
+        return total_phospho
+
+    def generatePhosphateLossCombinations(self, max_phospho_sites, max_losses_per_site=2):
+        """
+        Generate all valid combinations of phosphate losses.
+        
+        Args:
+            max_phospho_sites: Maximum number of phosphorylation sites in fragment
+            max_losses_per_site: Maximum number of losses to try per phospho site
+        
+        Returns:
+            List of neutral loss combinations to try
+        """
+        if max_phospho_sites == 0:
+            return []
+        
+        loss_combinations = []
+        base_losses = list(PHOSPHATE_LOSSES.keys())
+        
+        # FIXED: Generate combinations for each possible number of losses (1 to max_phospho_sites)
+        # Allow up to max_phospho_sites losses (not limited by max_losses_per_site)
+        for num_losses in range(1, max_phospho_sites + 1):
+            # Generate all combinations with replacement
+            for combo in combinations_with_replacement(base_losses, num_losses):
+                # Count each loss type
+                loss_counts = {}
+                for loss in combo:
+                    loss_counts[loss] = loss_counts.get(loss, 0) + 1
+                
+                # FIXED: Allow multiple losses up to the number of phospho sites
+                total_losses = sum(loss_counts.values())
+                if total_losses <= max_phospho_sites:
+                    # Convert to list format expected by annotation system
+                    nl_list = []
+                    for loss_type, count in loss_counts.items():
+                        if count == 1:
+                            nl_list.append(loss_type)
+                        else:
+                            nl_list.append("{}{}".format(count, loss_type))
+                    
+                    loss_combinations.append(nl_list)
+                    
+                    # DEBUG: Print generated combinations
+                    #print("DEBUG: Generated phosphate loss combination: {}".format(nl_list))
+        
+        #print("DEBUG: Total phosphate combinations generated: {}".format(len(loss_combinations)))
+        return loss_combinations
     
     def generateBYFragments(self, peptide):
         terminal_fragments = []
@@ -313,10 +378,15 @@ class annotator:
                 annot_iso.isotope = iso
                 annot_iso.error = error_ppm
                 
-                # ADD THIS: Print successful neutral loss annotations
-                if annot_iso.NL:  # If there are neutral losses
+                '''
+                # Enhanced logging for phosphate losses
+                if annot_iso.NL and any(loss in str(annot_iso.NL) for loss in PHOSPHATE_LOSSES.keys()):
+                    print("Found Phosphate NL: {} - {} (z={}, iso={}, error={:.2f}ppm)".format(
+                        base_annot.getName(), annot_iso.NL, annot_iso.z, iso, error_ppm))
+                elif annot_iso.NL:  # Other neutral losses
                     print("Found NL: {} - {} (z={}, iso={}, error={:.2f}ppm)".format(
                         base_annot.getName(), annot_iso.NL, annot_iso.z, iso, error_ppm))
+                '''
                 
                 scan.annotations[index].entries.append(annot_iso)
                 scan.mask[index] = 0
@@ -328,9 +398,8 @@ class annotator:
     
     def annotateScan(self, scan, config, error_tol=30, count_matches=True):
         # DEBUG: Print peptide info
-        print("DEBUG: Processing peptide:", scan.peptide.toString())
-        total_phospho = self.getPhosphateCount(scan.peptide)
-        print("DEBUG: Total phospho sites in peptide:", total_phospho)
+        #print("DEBUG: Processing peptide: {}".format(scan.peptide.toString()))
+        total_phospho = self.debugPhosphorylationSites(scan.peptide)
         
         if config['immonium_ions']: 
             imm_fragments = self.generateImmoniumFragments(scan.peptide)
@@ -351,46 +420,64 @@ class annotator:
                 # Only proceed with neutral losses if base fragment was found AND NLs are enabled
                 if isFound and config['NLs']:
                     
-                    # Try SINGLE H2O loss only
+                    # Try standard neutral losses (H2O, NH3, CO for b-ions)
                     h2o_annot = deepcopy(base_annot)
                     h2o_annot.NL = ["H2O"]
                     self.scanForIsotopes(scan, h2o_annot, error_tol, count_matches)
                     
-                    # Try SINGLE NH3 loss only
                     nh3_annot = deepcopy(base_annot)
                     nh3_annot.NL = ["NH3"]
                     self.scanForIsotopes(scan, nh3_annot, error_tol, count_matches)
                     
-                    # REMOVED: No more double losses (2H2O, 2NH3, H2O+NH3)
-                    
-                    # Try CO loss for b-ions (only if base fragment was found)
+                    # Try CO loss for b-ions
                     if frag_name[0] == "b":
                         co_annot = deepcopy(base_annot)
                         co_annot.NL = ["CO"]
                         self.scanForIsotopes(scan, co_annot, error_tol, count_matches)
                     
-                    # PHOSPHATE LOSSES: Only single losses
+                    # ENHANCED PHOSPHATE LOSS HANDLING - ONLY IF BASE FRAGMENT FOUND
                     if frag_name[0] in "by":
+                        # Get phosphorylation count for this specific fragment
                         if frag_name[0] == "b":
-                            numPhospho = self.getPhosphateCount(scan.peptide.getPrefix(base_annot.length))
+                            frag_phospho_count = self.getPhosphateCount(scan.peptide.getPrefix(base_annot.length))
                         elif frag_name[0] == "y":
-                            numPhospho = self.getPhosphateCount(scan.peptide.getSuffix(base_annot.length))
+                            frag_phospho_count = self.getPhosphateCount(scan.peptide.getSuffix(base_annot.length))
                         
-                        if numPhospho > 0:
-                            print("DEBUG: Found {} phospho sites in {} fragment".format(numPhospho, frag_name))
+                        # ONLY try phosphate losses if base fragment was found AND phospho sites exist
+                        if frag_phospho_count > 0:
+                            #print("DEBUG: Found {} phospho sites in {} fragment".format(frag_phospho_count, frag_name))
                             
-                            # Try SINGLE phosphate losses only
-                            hpo3_annot = deepcopy(base_annot)
-                            hpo3_annot.NL = ["HPO3"]
-                            isHPO3Found = self.scanForIsotopes(scan, hpo3_annot, error_tol, count_matches)
-                            if isHPO3Found:
-                                print("DEBUG: Successfully found HPO3 loss for", frag_name)
+                            # Generate all valid phosphate loss combinations
+                            phosphate_combinations = self.generatePhosphateLossCombinations(frag_phospho_count)
                             
-                            h3po4_annot = deepcopy(base_annot)
-                            h3po4_annot.NL = ["H3PO4"]
-                            isH3PO4Found = self.scanForIsotopes(scan, h3po4_annot, error_tol, count_matches)
-                            if isH3PO4Found:
-                                print("DEBUG: Successfully found H3PO4 loss for", frag_name)
+                            #print("DEBUG: Trying {} phosphate loss combinations for {}".format(
+                            #    len(phosphate_combinations), frag_name))
+                            
+                            for loss_combo in phosphate_combinations:
+                                phosphate_annot = deepcopy(base_annot)
+                                phosphate_annot.NL = loss_combo
+                                isPhosphateFound = self.scanForIsotopes(scan, phosphate_annot, error_tol, count_matches)
+                                if isPhosphateFound:
+                                    print("Successfully found phosphate loss {} for {}".format(
+                                        loss_combo, frag_name))
+                                
+                                # Try combinations with standard losses only if phosphate loss was found
+                                if isPhosphateFound:
+                                    # Phosphate + H2O loss
+                                    combo_annot = deepcopy(base_annot)
+                                    combo_annot.NL = loss_combo + ["H2O"]
+                                    isComboFound = self.scanForIsotopes(scan, combo_annot, error_tol, count_matches)
+                                    if isComboFound:
+                                        print("Found phosphate+H2O loss {} for {}".format(
+                                            combo_annot.NL, frag_name))
+                                    
+                                    # Phosphate + NH3 loss
+                                    combo_annot = deepcopy(base_annot)
+                                    combo_annot.NL = loss_combo + ["NH3"]
+                                    isComboFound = self.scanForIsotopes(scan, combo_annot, error_tol, count_matches)
+                                    if isComboFound:
+                                        print("Found phosphate+NH3 loss {} for {}".format(
+                                            combo_annot.NL, frag_name))
 
         if config['precursor_ions']:   
             annot = annotation.annotation("p", [], [], 0, 0, None)
@@ -405,7 +492,7 @@ class annotator:
                 
                 # Only try precursor losses if base precursor was found
                 if isFound and config['NLs']:  
-                    # SINGLE losses only for precursors
+                    # Standard losses for precursors
                     h2o_annot = deepcopy(base_annot)
                     h2o_annot.NL = ["H2O"]
                     self.scanForIsotopes(scan, h2o_annot, error_tol, count_matches)
@@ -414,15 +501,31 @@ class annotator:
                     nh3_annot.NL = ["NH3"]
                     self.scanForIsotopes(scan, nh3_annot, error_tol, count_matches)
                     
-                    # Single phosphate losses for precursors
-                    numPhospho = self.getPhosphateCount(scan.peptide)
-                    if numPhospho > 0:
-                        print("DEBUG: Found {} phospho sites in precursor".format(numPhospho))
-                        hpo3_annot = deepcopy(base_annot)
-                        hpo3_annot.NL = ["HPO3"]
-                        isPhosphateFound = self.scanForIsotopes(scan, hpo3_annot, error_tol, count_matches)
-                        if isPhosphateFound:
-                            print("DEBUG: Successfully found HPO3 loss for precursor")
+                    # Enhanced phosphate losses for precursors
+                    if total_phospho > 0:
+                        #print("DEBUG: Found {} phospho sites in precursor".format(total_phospho))
+                        
+                        # Generate all valid phosphate loss combinations for precursor
+                        precursor_phosphate_combinations = self.generatePhosphateLossCombinations(total_phospho)
+                        
+                        #print("DEBUG: Trying {} phosphate loss combinations for precursor".format(
+                        #    len(precursor_phosphate_combinations)))
+                        
+                        for loss_combo in precursor_phosphate_combinations:
+                            phosphate_annot = deepcopy(base_annot)
+                            phosphate_annot.NL = loss_combo
+                            isPhosphateFound = self.scanForIsotopes(scan, phosphate_annot, error_tol, count_matches)
+                            if isPhosphateFound:
+                                #print("DEBUG: Successfully found phosphate loss {} for precursor".format(loss_combo))
+                                
+                                # Try combinations with standard losses
+                                combo_annot = deepcopy(base_annot)
+                                combo_annot.NL = loss_combo + ["H2O"]
+                                self.scanForIsotopes(scan, combo_annot, error_tol, count_matches)
+                                
+                                combo_annot = deepcopy(base_annot)
+                                combo_annot.NL = loss_combo + ["NH3"]
+                                self.scanForIsotopes(scan, combo_annot, error_tol, count_matches)
 
         if config['internal_ions']:
             internal_fragments = self.generateIntFragments(scan.peptide)
@@ -445,29 +548,19 @@ class annotator:
                         co_annot = deepcopy(base_annot)
                         co_annot.NL = ["CO"]
                         self.scanForIsotopes(scan, co_annot, error_tol, count_matches)
+                        
+                        # Enhanced phosphate losses for internal fragments
+                        # Note: For internal fragments, we need to determine phospho count differently
+                        # This is more complex and depends on the specific internal fragment
+                        # For now, we'll use a conservative approach
+                        if total_phospho > 0:
+                            # Try single phosphate losses only for internal fragments
+                            for loss_type in PHOSPHATE_LOSSES.keys():
+                                phosphate_annot = deepcopy(base_annot)
+                                phosphate_annot.NL = [loss_type]
+                                self.scanForIsotopes(scan, phosphate_annot, error_tol, count_matches)
         
         return scan
-        
-        # update annotation counts by subtracting away ambigous annotations
-        #if count_matches:
-        #    subtracted_annots = set()
-        #    for annot_list in scan.annotations:
-        #        if len(annot_list.entries) > 1:
-        #            iso2count = defaultdict(int)
-        #            # are there the same isotopes present?
-        #            for annot in annot_list.entries:
-        #                iso2count[annot.isotope] += 1
-        #            # subtract the same isotopes:
-        #            for annot in annot_list.entries:
-        #                annot_name = annot.getName()
-        #                if annot_name not in subtracted_annots:
-        #                    if iso2count[annot.isotope] > 1:
-        #                        subtracted_annots.add(annot_name)
-        #                        self.match2stats[annot_name][0] -= 1
-        #                        self.match2stats[annot_name][1] -= 1
-                    
-    
-
 
     def calibrateSpectrumOLS(self, scan, eps):
         # get median error
@@ -506,7 +599,7 @@ class annotator:
                     
         # Need at least 6 points for 2nd degree polynomial with RANSAC
         if len(x) < 6:
-            print("Not enough points for OLS calibration: {} points, falling back to median".format(len(x)))
+            print("WARNING: Not enough points for OLS calibration: {} points, falling back to median".format(len(x)))
             return self.calibrateSpectrumMedian(scan, eps)
 
         # Convert to numpy arrays
@@ -519,10 +612,10 @@ class annotator:
                 PolynomialFeatures(2), 
                 RANSACRegressor(
                     random_state=42,
-                    max_trials=1000,           # Increase max trials
-                    min_samples=0.5,           # Use 50% of data for fitting
-                    residual_threshold=None,   # Auto-determine threshold
-                    stop_probability=0.95      # Lower stop probability
+                    #max_trials=1000,           # Increase max trials
+                    #min_samples=0.5,           # Use 50% of data for fitting
+                    #residual_threshold=None,   # Auto-determine threshold
+                    #stop_probability=0.95      # Lower stop probability
                 )
             )
             model.fit(x, y)
@@ -535,11 +628,11 @@ class annotator:
             return scan
             
         except (ValueError, np.linalg.LinAlgError) as e:
-            print("RANSAC failed: {}, falling back to median calibration".format(e))
+            print("WARNING: RANSAC failed: {}, falling back to median calibration".format(e))
             return self.calibrateSpectrumMedian(scan, eps)
         
         except Exception as e:
-            print("Unexpected error in OLS calibration: {}, falling back to median".format(e))
+            print("WARNING: Unexpected error in OLS calibration: {}, falling back to median".format(e))
             return self.calibrateSpectrumMedian(scan, eps)
 
     def calibrateSpectrumMedian(self, scan, eps):

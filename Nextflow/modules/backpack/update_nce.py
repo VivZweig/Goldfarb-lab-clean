@@ -9,8 +9,17 @@ out_path = sys.argv[3]
 
 NCE_align_data = pd.read_csv(NCE_align_data_path, sep="\t")
 
-# Extract filename: "1.filtered.deisotoped" -> 1
-filename = int(os.path.basename(msp_path).split('.')[0])
+# Extract filename: handle both formats
+# "1.filtered.deisotoped" -> 1 (integer)
+# "02330a_BA4_4087_1_PTM_TrainKit_Ymod_Phospho_200fmol_2xIT_2xHCD_R1.filtered.deisotoped" -> full string
+base_filename = os.path.basename(msp_path).split('.')[0]
+
+# Try to convert to int first (for legacy format)
+try:
+    filename = int(base_filename)
+except ValueError:
+    # If conversion fails, use the full string
+    filename = base_filename
 
 if os.path.exists(msp_path):
     output_file = os.path.join(out_path, str(filename) + ".updated.msp")
@@ -24,7 +33,7 @@ if os.path.exists(msp_path):
             if len(matching_nce) == 0:
                 correction_factor = 0.0
             else:
-                correction_factor = matching_nce.offset_aligned.iloc[0]
+                correction_factor = matching_nce.offset.iloc[0]
             
             scan.metaData.key2val["NCE_aligned"] = scan.metaData.NCE + correction_factor
             scan.updateMSPName()

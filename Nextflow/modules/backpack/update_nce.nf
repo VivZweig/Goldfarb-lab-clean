@@ -5,15 +5,15 @@ process UPDATE_NCE {
     publishDir "${params.outdir}/updated_NCEs", mode: 'symlink'
 
     input: 
-    tuple path(nce_align_tsv), path(deisotoped_msp)  
+    tuple path(align_tsv), path(debug_csv), path(deisotoped_msp)
 
     output: 
-    path("*.msp"), emit: updated_nce
+    path("*.msp")
 
     script: 
     """
     cat ${deisotoped_msp}
 
-    python3 ${projectDir}/modules/backpack/update_nce.py ${nce_align_tsv} ${deisotoped_msp} ./
+    python3 ${projectDir}/modules/backpack/update_nce.py ${align_tsv} ${deisotoped_msp} ./
     """
 }

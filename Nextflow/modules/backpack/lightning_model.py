@@ -62,19 +62,24 @@ class LitFlipyFlopy(L.LightningModule):
         targ = batch['targ']
         mask = batch['mask']
         LODs = batch['LOD']
-        weights = batch['weight']
+        #weights = batch['weight']
         mask_zero = batch['min_mz'] == "0"
         out = self.model(samples)
-        return targ, mask, LODs, weights, mask_zero, out
+        #return targ, mask, LODs, weights, mask_zero, out
+        return targ, mask, LODs, mask_zero, out
     
     def step(self, batch, batch_idx):
-        targ, mask, LODs, weights, mask_zero, out = self.step_helper(batch, batch_idx)
-        weighted_loss = LossFunc(targ, out, mask, LODs, weights, root=self.config['root_int'], mask_zero=mask_zero)
+        #targ, mask, LODs, weights, mask_zero, out = self.step_helper(batch, batch_idx)
+        targ, mask, LODs, mask_zero, out = self.step_helper(batch, batch_idx)
+        #weighted_loss = LossFunc(targ, out, mask, LODs, weights, root=self.config['root_int'], mask_zero=mask_zero)
+        weighted_loss = LossFunc(targ, out, mask, LODs, root=self.config['root_int'], mask_zero=mask_zero)
         return weighted_loss
     
     def test_step(self, batch, batch_idx):
-        targ, mask, LODs, weights, mask_zero, out = self.step_helper(batch, batch_idx)
-        losses = -LossFunc(targ, out, mask, LODs, weights, root=self.config['root_int'], do_mean=False, do_weights=False, mask_zero=mask_zero)
+        #targ, mask, LODs, weights, mask_zero, out = self.step_helper(batch, batch_idx)
+        targ, mask, LODs, mask_zero, out = self.step_helper(batch, batch_idx)
+        #losses = -LossFunc(targ, out, mask, LODs, weights, root=self.config['root_int'], do_mean=False, do_weights=False, mask_zero=mask_zero)
+        losses = -LossFunc(targ, out, mask, LODs, root=self.config['root_int'], do_mean=False, do_weights=False, mask_zero=mask_zero)
         return losses
 
 
@@ -107,7 +112,8 @@ CE = torch.nn.CrossEntropyLoss()
 MSE = torch.nn.MSELoss()
 L1 = torch.nn.L1Loss()
 
-def LossFunc(targ, pred, mask, LOD, weights, root, doFullMask=True, epsilon=1e-5, do_weights=True, do_mean=True, mask_zero=False): 
+# got rid of weights as a param after LOD
+def LossFunc(targ, pred, mask, LOD, root, doFullMask=True, epsilon=1e-5, do_weights=True, do_mean=True, mask_zero=False): 
     #pred /= torch.max(pred, dim=1, keepdim=True)[0]
     #pred /= torch.sum(pred, dim=1, keepdim=True)[0]
     
@@ -129,19 +135,21 @@ def LossFunc(targ, pred, mask, LOD, weights, root, doFullMask=True, epsilon=1e-5
     if torch.any(torch.isnan(sa)):
         print("nan unweighted SA")
         sys.exit()
-    
+
+    '''
     if do_weights:
         weighted = sa * weights
         weighted = weighted.sum() / weights.sum()
         return weighted
+    '''
     
     if do_mean:
         sa = sa.mean()
     
     return sa
 
-
-def LossFuncEuc(targ, pred, mask, LOD, weights, root, doFullMask=True, epsilon=1e-5, do_weights=True, do_mean=True, mask_zero=False): 
+# got rid of weights after LOD
+def LossFuncEuc(targ, pred, mask, LOD, root, doFullMask=True, epsilon=1e-5, do_weights=True, do_mean=True, mask_zero=False): 
     #pred /= torch.max(pred, dim=1, keepdim=True)[0]
     #pred /= torch.sum(pred, dim=1, keepdim=True)[0]
     
@@ -170,10 +178,12 @@ def LossFuncEuc(targ, pred, mask, LOD, weights, root, doFullMask=True, epsilon=1
         print("nan unweighted MSE")
         sys.exit()
     
+    '''
     if do_weights:
         weighted = loss * weights
         weighted = weighted.sum() / weights.sum()
         return weighted
+    '''
     
     if do_mean:
         loss = loss.mean()

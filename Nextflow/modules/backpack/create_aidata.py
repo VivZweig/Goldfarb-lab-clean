@@ -16,10 +16,15 @@ D = utils_unispec.DicObj(config['ion_dictionary_path'], mod_config, config['seq_
 #################################################################################
 
 def rename_mods(pep, mod_string):
-    if "+" in mod_string:
-        for mass in mod_config["mods2"]:
-            mod_string = mod_string.replace(mass, mod_config["mods2"][mass])
-        mod_string = mod_string.replace("+", pep[0])
+    """
+    Convert modification strings from mass-based to name-based notation.
+    """
+    # Replace mass values with modification names
+    for mass in mod_config["mods2"]:
+        # Handle both "+mass" and "mass" formats
+        mod_string = mod_string.replace("+" + mass, mod_config["mods2"][mass])
+        mod_string = mod_string.replace(mass, mod_config["mods2"][mass])
+    
     return mod_string
 
 def processFile(files, dataset, mask_ppm_tol=50):
@@ -166,12 +171,17 @@ def processFile(files, dataset, mask_ppm_tol=50):
                         
                 if num_valid >= 2:
                     # write label
+                    '''
                     if hasattr(scan.metaData, 'rawOvFtT'):
                         weight = np.sqrt(scan.metaData.purity * scan.metaData.rawOvFtT)
                     else:
                         weight = np.sqrt(scan.metaData.purity)
 
-                    label_outfile.write(rename_mods(pep, scan.name) + "_%.2f"%(weight) + "\n")
+                    '''
+                    # label_outfile.write(rename_mods(pep, scan.name) + "_%.2f"%(weight) + "\n")
+                    label_outfile.write(rename_mods(pep, scan.name) + "\n")
+
+                    
                     position_outfile.write("%d "%dataset_outfile.tell())
                     for line in lines:
                         dataset_outfile.write(line)

@@ -4,7 +4,6 @@ process RUN_TRITON {
     publishDir "${params.outdir}/triton", mode: 'copy'
     
     input:
-    // tuple val(sample_id), val(peptides), val(charges)
     tuple path(raw_file), path(deisotoped_msp), path(filtered_msp)  
     
     output:

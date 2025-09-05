@@ -60,5 +60,6 @@ process PARSE_MSFRAGGER {
         echo "This sample will be skipped in downstream processing"
         # Don't exit with error - let the workflow continue with other samples
     fi
+
     """
 } 
